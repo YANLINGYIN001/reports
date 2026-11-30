@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>980H 4G记录仪新品跟踪日报 · Day 8</title>
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang Sans GB","Microsoft YaHei",sans-serif; background:#f5f6fa; color:#333; line-height:1.6; }
+.container { max-width:1000px; margin:0 auto; padding:20px; }
+.header { background:linear-gradient(135deg,#00B050,#2BBD6E); color:#fff; border-radius:16px; padding:30px; margin-bottom:24px; text-align:center; }
+.header h1 { font-size:24px; margin-bottom:8px; }
+.header .subtitle { font-size:14px; opacity:0.9; }
+.header .date-range { font-size:13px; opacity:0.8; margin-top:6px; }
+.overview { background:#fff; border-left:4px solid #00B050; border-radius:8px; padding:14px 20px; margin-bottom:20px; font-size:14px; color:#333; }
+.kpi-grid{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:12px;margin-bottom:16px;}
+.kpi-card{background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.kpi-label{font-size:13px;color:#999;margin-bottom:6px;}
+.kpi-value{font-size:30px;font-weight:700;color:#E74C3C;line-height:1.2;}
+.kpi-sub{font-size:12px;color:#999;margin-top:6px;}
+.kpi-item{font-size:16px;font-weight:700;color:#333;padding:3px 0;}
+.kpi-delta{color:#E74C3C;font-size:13px;font-weight:600;}
+.kpi-none{color:#00B050;font-size:13px;font-weight:600;}
+.section { background:#fff; border-radius:12px; padding:24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.section-title { font-size:18px; font-weight:600; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.section-title::before { content:""; width:4px; height:20px; background:#00B050; border-radius:2px; }
+.insight-box { border-radius:10px; padding:16px; margin-bottom:12px; }
+.insight-green { background:#e8f5e9; border-left:4px solid #00B050; }
+.insight-orange { background:#fff3e0; border-left:4px solid #F39F12; }
+.insight-red { background:#fdecea; border-left:4px solid #E74C3C; }
+.insight-box p { font-size:14px; line-height:1.8; }
+.insight-box strong { color:#00B050; }
+.insight-orange strong { color:#F39F12; }
+.insight-red strong { color:#c0392b; }
+.channel-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.channel-tag { background:#e8f5e9; color:#00B050; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:500; }
+.channel-tag .count { background:#00B050; color:#fff; border-radius:10px; padding:1px 8px; margin-left:4px; font-size:12px; }
+.cat-cards { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; margin-bottom:16px; }
+.cat-card { min-width:0; border-radius:8px; padding:12px 6px; text-align:center; color:#fff; }
+.cat-card .cat-icon { font-size:20px; }
+.cat-card .cat-name { font-size:12px; white-space:nowrap; margin-top:4px; }
+.cat-card .cat-count { font-size:20px; font-weight:700; margin-top:2px; }
+.detail-table { width:100%; border-collapse:collapse; font-size:13px; }
+.detail-table th { background:#f0f7f1; color:#333; padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #00B050; white-space:nowrap; }
+.detail-table td { padding:10px 8px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+.badge-consult { background:#e8f5e9; color:#00692e; border:1px solid #a5d6a7; }
+.badge-defect { background:#fdecea; color:#c0392b; border:1px solid #f5b7b1; }
+.risk-row td { background:#fdf3f2; }
+.baseline-table { width:100%; border-collapse:collapse; font-size:13px; }
+.baseline-table th { background:#f0f7f1; padding:8px; border-bottom:2px solid #00B050; text-align:center; }
+.baseline-table td { padding:8px; border-bottom:1px solid #f0f0f0; text-align:center; }
+.footer { text-align:center; padding:20px; color:#999; font-size:12px; }
+@media (max-width:768px) {
+  .kpi-grid { grid-template-columns:repeat(2,1fr); }
+  .cat-cards { grid-template-columns:repeat(3,1fr); }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>🚗 980H 4G记录仪新品跟踪日报 · Day 8</h1>
+  <div class="subtitle">累计汇总 | 数据周期 2026.11.19 - 11.30 | 累计反馈 40 条</div>
+  <div class="date-range">数据来源:飞书表格「980H 4G记录仪新品跟踪表」· 用户问题反馈汇总 | 更新时间:2026-11-30 17:40</div>
+</div>
+
+<div class="overview">累计反馈40条（较Day 7+30，渠道4个）；问题分布以咨询类为主（占比85%），疑似缺陷累计6条（今日新现4条）；本期新增30条：4G云盒单卖咨询(+7)、流量收费咨询(+4)、安装咨询(+3)。</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">累计反馈问题</div><div class="kpi-value">40</div><div class="kpi-sub">较 Day 7（10 条）+30</div></div>
+  <div class="kpi-card"><div class="kpi-label">Top3 问题（累计条数 · 本期新增）</div><div class="kpi-item">4G云盒单卖咨询 <span style="color:#999;font-weight:400;">8条</span> <span class="kpi-delta">+7</span></div><div class="kpi-item">流量收费咨询 <span style="color:#999;font-weight:400;">4条</span> <span class="kpi-delta">+4</span></div><div class="kpi-item">安装咨询 <span style="color:#999;font-weight:400;">3条</span> <span class="kpi-delta">+3</span></div><div class="kpi-sub">按问题类型反馈量；疑似缺陷类不在此列，单独呈现于右侧</div></div>
+  <div class="kpi-card"><div class="kpi-label">疑似缺陷（累计 6 条 · 本期新增 4 条）</div><div class="kpi-item" style="font-size:14px">OBD熄火未进入哨兵 <span style="color:#999;font-weight:400;">累计1条</span> <span class="kpi-delta">+1</span></div><div class="kpi-item" style="font-size:14px">不开机 <span style="color:#999;font-weight:400;">累计1条</span> <span class="kpi-delta">+1</span></div><div class="kpi-item" style="font-size:14px">屏幕不亮 <span style="color:#999;font-weight:400;">累计1条</span> <span class="kpi-delta">+1</span></div><div class="kpi-item" style="font-size:14px">其余 3 类共 3 条 <span class="kpi-delta">+1</span></div></div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-title">核心洞察</div>
+  <div class="insight-box insight-orange"><p><strong>🟡 缺陷侧新增4条，其余26条为咨询类</strong>:疑似缺陷累计6条（今日+4）；新增缺陷：OBD熄火未进入哨兵+1、不开机+1、屏幕不亮+1。</p></div>
+  <div class="insight-box insight-orange"><p><strong>🟡 今日新增集中在「4G云盒单卖咨询」等19类问题</strong>:新增30条分布于19类：4G云盒单卖咨询(+7)、流量收费咨询(+4)、安装咨询(+3)、熄火提示咨询(+1)。</p></div>
+  <div class="insight-box insight-green"><p><strong>🟢 咨询焦点「4G云盒单卖咨询」累计8条，居全类型第1位</strong>:TOP3咨询：4G云盒单卖咨询8条、流量收费咨询4条、安装咨询3条——认知差主导，商详页/FAQ前置仍是消化主路径。</p></div>
+</div>
+<div class="section">
+  <div class="section-title">渠道反馈分布(4渠道)</div>
+  <div class="channel-tags"><span class="channel-tag">400在线<span class="count">17</span></span><span class="channel-tag">有赞<span class="count">16</span></span><span class="channel-tag">京东自营<span class="count">5</span></span><span class="channel-tag">400热线<span class="count">2</span></span></div>
+  <p style="font-size:12.5px;color:#666;margin-top:4px;">400在线为主渠道(占比42%)。</p>
+</div>
+
+<div class="section">
+  <div class="section-title">问题主题分类(累计40条)</div>
+  <div class="cat-cards">
+    <div class="cat-card" style="background:#E74C3C"><div class="cat-icon">⚠️</div><div class="cat-name">疑似缺陷</div><div class="cat-count">6</div></div>
+    <div class="cat-card" style="background:#00B050"><div class="cat-icon">📶</div><div class="cat-name">流量网络供电类</div><div class="cat-count">18</div></div>
+    <div class="cat-card" style="background:#8E44AD"><div class="cat-icon">☁️</div><div class="cat-name">云录权益类</div><div class="cat-count">2</div></div>
+    <div class="cat-card" style="background:#16A085"><div class="cat-icon">🏠</div><div class="cat-name">安装类</div><div class="cat-count">5</div></div>
+    <div class="cat-card" style="background:#3498DB"><div class="cat-icon">🔧</div><div class="cat-name">功能使用类</div><div class="cat-count">9</div></div>
+  </div>
+  <table class="detail-table" style="margin-top:16px;">
+    <thead><tr><th>分类</th><th>反馈量</th><th>占比</th><th>较昨日</th><th>包含问题类型(二级标签)</th></tr></thead>
+    <tbody>
+    <tr><td style="color:#E74C3C;font-weight:600">疑似缺陷</td><td>6</td><td>15%</td><td style="color:#E74C3C">+4</td><td style="font-size:12px">有人靠近不提醒(×1)、无法定位(×1)、OBD熄火未进入哨兵(×1)、不开机(×1)、屏幕不亮(×1)、未分类(×1)</td></tr>
+    <tr><td style="color:#00B050;font-weight:600">流量网络供电类</td><td>18</td><td>45%</td><td style="color:#E74C3C">+14</td><td style="font-size:12px">4G云盒单卖咨询(×8)、流量收费咨询(×4)、流量资费咨询(×2)、WiFi频段咨询(×1)、其他运营商流量卡咨询(×1)、4G功能咨询(×1)、远程查看是否要流量咨询(×1)</td></tr>
+    <tr><td style="color:#8E44AD;font-weight:600">云录权益类</td><td>2</td><td>5%</td><td style="color:#999">持平</td><td style="font-size:12px">云录时长咨询(×2)</td></tr>
+    <tr><td style="color:#16A085;font-weight:600">安装类</td><td>5</td><td>12%</td><td style="color:#E74C3C">+5</td><td style="font-size:12px">安装咨询(×3)、安装视频咨询(×1)、是否包安装咨询(×1)</td></tr>
+    <tr><td style="color:#3498DB;font-weight:600">功能使用类</td><td>9</td><td>22%</td><td style="color:#E74C3C">+7</td><td style="font-size:12px">AR渲染咨询(×1)、OBD工作模式咨询(×1)、熄火提示咨询(×1)、HDR功能咨询(×1)、雨感取电咨询(×1)、APP连接咨询(×1)、是否支持远程查看咨询(×1)、质保时长咨询(×1)、电子说明书咨询(×1)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:#999;margin-top:8px;">注:占比按反馈条数(累计40)计算,各分类互斥;主题分类为工作分类。</p>
+</div>
+
+<div class="section">
+  <div class="section-title">本期新增反馈明细(30条)</div>
+  <table class="detail-table">
+    <thead><tr><th>序</th><th>类型</th><th>反馈量<br><span style="font-weight:400;font-size:11px">累计(新增)</span></th><th>用户问题(渠道·时间)</th><th>客服解决方案</th></tr></thead>
+    <tbody>
+    <tr class="risk-row"><td>1</td><td><span class="badge badge-defect">OBD熄火未进入哨兵</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 记录仪1分钟后自动关机，使用OBD降压线供电；<span style="color:#999">(400在线·11月25日)</span></td><td>1. 告知将低电压保护档位调至11.8V，切换模式测试</td></tr>
+    <tr class="risk-row"><td>2</td><td><span class="badge badge-defect">不开机</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 无法开机<span style="color:#999">(400热线·11月25日)</span></td><td>1. 检查电源连接与适配器，长按电源键强制重启，检查设备指示灯状态，恢复出厂设置，设备开机后1分钟自动关机，建议售后，用户表示让技术回电处理，无法满足用户诉求，故升级处理
+联系用户，反馈记录仪问题现在已经恢复了，无其他问题，结单</td></tr>
+    <tr class="risk-row"><td>3</td><td><span class="badge badge-defect">屏幕不亮</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. G980记录仪屏幕不亮；<span style="color:#999">(400在线·11月29日)</span></td><td>1. 建议更换供电方式，尝试取出内存卡尝试</td></tr>
+    <tr class="risk-row"><td>4</td><td><span class="badge badge-defect">未分类</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 可以关闭速度显示吗<span style="color:#999">(有赞·11月30日)</span></td><td>1. 可以，引导用户关闭内建车速</td></tr>
+    <tr><td>5</td><td><span class="badge badge-consult">4G云盒单卖咨询</span></td><td><strong>8</strong><span style="color:#E74C3C;font-size:11px"> (+7)</span></td><td>1. 原来的G980可以加装4G云盒吗<span style="color:#999">(有赞·11月19日)</span><br>2. 已購買G980版本，請問可否加裝配件升級為四G版本？<span style="color:#999">(有赞·11月19日)</span><br>3. 这个4g盒子单独卖吗<span style="color:#999">(有赞·11月20日)</span><br>4. 去年买的，现在想升级这种4G的，有办法吗<span style="color:#999">(有赞·11月20日)</span><br>5. 能加装4G盒子吗<span style="color:#999">(有赞·11月21日)</span><br>6. 不是， 4G版的980多摄版加个云盒可以用吗？<span style="color:#999">(有赞·11月27日)</span><br>7. G980不是4G版  能单独买4G云盒升级4G版吗？<span style="color:#999">(有赞·11月28日)</span></td><td>1. 告知不支持<br>2. 告知不支持<br>3. 目前没有哦<br>4. 目前无法升级4G，如有需要可以购买G980 4G套装<br>5. 告知不支持加装<br>6. 告知不支持加装<br>7. 告知不支持加装</td></tr>
+    <tr><td>6</td><td><span class="badge badge-consult">流量收费咨询</span></td><td><strong>4</strong><span style="color:#E74C3C;font-size:11px"> (+4)</span></td><td>1. 咨询G980的4G流量是否长期免费；<span style="color:#999">(400在线·11月29日)</span><br>2. 这个自带网络吗<span style="color:#999">(有赞·11月22日)</span><br>3. 流量是怎么收费的<span style="color:#999">(有赞·11月26日)</span><br>4. 是无限流量嘛<span style="color:#999">(京东自营·11月29日)</span></td><td>1. 告知用户流量不是长期免费，需单独购买<br>2. 设备支持使用4G网络，有30天流量体验套餐，到期后需要付费<br>3. 有30天流量体验套餐，到期后需要付费，发送流量参考<br>4. 30天体验套餐到期后，需要付费订购，后续退货退款</td></tr>
+    <tr><td>7</td><td><span class="badge badge-consult">安装咨询</span></td><td><strong>3</strong><span style="color:#E74C3C;font-size:11px"> (+3)</span></td><td>1. 是不是要把车开去店面，安装电线的<span style="color:#999">(有赞·11月19日)</span><br>2. 怎么安装<span style="color:#999">(有赞·11月19日)</span><br>3. 4g版g980如何安装<span style="color:#999">(有赞·11月20日)</span></td><td>1. 是有OBD降压线的，不用跑店！自己动手就可以轻松安装<br>2. 参考：G980 4G多摄OBD降压线安装视频/使用指南：https://home.360.cn/h5/article/360jlyG9804Gazsp.html<br>3. 安装视频/使用指南：https://home.360.cn/h5/article/360jlyG9804Gazsp.html</td></tr>
+    <tr><td>8</td><td><span class="badge badge-consult">熄火提示咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 咨询G980 4G版是否包含行车启动和熄火提示；<span style="color:#999">(400在线·11月25日)</span></td><td>1. 告知开机有提示音，设置熄火录制模式后熄火会提示进入对应模式，无单独该提示</td></tr>
+    <tr><td>9</td><td><span class="badge badge-consult">HDR功能咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 咨询G980四摄360全景行车记录仪是否有HDR功能；<span style="color:#999">(400在线·11月27日)</span></td><td>1. 告知无该功能，说明可查看HDR开关的路径</td></tr>
+    <tr><td>10</td><td><span class="badge badge-consult">安装视频咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 用户查询IMEI账号，询问G980行车记录仪的安装视频教程<span style="color:#999">(400在线·11月27日)</span></td><td>1. 客服告知暂无相关文档</td></tr>
+    <tr><td>11</td><td><span class="badge badge-consult">雨感取电咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 用户咨询G980 4G新品能否雨感取电带降压安装，<span style="color:#999">(400在线·11月27日)</span></td><td>1. 客服告知不建议，说明降压线三线接法</td></tr>
+    <tr><td>12</td><td><span class="badge badge-consult">其他运营商流量卡咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 用户咨询G980 4G记录仪是否支持其他运营商流量卡<span style="color:#999">(400在线·11月27日)</span></td><td>1. 客服告知支持三大运营商，其他以实际为准</td></tr>
+    <tr><td>13</td><td><span class="badge badge-consult">4G功能咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 咨询G980 4G的功能介绍；<span style="color:#999">(400在线·11月28日)</span></td><td>1. 客服图片告知提供相关内容，告知G980广角为130°非120°</td></tr>
+    <tr><td>14</td><td><span class="badge badge-consult">APP连接咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 记录仪不显示画面，咨询记录仪APP登录密码及连接方法；<span style="color:#999">(400在线·11月29日)</span></td><td>1. 告知记录仪默认密码，询问设备型号</td></tr>
+    <tr><td>15</td><td><span class="badge badge-consult">是否包安装咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 是否包安装<span style="color:#999">(有赞·11月19日)</span></td><td>1. 不包安装，自行安装后可以返现70元安装费</td></tr>
+    <tr><td>16</td><td><span class="badge badge-consult">是否支持远程查看咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 支持远程查看视频？<span style="color:#999">(有赞·11月22日)</span></td><td>1. 搭配4G云盒，连接360智慧生活App，随时随地远程实时查看前、后、左、右四路画面</td></tr>
+    <tr><td>17</td><td><span class="badge badge-consult">质保时长咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 产品质保多久？<span style="color:#999">(有赞·11月26日)</span></td><td>1. 质保一年</td></tr>
+    <tr><td>18</td><td><span class="badge badge-consult">电子说明书咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 是否有电子说明书<span style="color:#999">(京东自营·11月27日)</span></td><td>1. 已发送电子说明书</td></tr>
+    <tr><td>19</td><td><span class="badge badge-consult">远程查看是否要流量咨询</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td>1. 看视频是不是要流量<span style="color:#999">(京东自营·11月28日)</span></td><td>1. 远程相关 功能是需要流量的</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:#999;margin-top:8px;">注:同一问题类型合并为一行;排序=疑似缺陷置顶,其余按新增降序;新增口径=表格录入行13-42;淡红底行=疑似缺陷类。</p>
+</div>
+
+  <div class="footer">
+    数据来源:飞书表格「980H 4G记录仪新品跟踪表」· 用户问题反馈汇总 | 11/22开售 · 渠道客服反馈跟踪<br>
+    由 🦞尹燕玲-报告分析专家 自动生成 · 每个工作日17:40更新
+  </div>
+
+</div>
+
+</body>
+</html>
