@@ -87,7 +87,7 @@ td.c,th.c{text-align:center;vertical-align:middle}
 .chart-title .dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--green);margin-right:6px}
 .chart{width:100%;height:400px;background:#fff;border-radius:0 0 12px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:0 0 4px}
 .priceband{background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:14px 0}
-.band{display:flex;align-items:stretch;gap:0;margin:14px 0 4px}
+.band{display:flex;align-items:stretch;gap:0;margin:40px 0 4px;position:relative}
 .bseg{flex:1;padding:12px 14px;color:#fff;position:relative;transition:transform .15s,box-shadow .15s}
 .bseg:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.18);z-index:2;border-radius:10px}
 .bseg h5{font-size:14px;margin-bottom:4px}
@@ -95,8 +95,8 @@ td.c,th.c{text-align:center;vertical-align:middle}
 .bseg.low{background:#8bc9a3;border-radius:10px 0 0 10px}
 .bseg.mid{background:#F39C12}
 .bseg.high{background:#34495E;border-radius:0 10px 10px 0}
-.anchor{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:3px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 6px rgba(231,76,60,.35)}
-.anchor::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--red)}
+.anchor{position:absolute;top:-34px;right:0;transform:none;background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:3px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 6px rgba(231,76,60,.35)}
+.anchor::after{content:"";position:absolute;bottom:-5px;right:52px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--red)}
 .bandline{display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-top:4px}
 footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 h2.sec{scroll-margin-top:64px}
@@ -279,11 +279,12 @@ html{scroll-behavior:smooth}
 <h3>市场价格带地图（9款4G记录仪）</h3>
 <div class="priceband">
 <div class="band">
-<div class="bseg low"><span class="anchor" style="left:85%">G980H设备 1499（套包229/年另收）</span><h5>白牌免流带 · 269-523元</h5><p>小盯/神眸/T200/车翼云——「终身免流」是标配话术；4G流量提及率最高（小盯54.8%）</p></div>
+<div class="bseg low"><h5>白牌免流带 · 269-523元</h5><p>小盯/神眸/T200/车翼云——「终身免流」是标配话术；4G流量提及率最高（小盯54.8%）</p></div>
 <div class="bseg mid"><h5>中间空心带 · 523-833元</h5><p>神眸云台/盯盯拍——形态差异化，但参数透明与全包增值二缺一</p></div>
 <div class="bseg high"><h5>旗舰影像带 · 1176-1260元</h5><p>70迈X800/A810P/海康G9——4G是配件生意，边界全靠小字</p></div>
+<span class="anchor">G980H设备 1499（套包169-189/年另收）</span>
 </div>
-<div class="bandline"><span>¥269</span><span>¥523</span><span>¥833</span><span>¥1260</span></div>
+<div class="bandline"><span>¥269</span><span>¥523</span><span>¥833</span><span>¥1260</span><span class="red"><b>¥1499</b></span></div>
 <div class="fnote c"><b>小结：</b>G980H设备价 <span class="k">1499元</span>，定价在旗舰影像带（1176-1260元）之上——是9款对比池中<b>最高硬件价</b>，因此4G服务费的「全包含透明」更需作为硬件溢价的价值兑现。</div>
 <div class="fnote c"><b>小结：</b>硬件之外，4G服务年费的竞品锚点：<b>70迈A810P流量年化60元</b>（1GB/月）；<b>神眸流量免费+云存单卖</b>（30天档基础版143/智能版191元年价）——套包229的「流量+云存」合并价无直接对标，但<b>拆开看每一头都有更便宜的锚</b></div>
 </div>
@@ -301,18 +302,18 @@ html{scroll-behavior:smooth}
 <tr><td class="green"><b>该跟</b></td><td>云存多档位（新增7天档59-79 + 30天档下探99-129）</td><td>46人中5人主动建议「缩短云存天数降价」；神眸7天档76-124元真实存在该段位；30天档PSM可接受上限119</td></tr>
 <tr><td class="red"><b>该防</b></td><td>「终身免流」话术心智渗透</td><td>白牌标配话术+PSM用户建议中10人主动提「终身免流/买断」——不能跟（成本不可持续），需用「诚实全包」对冲</td></tr>
 <tr><td class="red"><b>该防</b></td><td>仅流量109被自办卡/竞品双重锚定</td><td>用户自办卡年化约120元、70迈年化60、竞品免流——PSM流量交点99元以下，109贴线无缓冲</td></tr>
-<tr><td class="blue"><b>该守</b></td><td>套包「诚实总价+合并优惠」定位</td><td>全市场零玩家合并明码「流量+云存」；<b>定价守铁律：套包 &lt; 仅流量+仅云服务之和，优惠差≥19元</b>——三档建议价下单买合计188-228，套包169-189守住优惠感知</td></tr>
+<tr><td class="blue"><b>该守</b></td><td>套包「诚实总价+合并优惠」定位</td><td>全市场零玩家合并明码「流量+云存」；<b>合并价低于分项单买之和：单买合计188-228，套包169-189，优惠差19-59元</b>，让「一起买更划算」直接可算</td></tr>
 </table>
 
-<div class="warn"><b>锚点风险提示：</b>套包229的沟通话术若继续按「流量109+云存199=308，套包省79」的拆分锚定，会把用户注意力引向两个单档的高拒绝率（50%/26%）；建议锚定方向改为与竞品对照的「全包总价」（免流款云存另收年费300-500 vs 套包全含），避开自比拆分；且套包须守「低于单买之和」的铁律（建议价169-189 vs 单买188-228），「全含」叙事才站得住。</div>
+<div class="warn"><b>锚点风险提示：</b>套包229的沟通话术若继续按「流量109+云存199=308，套包省79」的拆分锚定，会把用户注意力引向两个单档的高拒绝率（50%/26%）；建议锚定方向改为与竞品对照的「全包总价」（免流款云存另收年费300-500 vs 套包全含），避开自比拆分；套包价（169-189）低于分项单买之和（188-228），「全含」叙事才站得住。</div>
 
 
 <h2 class="sec d" id="sec5">五、定价建议汇总<span class="tag">PSM价带 × 竞品启示</span></h2>
-<div class="modsum d"><span class="mslabel">小结</span>套包的定位机会真实（市场没有全包玩家），但定价必须守「套包 &lt; 仅流量+仅云存之和」的优惠铁律——建议价体系下：仅流量89-99、仅云存30天档99-129（单买合计188-228）、套包30天档<b>169-189</b>（落点179，贴PSM最优价点OPP），三档各自落在体验人群可接受区间内、且套包优惠可感知（省19-59元）。免费期结束（12.19）前落地新价，否则76%的摇摆用户会流向换卡。</div>
+<div class="modsum d"><span class="mslabel">小结</span>套包的定位机会真实（市场没有全包玩家），但合并价必须低于分项单买之和，让套包有明确的合并优惠——建议价体系下：仅流量89-99、仅云存30天档99-129（单买合计188-228）、套包30天档<b>169-189</b>（落点179，贴PSM最优价点OPP），三档各自落在体验人群可接受区间内、且套包省19-59元（约9-22%）。免费期结束（12.19）前落地新价，否则76%的摇摆用户会流向换卡。</div>
 <table>
 <tr><th>档位</th><th class="c">现价</th><th class="c">PSM可接受区间</th><th>建议价带</th><th>动作要点</th></tr>
-<tr><td><b>套包</b>（流量+30天云存）</td><td class="c">229</td><td class="c">168.3-180</td><td><b class="red">30天档：169-189</b></td><td><b>套包定价铁律：套包价必须低于「仅流量+仅云服务」单买之和</b>，否则合并购买无优惠、套包失去存在意义——三档建议价下单买合计188-228，套包落在169-189（落点179，贴PSM最优价点OPP 180），相对单买省19-59元（约9-22%），优惠差可感知</td></tr>
-<tr><td class="small gray">套包 · 新增7天档<br>（流量+7天云存）</td><td class="c small gray">—</td><td class="c small gray">PSM未测</td><td><b>7天档：129-159</b></td><td><b>46人中6人明确要「7天/14天短周期套包」</b>（「月包半月包周包，7天云存储+7天轨迹」「云录分3天7天定价，30天对每天开车的不实用」）；对照单买（流量89-99+云存7天59-79=148-178）已满足套包优惠铁律，省19-49元；与仅云存7天档（59-79）、30天套包（169-189）形成三级梯度，覆盖「事件留证+基础流量」的摇摆人群；⚠️7天档价格为竞品锚点+梯度外推值，PSM未直接测试该SKU</td></tr>
+<tr><td><b>套包</b>（流量+30天云存）</td><td class="c">229</td><td class="c">168.3-180</td><td><b class="red">30天档：169-189</b></td><td>三档建议价下单买合计188-228，套包落在<b>169-189</b>（落点179，贴PSM最优价点OPP 180），相对单买省19-59元（约9-22%）——合并购买有明确优惠，支撑「一起买更划算」的推荐话术</td></tr>
+<tr><td class="small gray">套包 · 新增7天档<br>（流量+7天云存）</td><td class="c small gray">—</td><td class="c small gray">PSM未测</td><td><b>7天档：129-159</b></td><td><b>46人中6人明确要「7天/14天短周期套包」</b>（「月包半月包周包，7天云存储+7天轨迹」「云录分3天7天定价，30天对每天开车的不实用」）；对照单买（流量89-99+云存7天59-79=148-178）省19-49元，合并优惠明确；与仅云存7天档（59-79）、30天套包（169-189）形成三级梯度，覆盖「事件留证+基础流量」的摇摆人群；⚠️7天档价格为竞品锚点+梯度外推值，PSM未直接测试该SKU</td></tr>
 <tr><td><b>仅流量</b></td><td class="c">109</td><td class="c">98.6-99.3</td><td><b class="red">89-99</b></td><td>下探至百元线以内：对齐体验人群心理定价，压制换卡分流（自办卡年化约120）</td></tr>
 <tr><td><b>仅云服务</b></td><td class="c">199</td><td class="c">IPP=OPP=119</td><td><b class="red">30天档：99-129</b></td><td>30天档下探至99-129（199拒绝率50%为三档最高，改变「划算会买」仅2%的塌方状态）</td></tr>
 <tr><td class="small gray">仅云服务 · 新增7天档</td><td class="c small gray">—</td><td class="c small gray">PSM未测</td><td><b class="red">7天档：59-79</b></td><td><b>46人中5人主动建议缩短云存天数降价</b>（「云录时长考虑缩短到7天」「云服务3天到7天循环足以」），7天档覆盖「只求取证留证」的轻需求人群，与神眸7天档76-124元段位贴身竞争</td></tr>
