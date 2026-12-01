@@ -26,6 +26,11 @@ h2.sec.b{border-left-color:#F39C12}h2.sec.b .tag{background:#F39C12}
 h2.sec.c{border-left-color:#3498DB}h2.sec.c .tag{background:#3498DB}
 h2.sec.d{border-left-color:#E74C3C}h2.sec.d .tag{background:#E74C3C}
 .srcnote{font-size:12px;color:var(--gray);margin:0 0 14px 17px}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#00B050,#2BBD6E);width:0;z-index:99}
+.navbar{position:sticky;top:0;z-index:98;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e3ebe5;margin:0 0 20px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.navlinks{display:flex;gap:2px;overflow-x:auto;padding:8px 6px}
+.navlinks a{flex:0 0 auto;font-size:13px;color:var(--dark);text-decoration:none;padding:5px 12px;border-radius:16px;white-space:nowrap;transition:all .15s}
+.navlinks a:hover{background:var(--green);color:#fff}
 .fnote{font-size:13px;line-height:1.75;border-left:5px solid var(--green);background:#effaf3;border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0 16px}
 .fnote b{color:var(--green)}
 .fnote.b{border-left-color:var(--orange);background:#fdf6ec}
@@ -55,11 +60,18 @@ td.c,th.c{text-align:center;vertical-align:middle}
 .card{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:14px 0}
 .concl{border:1px solid #e3ebe5;border-radius:10px;padding:14px 16px;margin:10px 0;background:#fff}
 .concl.a{border-left:6px solid #2BBD6E}.concl.b{border-left:6px solid #F39C12}.concl.c{border-left:6px solid #3498DB}
-.concl .ch{font-size:14.5px;font-weight:bold;margin-bottom:6px}
+.concl .ch{font-size:14.5px;font-weight:bold;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.concl .ch::before{content:attr(data-n);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-size:12.5px;font-weight:700}
+.concl.a .ch::before{background:#eaf7ef;color:#1e9e56}
+.concl.b .ch::before{background:#fdf1e0;color:#d9860a}
+.concl.c .ch::before{background:#e8f2fb;color:#2471a3}
 .concl p{font-size:13px;margin-bottom:6px}
 .vrow{padding:6px 0;border-bottom:1px dashed #eef2f0}.vrow:last-child{border-bottom:none}
 .quote{background:#f9faf9;border-left:4px solid var(--green2);padding:8px 12px;border-radius:0 8px 8px 0;font-size:12.5px;margin:8px 0}
 .quote.neg{border-left-color:var(--red);background:#fdf7f6}
+.stars{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px;vertical-align:1px;margin-left:6px}
+.stars.s1{background:#fdecea;color:var(--red)}
+.stars.s5{background:#eaf7ef;color:var(--green)}
 .insight{background:linear-gradient(135deg,#effaf3,#f4fbf7);border:1px solid #cfeeda;border-radius:12px;padding:16px 18px;margin:16px 0;font-size:13.5px}
 .insight b{color:var(--green)}
 .warn{background:#fdf6ec;border:1px solid #f5deb3;border-radius:12px;padding:16px 18px;margin:16px 0;font-size:13px}
@@ -69,19 +81,28 @@ td.c,th.c{text-align:center;vertical-align:middle}
 .chart{width:100%;height:400px;background:#fff;border-radius:0 0 12px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:0 0 4px}
 .priceband{background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:14px 0}
 .band{display:flex;align-items:stretch;gap:0;margin:14px 0 4px}
-.bseg{flex:1;padding:12px 14px;color:#fff;position:relative}
+.bseg{flex:1;padding:12px 14px;color:#fff;position:relative;transition:transform .15s,box-shadow .15s}
+.bseg:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.18);z-index:2;border-radius:10px}
 .bseg h5{font-size:14px;margin-bottom:4px}
 .bseg p{font-size:11.5px;opacity:.92}
 .bseg.low{background:#8bc9a3;border-radius:10px 0 0 10px}
 .bseg.mid{background:#F39C12}
 .bseg.high{background:#34495E;border-radius:0 10px 10px 0}
-.anchor{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;padding:2px 10px;border-radius:10px;white-space:nowrap}
+.anchor{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:3px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 6px rgba(231,76,60,.35)}
+.anchor::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--red)}
 .bandline{display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-top:4px}
 footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
+h2.sec{scroll-margin-top:64px}
+html{scroll-behavior:smooth}
+#backtop{position:fixed;right:22px;bottom:26px;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 3px 10px rgba(0,176,80,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:97}
+#backtop.show{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <div class="wrap">
+
+<nav class="navbar"><div class="navlinks"><a href="#sec1">① 结论总览</a><a href="#sec2">② PSM价格测试</a><a href="#sec3">③ 上市初期信号</a><a href="#sec4">④ 竞争定位</a><a href="#sec5">⑤ 定价建议</a><a href="#sec6">⑥ 口径边界</a></div></nav>
 
 <header>
 <h1>G980H 4G增值服务 · 阶段结论</h1>
@@ -98,32 +119,32 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 </div>
 
 
-<h2 class="sec">一、结论总览<span class="tag">7条结论 · 色条=数据源</span></h2>
+<h2 class="sec" id="sec1">一、结论总览<span class="tag">7条结论 · 色条=数据源</span></h2>
 <p class="srcnote">每条结论左侧色条标注数据源归属：<span class="green">绿=A 公测用户</span> ｜ <span class="orange">橙=B 上市初期</span> ｜ <span class="blue">蓝=C 跨源综合</span></p>
 
-<div class="concl a"><div class="ch">结论1 · 价格预期与可接受区间（PSM）</div>
+<div class="concl a"><div class="ch" data-n="1">结论1 · 价格预期与可接受区间（PSM）</div>
 <p>套包可接受区间 <b>168.3-180元/年</b>（最优价点OPP 180，边际价格PMC 159）；仅流量收敛于 <b>98.6-99.3元</b>；仅云服务 <b>119元/年</b>。对照官方定价：套包229高出上限27%，云服务199高出上限67%，仅流量109基本贴线。</p></div>
 
-<div class="concl a"><div class="ch">结论2 · 官方定价第一反应：三档均未过「划算」心理线，云服务199阻力最大</div>
+<div class="concl a"><div class="ch" data-n="2">结论2 · 官方定价第一反应：三档均未过「划算」心理线，云服务199阻力最大</div>
 <p>46人对官方定价的第一反应偏保守：<b>三档「划算会买」均未过半</b>（套包11%、仅流量4%、云服务2%），主因是体验后价值感知尚未建立——用户判断仍停留在「记录仪还要年年交钱」的预期落差上。分档看：套包229与仅流量109以「促销才买」的观望为主（50%/57%），价格尚在可谈区间；<b class="red">仅云服务199的「太贵不买」达50%</b>（23/46），为三档中唯一拒绝率过半的档位，阻力显著高于另两档。</p></div>
 
-<div class="concl a"><div class="ch">结论3 · 换卡分流风险高：76%用户摇摆</div>
+<div class="concl a"><div class="ch" data-n="3">结论3 · 换卡分流风险高：76%用户摇摆</div>
 <p>坚定续官方套餐仅<b class="red">9%</b>（4/46），76%（35人）「看价格再定」，15%明确要换自己的SIM卡；换卡首因=「官方比自己办卡贵」（39%）。年109的流量定价要面对用户自办卡年化约120元的直接对比心智。</p></div>
 
-<div class="concl b"><div class="ch">结论4 · 上市初期咨询验证：价格/流量规则是第一关注点</div>
+<div class="concl b"><div class="ch" data-n="4">结论4 · 上市初期咨询验证：价格/流量规则是第一关注点</div>
 <p>11.19-11.30全渠道40条反馈中，「流量怎么收费/是否长期免费/云录价格」类<b class="red">占首位</b>；「4G云盒能否加装」是存量G980用户的最大增量需求信号（累计8条居问题榜首）。</p></div>
 
-<div class="concl b"><div class="ch">结论5 · 上市初期问题结构：咨询为主、缺陷零集中</div>
+<div class="concl b"><div class="ch" data-n="5">结论5 · 上市初期问题结构：咨询为主、缺陷零集中</div>
 <p>40条中疑似缺陷5条（靠近不提醒/无法定位/OBD未进哨兵/不开机/屏幕不亮），均为个案，无集中爆发；其余为功能、安装、权益规则咨询——初期质量面平稳。</p></div>
 
-<div class="concl c"><div class="ch">结论6 · 竞争定位：套包229落进「中间空心带」，锚点风险真实存在</div>
+<div class="concl c"><div class="ch" data-n="6">结论6 · 竞争定位：套包229落进「中间空心带」，锚点风险真实存在</div>
 <p>京东9款竞品中，白牌带（269-523元）全打「终身免流」，70迈A810P流量年化60元，神眸流量免费+云存单卖；全市场<b class="red">没有一款把「流量+云存」合并成一个明示总价</b>——套包229高于体验人群可接受上限，但「诚实全包」在市场端是零竞争的空白位。</p></div>
 
-<div class="concl c"><div class="ch">结论7 · 机会与风险清单：跟「诚实总价」，防「锚点错位」</div>
+<div class="concl c"><div class="ch" data-n="7">结论7 · 机会与风险清单：跟「诚实总价」，防「锚点错位」</div>
 <p>机会：套包页第一屏写清三件事（每月流量额度/云存天数/限速规则）——竞品27条付费原声中13条负面全部源于「没说清楚」；风险：仅流量109 vs 用户自办卡120 vs 竞品免流话术，中间价最容易被两头挤压，需靠权益分层与兑现质量守住。</p></div>
 
 
-<h2 class="sec a">二、公测用户价格测试（PSM · 46人全量）<span class="tag">A栏 · 结论1-3证据</span></h2>
+<h2 class="sec a" id="sec2">二、公测用户价格测试（PSM · 46人全量）<span class="tag">A栏 · 结论1-3证据</span></h2>
 <p class="srcnote">样本：真实体验设备2-3个月的公测用户46人（100%回收）｜Van Westendorp四问×3档套餐｜公测人群≠大众购买者，价值在体验后价格判断</p>
 
 <div class="kpis">
@@ -173,7 +194,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 </table>
 
 
-<h2 class="sec b">三、上市初期信号（11.19-11.30 全渠道反馈 · 全量40条）<span class="tag">B栏 · 结论4-5证据</span></h2>
+<h2 class="sec b" id="sec3">三、上市初期信号（11.19-11.30 全渠道反馈 · 全量40条）<span class="tag">B栏 · 结论4-5证据</span></h2>
 <p class="srcnote">数据源：980H 4G记录仪新品跟踪表（400在线/400热线/京东自营/有赞四渠道客服反馈，与新品跟踪日报Day8同源同口径）｜全量11.19-11.30共40条（售后25：400在线17/京东自营5/400热线2/有赞1；售前15：全部来自有赞）｜含11.19-21开售前预热期9条+11.22-29上市窗口30条+11.30新增1条｜初期信号，定性解读，不外推</p>
 
 <div class="kpis">
@@ -242,7 +263,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <div class="insight"><b>初期信号判断：</b>①首月免费期内用户已在密集追问「免费期后怎么收费」——价格沟通窗口就是现在，不是12.19到期时；②「是否支持其他运营商流量卡」「能否换卡」类咨询与PSM换卡意愿76%摇摆形成闭环，换卡分流是真实威胁；③疑似缺陷5条均为个案，初期质量面平稳，问题重心在「规则讲清楚」而非产品本身。</div>
 
 
-<h2 class="sec c">四、跨源综合：竞争定位与策略机会<span class="tag">C栏 · 结论6-7证据</span></h2>
+<h2 class="sec c" id="sec4">四、跨源综合：竞争定位与策略机会<span class="tag">C栏 · 结论6-7证据</span></h2>
 <p class="srcnote">证据链：PSM 46人 × 上市咨询信号 × 京东9款竞品市场研究（9款1067条评价池、680条原文逐条归集，2026-11-20采集）｜竞品价格锚点只采用实拍验证口径</p>
 
 <h3>市场价格带地图（9款4G记录仪）</h3>
@@ -258,9 +279,9 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 </div>
 
 <h3>竞品付费原声的启示（680条中27条付费相关）</h3>
-<div class="quote neg">「停车监控：这个最坑！！！每个月得好几十的G的流量钱 并没有事先说明 纯纯暗坑」<span class="gray">—— 70迈 X800 1★</span></div>
-<div class="quote neg">「所谓无限流量就是远程能查看下当前画面，看不了录像！人家二百你五百」<span class="gray">—— 海康 C6LITE 1★</span></div>
-<div class="quote">「自带4G免流量，没有套路！联网速率很稳，远程实时查看、抓拍、调取视频加载快」<span class="gray">—— 小盯 5★</span></div>
+<div class="quote neg">「停车监控：这个最坑！！！每个月得好几十的G的流量钱 并没有事先说明 纯纯暗坑」<span class="gray">—— 70迈 X800</span><span class="stars s1">1★ 差评</span></div>
+<div class="quote neg">「所谓无限流量就是远程能查看下当前画面，看不了录像！人家二百你五百」<span class="gray">—— 海康 C6LITE</span><span class="stars s1">1★ 差评</span></div>
+<div class="quote">「自带4G免流量，没有套路！联网速率很稳，远程实时查看、抓拍、调取视频加载快」<span class="gray">—— 小盯</span><span class="stars s5">5★ 好评</span></div>
 <div class="fnote c"><b>小结：</b>27条付费原声：负面/暗坑<b>13条</b> vs 正向6条；负面全部源于「规则没说清楚」或「承诺兑现落差」——这正是G980H「权益分层明示」可以<b>零成本占位</b>的心智空白</div>
 
 <h3>跟/守清单</h3>
@@ -276,7 +297,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <div class="warn"><b>锚点风险提示：</b>套包229的沟通话术若继续按「流量109+云存199=308，套包省79」的拆分锚定，会把用户注意力引向两个单档的高拒绝率（50%/26%）；建议锚定方向改为与竞品对照的「全包总价」（免流款云存另收年费300-500 vs 套包229全含），避开自比拆分。</div>
 
 
-<h2 class="sec d">五、定价建议汇总<span class="tag">PSM价带 × 竞品启示</span></h2>
+<h2 class="sec d" id="sec5">五、定价建议汇总<span class="tag">PSM价带 × 竞品启示</span></h2>
 <table>
 <tr><th>档位</th><th class="c">现价</th><th class="c">PSM可接受区间</th><th>建议价带</th><th>动作要点</th></tr>
 <tr><td><b>套包</b>（流量+30天云存）</td><td class="c">229</td><td class="c">168.3-180</td><td><b>30天档：维持229，强化权益锚定</b></td><td>30天档不降价：靠「全包诚实价」叙事+竞品云存年费对照，促销节点可下探至199试探OPP敏感带</td></tr>
@@ -288,7 +309,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <div class="insight"><b>一句话结论：</b>套包229是「对的定位、贵的沟通」——市场没有全包玩家，定位机会真实；但流量109与云服务199两档单卖价格都压在体验人群可接受线之上，免费期结束（12.19）前若不调整流量档或强化权益感知，76%的摇摆用户会流向换卡。</div>
 
 
-<h2 class="sec">六、口径边界与下阶段计划<span class="tag">结论的生命线</span></h2>
+<h2 class="sec" id="sec6">六、口径边界与下阶段计划<span class="tag">结论的生命线</span></h2>
 <table>
 <tr><th>本报告已回答</th><th>本报告不回答（12月底深度报告）</th></tr>
 <tr><td>体验人群的价格可接受区间与敏感度拐点（PSM 46人）</td><td class="red">真实购买转化率</td></tr>
@@ -298,6 +319,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 </table>
 <div class="fnote"><b>小结：</b>时间线：首月流量免费至<b>12.19</b>，到期转化窗口观测从12.19起；新品用户回访按上市2周后口径<b>12.6</b>后启动——两项均为12月底深度报告（v2.0）的主数据源。</div>
 
+<button id="backtop" title="回到顶部">↑</button>
 <footer>G980H 4G增值服务研究 · 阶段结论（11.30节点）｜ 数据：PSM 46人全量回收 + 新品跟踪表11.19-11.30全量40条 + 京东9款680条评价归集 ｜ 2026-11-30</footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
@@ -310,15 +332,14 @@ c_bundle.setOption({
  legend:{data:['便宜','划算','贵','太贵'],top:10,right:16,itemWidth:14,itemHeight:8,textStyle:{fontSize:12}},
  grid:{left:56,right:70,top:60,bottom:40},
  tooltip:{trigger:'axis'},
- grid:{left:56,right:70,top:44,bottom:40},
- xAxis:{type:'value',min:100,max:260,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}'}},
- yAxis:{type:'value',max:100,name:'占比',axisLabel:{formatter:'{value}%'}},
+ xAxis:{type:'value',min:100,max:260,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}',color:'#666'},axisLine:{lineStyle:{color:'#d5ded8'}},splitLine:{lineStyle:{color:'#f0f4f2'}}},
+ yAxis:{type:'value',max:100,name:'占比',axisLabel:{formatter:'{value}%',color:'#666'},axisLine:{lineStyle:{color:'#d5ded8'}},splitLine:{lineStyle:{color:'#f0f4f2'}}},
  series:[
   {name:'便宜',type:'line',smooth:true,data:D_bundle.px.map(function(v,i){return [D_bundle.px[i],D_bundle.cheap[i]]}),itemStyle:{color:'#2BBD6E'},lineStyle:{width:2}},
   {name:'划算',type:'line',smooth:true,data:D_bundle.px.map(function(v,i){return [D_bundle.px[i],D_bundle.barg[i]]}),itemStyle:{color:'#00B050'},lineStyle:{width:2}},
   {name:'贵',type:'line',smooth:true,data:D_bundle.px.map(function(v,i){return [D_bundle.px[i],D_bundle.exp[i]]}),itemStyle:{color:'#F39C12'},lineStyle:{width:2}},
   {name:'太贵',type:'line',smooth:true,data:D_bundle.px.map(function(v,i){return [D_bundle.px[i],D_bundle.tol[i]]}),itemStyle:{color:'#E74C3C'},lineStyle:{width:2}},
-  {name:'',type:'line',markLine:{symbol:'none',silent:true,lineStyle:{color:'#E74C3C',type:'dashed',width:2},label:{formatter:'官方229',position:'insideEndTop',color:'#E74C3C'},data:[{xAxis:229}]},data:[]},
+  {name:'',type:'line',markLine:{symbol:'none',silent:true,lineStyle:{color:'#E74C3C',type:'dashed',width:2},label:{formatter:'官方229',position:'insideEndTop',color:'#E74C3C',fontWeight:600,backgroundColor:'#fff',borderColor:'#E74C3C',borderWidth:1,padding:[3,8],borderRadius:4,shadowBlur:4,shadowColor:'rgba(0,0,0,.15)'},data:[{xAxis:229}]},data:[]},
   {name:'交点',type:'scatter',markPoint:{symbol:'circle',symbolSize:9,itemStyle:{color:'#333'},label:{show:true,position:'top',distance:6,backgroundColor:'rgba(255,255,255,.92)',padding:[2,4],borderRadius:3,fontSize:11,color:'#333'},data:[{coord:[159.0,28.3],name:'PMC',label:{formatter:'PMC 159.0元'}},{coord:[190.0,19.6],name:'PME',label:{formatter:'PME 190.0元'}},{coord:[168.3,29.7],name:'IPP',label:{formatter:'IPP 168.3元'}},{coord:[180.0,17.4],name:'OPP',label:{formatter:'OPP 180.0元'}}]},data:[]}
  ]
 });
@@ -330,16 +351,15 @@ c_traffic.setOption({
  legend:{data:['便宜','划算','贵','太贵'],top:10,right:16,itemWidth:14,itemHeight:8,textStyle:{fontSize:12}},
  grid:{left:56,right:70,top:60,bottom:40},
  tooltip:{trigger:'axis'},
- grid:{left:56,right:70,top:44,bottom:40},
- xAxis:{type:'value',min:90,max:120,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}'}},
- yAxis:{type:'value',max:100,name:'占比',axisLabel:{formatter:'{value}%'}},
+ xAxis:{type:'value',min:90,max:120,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}',color:'#666'},axisLine:{lineStyle:{color:'#d5ded8'}},splitLine:{lineStyle:{color:'#f0f4f2'}}},
+ yAxis:{type:'value',max:100,name:'占比',axisLabel:{formatter:'{value}%',color:'#666'},axisLine:{lineStyle:{color:'#d5ded8'}},splitLine:{lineStyle:{color:'#f0f4f2'}}},
  series:[
   {name:'便宜',type:'line',smooth:true,data:D_traffic.px.map(function(v,i){return [D_traffic.px[i],D_traffic.cheap[i]]}),itemStyle:{color:'#2BBD6E'},lineStyle:{width:2}},
   {name:'划算',type:'line',smooth:true,data:D_traffic.px.map(function(v,i){return [D_traffic.px[i],D_traffic.barg[i]]}),itemStyle:{color:'#00B050'},lineStyle:{width:2}},
   {name:'贵',type:'line',smooth:true,data:D_traffic.px.map(function(v,i){return [D_traffic.px[i],D_traffic.exp[i]]}),itemStyle:{color:'#F39C12'},lineStyle:{width:2}},
   {name:'太贵',type:'line',smooth:true,data:D_traffic.px.map(function(v,i){return [D_traffic.px[i],D_traffic.tol[i]]}),itemStyle:{color:'#E74C3C'},lineStyle:{width:2}},
-  {name:'',type:'line',markLine:{symbol:'none',silent:true,lineStyle:{color:'#E74C3C',type:'dashed',width:2},label:{formatter:'官方109',position:'insideEndTop',color:'#E74C3C'},data:[{xAxis:109}]},data:[]},
-  {name:'交点',type:'scatter',markPoint:{symbol:'circle',symbolSize:9,itemStyle:{color:'#333'},label:{show:true,position:'top',distance:6,backgroundColor:'rgba(255,255,255,.92)',padding:[2,4],borderRadius:3,fontSize:11,color:'#333'},data:[{coord:[98.1,21.7],name:'PMC',label:{formatter:'PMC 98.1元'}},{coord:[99.7,18.3],name:'PME',label:{formatter:'PME 99.7元'}},{coord:[98.6,30.4],name:'IPP',label:{formatter:'IPP 98.6元'}},{coord:[99.3,16.4],name:'OPP',label:{formatter:'OPP 99.3元'}}]},data:[]}
+  {name:'',type:'line',markLine:{symbol:'none',silent:true,lineStyle:{color:'#E74C3C',type:'dashed',width:2},label:{formatter:'官方109',position:'insideEndTop',color:'#E74C3C',fontWeight:600,backgroundColor:'#fff',borderColor:'#E74C3C',borderWidth:1,padding:[3,8],borderRadius:4,shadowBlur:4,shadowColor:'rgba(0,0,0,.15)'},data:[{xAxis:109}]},data:[]},
+  {name:'交点',type:'scatter',markPoint:{symbol:'circle',symbolSize:9,itemStyle:{color:'#333'},label:{show:true,backgroundColor:'rgba(255,255,255,.92)',padding:[2,4],borderRadius:3,fontSize:11,color:'#333'},data:[{coord:[98.1,21.7],name:'PMC',label:{formatter:'PMC 98.1元',position:'left',distance:10}},{coord:[99.7,18.3],name:'PME',label:{formatter:'PME 99.7元',position:'top',distance:34}},{coord:[98.6,30.4],name:'IPP',label:{formatter:'IPP 98.6元',position:'left',distance:10,offset:[0,-26]}},{coord:[99.3,16.4],name:'OPP',label:{formatter:'OPP 99.3元',position:'right',distance:10}}]},data:[]}
  ]
 });
 
@@ -350,19 +370,21 @@ c_cloud.setOption({
  legend:{data:['便宜','划算','贵','太贵'],top:10,right:16,itemWidth:14,itemHeight:8,textStyle:{fontSize:12}},
  grid:{left:56,right:70,top:60,bottom:40},
  tooltip:{trigger:'axis'},
- grid:{left:56,right:70,top:44,bottom:40},
- xAxis:{type:'value',min:60,max:210,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}'}},
- yAxis:{type:'value',max:100,name:'占比',axisLabel:{formatter:'{value}%'}},
+ xAxis:{type:'value',min:60,max:210,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}',color:'#666'},axisLine:{lineStyle:{color:'#d5ded8'}},splitLine:{lineStyle:{color:'#f0f4f2'}}},
+ yAxis:{type:'value',max:100,name:'占比',axisLabel:{formatter:'{value}%',color:'#666'},axisLine:{lineStyle:{color:'#d5ded8'}},splitLine:{lineStyle:{color:'#f0f4f2'}}},
  series:[
   {name:'便宜',type:'line',smooth:true,data:D_cloud.px.map(function(v,i){return [D_cloud.px[i],D_cloud.cheap[i]]}),itemStyle:{color:'#2BBD6E'},lineStyle:{width:2}},
   {name:'划算',type:'line',smooth:true,data:D_cloud.px.map(function(v,i){return [D_cloud.px[i],D_cloud.barg[i]]}),itemStyle:{color:'#00B050'},lineStyle:{width:2}},
   {name:'贵',type:'line',smooth:true,data:D_cloud.px.map(function(v,i){return [D_cloud.px[i],D_cloud.exp[i]]}),itemStyle:{color:'#F39C12'},lineStyle:{width:2}},
   {name:'太贵',type:'line',smooth:true,data:D_cloud.px.map(function(v,i){return [D_cloud.px[i],D_cloud.tol[i]]}),itemStyle:{color:'#E74C3C'},lineStyle:{width:2}},
-  {name:'',type:'line',markLine:{symbol:'none',silent:true,lineStyle:{color:'#E74C3C',type:'dashed',width:2},label:{formatter:'官方199',position:'insideEndTop',color:'#E74C3C'},data:[{xAxis:199}]},data:[]},
+  {name:'',type:'line',markLine:{symbol:'none',silent:true,lineStyle:{color:'#E74C3C',type:'dashed',width:2},label:{formatter:'官方199',position:'insideEndTop',color:'#E74C3C',fontWeight:600,backgroundColor:'#fff',borderColor:'#E74C3C',borderWidth:1,padding:[3,8],borderRadius:4,shadowBlur:4,shadowColor:'rgba(0,0,0,.15)'},data:[{xAxis:199}]},data:[]},
   {name:'交点',type:'scatter',markPoint:{symbol:'circle',symbolSize:9,itemStyle:{color:'#333'},label:{show:true,position:'top',distance:6,backgroundColor:'rgba(255,255,255,.92)',padding:[2,4],borderRadius:3,fontSize:11,color:'#333'},data:[{coord:[100.5,26.1],name:'PMC',label:{formatter:'PMC 100.5元'}},{coord:[128.5,22.8],name:'PME',label:{formatter:'PME 128.5元'}},{coord:[119.0,34.8],name:'IPP',label:{formatter:'IPP 119.0元'}},{coord:[119.0,17.4],name:'OPP',label:{formatter:'OPP 119.0元'}}]},data:[]}
  ]
 });
 
+var pb=document.getElementById('progress');var bt=document.getElementById('backtop');
+window.addEventListener('scroll',function(){var h=document.body.scrollHeight-window.innerHeight;pb.style.width=(window.scrollY/h*100)+'%';bt.classList.toggle('show',window.scrollY>600);});
+bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 window.addEventListener('resize', function(){[c_bundle,c_traffic,c_cloud].forEach(function(c){c.resize()})});
 </script>
 </body>
