@@ -26,9 +26,16 @@ h2.sec.b{border-left-color:#F39C12}h2.sec.b .tag{background:#F39C12}
 h2.sec.c{border-left-color:#3498DB}h2.sec.c .tag{background:#3498DB}
 h2.sec.d{border-left-color:#E74C3C}h2.sec.d .tag{background:#E74C3C}
 .srcnote{font-size:12px;color:var(--gray);margin:0 0 14px 17px}
+.fnote{font-size:13px;line-height:1.75;border-left:5px solid var(--green);background:#effaf3;border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0 16px}
+.fnote b{color:var(--green)}
+.fnote.b{border-left-color:var(--orange);background:#fdf6ec}
+.fnote.b b{color:var(--orange)}
+.fnote.c{border-left-color:var(--blue);background:#eef5fb}
+.fnote.c b{color:var(--blue)}
+.fnote .k{font-weight:600;color:var(--dark)}
 h3{font-size:15.5px;margin:20px 0 8px;color:var(--dark)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
-.kpi{background:#fff;border-radius:12px;padding:16px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.kpi{background:#fff;border-radius:12px;padding:16px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid var(--green2)}
 .kpi .v{font-size:26px;font-weight:700;color:var(--red)}
 .kpi .v.g{color:var(--green)}.kpi .v.b{color:var(--blue)}.kpi .v.o{color:var(--orange)}
 .kpi .l{font-size:12px;color:var(--gray);margin-top:2px}
@@ -36,6 +43,8 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;ove
 th{background:var(--green);color:#fff;padding:9px 8px;text-align:left;font-weight:600;white-space:nowrap}
 td{padding:8px;border-bottom:1px solid #eef2f0;vertical-align:middle}
 tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#f7faf8}
+tr:hover td{background:#eef7f1}
 td.c,th.c{text-align:center;vertical-align:middle}
 .red{color:var(--red);font-weight:600}
 .orange{color:var(--orange);font-weight:600}
@@ -55,7 +64,9 @@ td.c,th.c{text-align:center;vertical-align:middle}
 .insight b{color:var(--green)}
 .warn{background:#fdf6ec;border:1px solid #f5deb3;border-radius:12px;padding:16px 18px;margin:16px 0;font-size:13px}
 .warn b{color:var(--orange)}
-.chart{width:100%;height:400px;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:10px 0 4px}
+.chart-title{font-size:13.5px;font-weight:600;color:var(--dark);background:#fff;border-radius:12px 12px 0 0;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:12px 16px 0;margin:14px 0 0}
+.chart-title .dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--green);margin-right:6px}
+.chart{width:100%;height:400px;background:#fff;border-radius:0 0 12px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:0 0 4px}
 .priceband{background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:14px 0}
 .band{display:flex;align-items:stretch;gap:0;margin:14px 0 4px}
 .bseg{flex:1;padding:12px 14px;color:#fff;position:relative}
@@ -123,12 +134,15 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 </div>
 
 <h3>三档套餐 PSM 四曲线与价格交点</h3>
+<div class="chart-title"><span class="dot"></span>套包（流量+30天云存）· PSM四曲线</div>
 <div class="chart" id="ch_bundle"></div>
-<p class="small gray" style="margin-left:4px">套包（流量+30天云存）：PMC 159 / IPP 168.3 / OPP 180 / PME 190，可接受区间 168.3-180元；官方229（红虚线）落在「太贵」曲线快速上行区，高出可接受上限27%</p>
+<div class="fnote"><b>小结：</b>可接受区间 <span class="k">168.3-180元</span>（PMC 159 / IPP 168.3 / OPP 180 / PME 190）；官方229（红虚线）落在「太贵」曲线快速上行区，<b>高出可接受上限27%</b></div>
+<div class="chart-title"><span class="dot"></span>仅流量 · PSM四曲线</div>
 <div class="chart" id="ch_traffic"></div>
-<p class="small gray" style="margin-left:4px">仅流量：四交点收敛于98.1-99.7元——体验人群对流量的心理定价高度一致地落在<b>百元线以下</b>；官方109贴线但「促销才买」57%</p>
+<div class="fnote"><b>小结：</b>四交点收敛于 <span class="k">98.1-99.7元</span>——体验人群对流量的心理定价高度一致地落在<b>百元线以下</b>；官方109贴线但「促销才买」57%</div>
+<div class="chart-title"><span class="dot"></span>仅云服务 · PSM四曲线</div>
 <div class="chart" id="ch_cloud"></div>
-<p class="small gray" style="margin-left:4px">仅云服务：IPP=OPP=119元为可接受上限；官方199高出67%，且46人中23人直接「太贵不买」——三档中拒绝率最高</p>
+<div class="fnote"><b>小结：</b>IPP=OPP=<span class="k">119元</span> 为可接受上限；官方199高出67%，且46人中23人直接「太贵不买」——<b>三档中拒绝率最高</b></div>
 
 <h3>官方定价第一反应对照</h3>
 <table>
@@ -137,7 +151,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <tr><td>仅流量</td><td class="c"><b>109</b></td><td class="c red">10人 · 22%</td><td class="c">26人 · 57%</td><td class="c">8人 · 17%</td><td class="c">2人 · 4%</td><td>99.3</td><td class="orange">+10%</td></tr>
 <tr><td>仅云服务</td><td class="c"><b>199</b></td><td class="c red">23人 · 50%</td><td class="c">17人 · 37%</td><td class="c">5人 · 11%</td><td class="c">1人 · 2%</td><td>119</td><td class="red">+67%</td></tr>
 </table>
-<p class="small gray">第一反应=问卷直接展示官方定价后单选；「划算会买」最高仅11%，没有一档过半正向——套包229与云服务199的沟通成本高于价格本身的落差</p>
+<div class="fnote"><b>小结：</b>第一反应=问卷直接展示官方定价后单选；「划算会买」最高仅<b>11%</b>，没有一档过半正向——套包229与云服务199的<b>沟通成本高于价格本身的落差</b></div>
 
 <h3>换卡分流意愿（免费期后行为预判）</h3>
 <table>
@@ -147,7 +161,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <tr><td>看自己流量卡费用再定</td><td class="c">6</td><td class="c">13%</td><td>与上项合计潜在分流28%</td></tr>
 <tr><td>坚定续官方套餐</td><td class="c">4</td><td class="c">9%</td><td>仅靠默认续费无法支撑转化</td></tr>
 </table>
-<p class="small gray">用户自主报价「一定买」中位99元/年（P25=80/P75=149，40人有效作答）——与套包可接受区间差约70元，这个差额要靠「云存+轨迹+视频通知」的权益感知去填</p>
+<div class="fnote"><b>小结：</b>用户自主报价「一定买」中位 <span class="k">99元/年</span>（P25=80/P75=149，40人有效作答）——与套包可接受区间差约70元，这个差额要靠「云存+轨迹+视频通知」的<b>权益感知去填</b></div>
 
 <h3>用户建议TOP主题（46人开放题）</h3>
 <table>
@@ -190,7 +204,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <tr><td>流量规则类其他<br><span class="small gray">流量规则 / 远程查看是否要流量 / 其他运营商流量卡</span></td><td class="c"><b>3</b></td><td class="c">8%</td></tr>
 <tr><td>关闭速度显示咨询<br><span class="small gray">11.30新增，有赞售后</span></td><td class="c"><b>1</b></td><td class="c">3%</td></tr>
 </table>
-<p class="small gray">价格/权益规则类（流量收费4+云录类3+流量规则类3+云盒加装8）共18条占45%——与PSM「价格敏感」结论互为印证；J列共28个标签、其中20个仅1条，上市初期问题面分散、除云盒加装与流量资费外尚无集中点。按渠道看：<b>有赞（售前15条）问的是「值不值得买、怎么装」</b>——云盒加装7/安装类4/流量收费2/远程查看1/质保1，全是购买决策前规则确认，且开售前（11.19-21）就有9条涌入；<b>400在线（售后17条）是使用问题主入口</b>——功能与安装咨询8、流量云录规则5、疑似缺陷3、云盒1，面最宽；<b>京东自营（售后5条）偏使用门槛</b>——工作模式/电子说明书/流量收费/远程查看流量各1，外加1例缺陷换货；<b>400热线（售后2条）是重问题通道</b>——云录购买咨询与无法开机升级售后各1，量小但分量重</p>
+<div class="fnote b"><b>小结：</b>价格/权益规则类（流量收费4+云录类3+流量规则类3+云盒加装8）共18条占<b>45%</b>——与PSM「价格敏感」结论互为印证；J列共28个标签、其中20个仅1条，上市初期问题面分散、除云盒加装与流量资费外尚无集中点。按渠道看：<b>有赞（售前15条）问的是「值不值得买、怎么装」</b>——云盒加装7/安装类4/流量收费2/远程查看1/质保1，全是购买决策前规则确认，且开售前（11.19-21）就有9条涌入；<b>400在线（售后17条）是使用问题主入口</b>——功能与安装咨询8、流量云录规则5、疑似缺陷3、云盒1，面最宽；<b>京东自营（售后5条）偏使用门槛</b>——工作模式/电子说明书/流量收费/远程查看流量各1，外加1例缺陷换货；<b>400热线（售后2条）是重问题通道</b>——云录购买咨询与无法开机升级售后各1，量小但分量重</div>
 <h3>用户问题原声（按飞书J列标签 · 40条全量）</h3>
 <table>
 <tr><th class="c">类型（J列标签）</th><th class="c">反馈量</th><th>用户问题原声（时间｜渠道·售前/售后｜问题）</th></tr>
@@ -223,7 +237,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <tr><td class="c">远程查看是否要流量咨询</td><td class="c"><b>1</b>条<br><span class="small gray">售后京东自营1</span></td><td><div class="vrow"><b>11.28｜京东自营·售后｜</b>看视频是不是要流量</div></td></tr>
 <tr><td class="c">APP连接咨询</td><td class="c"><b>1</b>条<br><span class="small gray">售后400在线1</span></td><td><div class="vrow"><b>11.29｜400在线·售后｜</b>记录仪不显示画面，咨询记录仪APP登录密码及连接方法；</div></td></tr>
 </table>
-<p class="small gray">缺陷类原声附客服解决方案；疑似缺陷5条含换货1例（靠近不提醒）、升级售后1例（无法开机），其余为设置/固件类指导解决</p>
+<div class="fnote b"><b>小结：</b>缺陷类原声附客服解决方案；疑似缺陷5条含换货1例（靠近不提醒）、升级售后1例（无法开机），其余为设置/固件类指导解决</div>
 
 <div class="insight"><b>初期信号判断：</b>①首月免费期内用户已在密集追问「免费期后怎么收费」——价格沟通窗口就是现在，不是12.19到期时；②「是否支持其他运营商流量卡」「能否换卡」类咨询与PSM换卡意愿76%摇摆形成闭环，换卡分流是真实威胁；③疑似缺陷5条均为个案，初期质量面平稳，问题重心在「规则讲清楚」而非产品本身。</div>
 
@@ -239,15 +253,15 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <div class="bseg high"><h5>旗舰影像带 · 1176-1260元</h5><p>70迈X800/A810P/海康G9——4G是配件生意，边界全靠小字</p></div>
 </div>
 <div class="bandline"><span>¥269</span><span>¥523</span><span>¥833</span><span>¥1260</span></div>
-<p class="small gray" style="margin-top:10px">G980H设备价<b>1499元</b>，定价在旗舰影像带（1176-1260元）之上——是9款对比池中最高硬件价，因此4G服务费的「全包含透明」更需作为硬件溢价的价值兑现；服务年费锚点见下。</p>
-<p class="small gray" style="margin-top:6px">硬件之外，4G服务年费的竞品锚点：<b>70迈A810P流量年化60元</b>（1GB/月）；<b>神眸流量免费+云存单卖</b>（30天档基础版143/智能版191元年价）——套包229的「流量+云存」合并价无直接对标，但拆开看每一头都有更便宜的锚</p>
+<div class="fnote c"><b>小结：</b>G980H设备价 <span class="k">1499元</span>，定价在旗舰影像带（1176-1260元）之上——是9款对比池中<b>最高硬件价</b>，因此4G服务费的「全包含透明」更需作为硬件溢价的价值兑现。</div>
+<div class="fnote c"><b>小结：</b>硬件之外，4G服务年费的竞品锚点：<b>70迈A810P流量年化60元</b>（1GB/月）；<b>神眸流量免费+云存单卖</b>（30天档基础版143/智能版191元年价）——套包229的「流量+云存」合并价无直接对标，但<b>拆开看每一头都有更便宜的锚</b></div>
 </div>
 
 <h3>竞品付费原声的启示（680条中27条付费相关）</h3>
 <div class="quote neg">「停车监控：这个最坑！！！每个月得好几十的G的流量钱 并没有事先说明 纯纯暗坑」<span class="gray">—— 70迈 X800 1★</span></div>
 <div class="quote neg">「所谓无限流量就是远程能查看下当前画面，看不了录像！人家二百你五百」<span class="gray">—— 海康 C6LITE 1★</span></div>
 <div class="quote">「自带4G免流量，没有套路！联网速率很稳，远程实时查看、抓拍、调取视频加载快」<span class="gray">—— 小盯 5★</span></div>
-<p class="small gray">27条付费原声：负面/暗坑13条 vs 正向6条；负面全部源于「规则没说清楚」或「承诺兑现落差」——这正是G980H「权益分层明示」可以零成本占位的心智空白</p>
+<div class="fnote c"><b>小结：</b>27条付费原声：负面/暗坑<b>13条</b> vs 正向6条；负面全部源于「规则没说清楚」或「承诺兑现落差」——这正是G980H「权益分层明示」可以<b>零成本占位</b>的心智空白</div>
 
 <h3>跟/守清单</h3>
 <table>
@@ -265,9 +279,11 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <h2 class="sec d">五、定价建议汇总<span class="tag">PSM价带 × 竞品启示</span></h2>
 <table>
 <tr><th>档位</th><th class="c">现价</th><th class="c">PSM可接受区间</th><th>建议价带</th><th>动作要点</th></tr>
-<tr><td><b>套包</b>（流量+30天云存）</td><td class="c">229</td><td class="c">168.3-180</td><td><b>维持229，强化权益锚定<br>+新增7天档129-159</b></td><td>30天档不降价：靠「全包诚实价」叙事+竞品云存年费对照，促销节点可下探至199试探OPP敏感带；<b>新增7天档套包（流量+7天云存，建议129-159）</b>——46人中6人明确要「7天/14天短周期套包」（「月包半月包周包，7天云存储+7天轨迹」「云录分3天7天定价，30天对每天开车的不实用」），与仅云存7天档（59-79）、30天套包（229）形成三级梯度，覆盖「事件留证+基础流量」的摇摆人群；⚠️7天档价格为竞品锚点+梯度外推值，PSM未直接测试该SKU</td></tr>
+<tr><td><b>套包</b>（流量+30天云存）</td><td class="c">229</td><td class="c">168.3-180</td><td><b>30天档：维持229，强化权益锚定</b></td><td>30天档不降价：靠「全包诚实价」叙事+竞品云存年费对照，促销节点可下探至199试探OPP敏感带</td></tr>
+<tr><td class="small gray">套包 · 新增7天档<br>（流量+7天云存）</td><td class="c small gray">—</td><td class="c small gray">PSM未测</td><td><b>7天档：129-159</b></td><td><b>46人中6人明确要「7天/14天短周期套包」</b>（「月包半月包周包，7天云存储+7天轨迹」「云录分3天7天定价，30天对每天开车的不实用」），与仅云存7天档（59-79）、30天套包（229）形成三级梯度，覆盖「事件留证+基础流量」的摇摆人群；⚠️7天档价格为竞品锚点+梯度外推值，PSM未直接测试该SKU</td></tr>
 <tr><td><b>仅流量</b></td><td class="c">109</td><td class="c">98.6-99.3</td><td><b class="red">89-99</b></td><td>下探至百元线以内：对齐体验人群心理定价，压制换卡分流（自办卡年化约120）</td></tr>
-<tr><td><b>仅云服务</b></td><td class="c">199</td><td class="c">IPP=OPP=119</td><td><b class="red">30天档99-129<br>7天档59-79</b></td><td>云存多档位：①30天档下探至99-129（199拒绝率50%为三档最高，改变「划算会买」仅2%的塌方状态）；②新增7天档59-79——46人中5人主动建议缩短云存天数降价（「云录时长考虑缩短到7天」「云服务3天到7天循环足以」），7天档覆盖「只求取证留证」的轻需求人群，与神眸7天档76-124元段位贴身竞争</td></tr>
+<tr><td><b>仅云服务</b></td><td class="c">199</td><td class="c">IPP=OPP=119</td><td><b class="red">30天档：99-129</b></td><td>30天档下探至99-129（199拒绝率50%为三档最高，改变「划算会买」仅2%的塌方状态）</td></tr>
+<tr><td class="small gray">仅云服务 · 新增7天档</td><td class="c small gray">—</td><td class="c small gray">PSM未测</td><td><b class="red">7天档：59-79</b></td><td><b>46人中5人主动建议缩短云存天数降价</b>（「云录时长考虑缩短到7天」「云服务3天到7天循环足以」），7天档覆盖「只求取证留证」的轻需求人群，与神眸7天档76-124元段位贴身竞争</td></tr>
 </table>
 <div class="insight"><b>一句话结论：</b>套包229是「对的定位、贵的沟通」——市场没有全包玩家，定位机会真实；但流量109与云服务199两档单卖价格都压在体验人群可接受线之上，免费期结束（12.19）前若不调整流量档或强化权益感知，76%的摇摆用户会流向换卡。</div>
 
@@ -280,7 +296,7 @@ footer{margin-top:40px;text-align:center;color:var(--gray);font-size:12px}
 <tr><td>竞品市场结构、付费痛点与G980H定位机会</td><td class="red">留存与退订行为</td></tr>
 <tr><td>定价建议方向与跟/守清单</td><td class="red">真实购买人群画像（回访12.6后启动，30-50人/批）</td></tr>
 </table>
-<p class="small gray">时间线：首月流量免费至12.19，到期转化窗口观测从12.19起；新品用户回访按上市2周后口径12.6后启动——两项均为12月底深度报告（v2.0）的主数据源。</p>
+<div class="fnote"><b>小结：</b>时间线：首月流量免费至<b>12.19</b>，到期转化窗口观测从12.19起；新品用户回访按上市2周后口径<b>12.6</b>后启动——两项均为12月底深度报告（v2.0）的主数据源。</div>
 
 <footer>G980H 4G增值服务研究 · 阶段结论（11.30节点）｜ 数据：PSM 46人全量回收 + 新品跟踪表11.19-11.30全量40条 + 京东9款680条评价归集 ｜ 2026-11-30</footer>
 </div>
@@ -290,6 +306,9 @@ var D_bundle={"px": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,
 
 var c_bundle = echarts.init(document.getElementById('ch_bundle'));
 c_bundle.setOption({
+ title:{text:'套包（流量+30天云存） · PSM四曲线与价格交点',left:16,top:6,textStyle:{fontSize:14,fontWeight:600,color:'#333'}},
+ legend:{data:['便宜','划算','贵','太贵'],top:10,right:16,itemWidth:14,itemHeight:8,textStyle:{fontSize:12}},
+ grid:{left:56,right:70,top:60,bottom:40},
  tooltip:{trigger:'axis'},
  grid:{left:56,right:70,top:44,bottom:40},
  xAxis:{type:'value',min:100,max:260,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}'}},
@@ -307,6 +326,9 @@ c_bundle.setOption({
 
 var c_traffic = echarts.init(document.getElementById('ch_traffic'));
 c_traffic.setOption({
+ title:{text:'仅流量 · PSM四曲线与价格交点',left:16,top:6,textStyle:{fontSize:14,fontWeight:600,color:'#333'}},
+ legend:{data:['便宜','划算','贵','太贵'],top:10,right:16,itemWidth:14,itemHeight:8,textStyle:{fontSize:12}},
+ grid:{left:56,right:70,top:60,bottom:40},
  tooltip:{trigger:'axis'},
  grid:{left:56,right:70,top:44,bottom:40},
  xAxis:{type:'value',min:90,max:120,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}'}},
@@ -324,6 +346,9 @@ c_traffic.setOption({
 
 var c_cloud = echarts.init(document.getElementById('ch_cloud'));
 c_cloud.setOption({
+ title:{text:'仅云服务 · PSM四曲线与价格交点',left:16,top:6,textStyle:{fontSize:14,fontWeight:600,color:'#333'}},
+ legend:{data:['便宜','划算','贵','太贵'],top:10,right:16,itemWidth:14,itemHeight:8,textStyle:{fontSize:12}},
+ grid:{left:56,right:70,top:60,bottom:40},
  tooltip:{trigger:'axis'},
  grid:{left:56,right:70,top:44,bottom:40},
  xAxis:{type:'value',min:60,max:210,name:'元/年',nameLocation:'middle',nameGap:26,axisLabel:{formatter:'{value}'}},
