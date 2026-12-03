@@ -6,16 +6,16 @@
 <title>取消分享用户回访报告（终版）</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f7;color:#333;line-height:1.7}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f7;color:#333;line-height:1.8}
 .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 40px}
 .head{background:linear-gradient(135deg,#00B050,#2BBD6E);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:22px}
-.head h1{font-size:26px;margin-bottom:8px}
-.head .sub{font-size:13.5px;opacity:.92}
+.head h1{font-size:26px;margin-bottom:10px}
+.head .sub{font-size:14px;opacity:.95;line-height:1.7}
 .kpis{display:flex;gap:14px;margin-bottom:22px;flex-wrap:wrap}
 .kpi{flex:1;min-width:150px;background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.kpi .lab{font-size:13px;color:#999;margin-bottom:4px}
+.kpi .lab{font-size:13.5px;color:#666;margin-bottom:4px}
 .kpi .val{font-size:30px;font-weight:700;color:#E74C3C}
-.kpi .note{font-size:12px;color:#999;margin-top:2px}
+.kpi .note{font-size:12px;color:#999;margin-top:2px;line-height:1.5}
 .sec{background:#fff;border-radius:12px;padding:26px 30px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .sec h2{font-size:19px;color:#00B050;border-left:4px solid #00B050;padding-left:10px;margin-bottom:16px}
 .sec h3{font-size:15.5px;margin:18px 0 10px;color:#333}
@@ -25,11 +25,10 @@ td{padding:8px 10px;border-bottom:1px solid #eee;vertical-align:top}
 tr:hover td{background:#fafdfa}
 .red{color:#E74C3C;font-weight:600}
 .green{color:#00B050;font-weight:600}
-.orange{color:#F39C12;font-weight:600}
 .gray{color:#999}
 .bar{height:8px;border-radius:4px;background:#eee;min-width:60px}
 .bar i{display:block;height:8px;border-radius:4px;background:#00B050}
-.insight{background:#f7fbf8;border-left:4px solid #00B050;border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;font-size:13.5px}
+.insight{background:#f7fbf8;border-left:4px solid #00B050;border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;font-size:14px}
 .insight.warn{background:#fdf5f2;border-color:#E74C3C}
 .insight.info{background:#f4f9fd;border-color:#2980B9}
 .quote{font-size:12.5px;color:#666}
@@ -40,98 +39,98 @@ tr:hover td{background:#fafdfa}
 </head>
 <body>
 <div class="wrap">
-<div class="head"><h1>取消分享用户回访报告（终版）</h1><div class="sub">名单口径：抽样名单 600 人 ｜ 回访期：2026-11-25 至 2026-12-02 ｜ 数据截至 2026-12-03 09:00</div></div>
+<div class="head"><h1>取消分享用户回访报告（终版）</h1><div class="sub">我们给 600 个「取消过设备分享」的用户打了电话，打通并完整聊了 44 个人。<br>这份报告讲清楚两件事：这 44 个人<b>为什么取消</b>，以及他们<b>平时怎么用分享</b>。</div></div>
 <div class="kpis">
-<div class="kpi"><div class="lab">成功访问</div><div class="val num">44</div><div class="note">尹燕玲 22 · 卜文庆 22</div></div>
-<div class="kpi"><div class="lab">外呼成功率</div><div class="val num">7.6%</div><div class="note">成功 / 有效外呼 582</div></div>
-<div class="kpi"><div class="lab">非主动取消占比</div><div class="val num">68%</div><div class="note">30/44 名成功受访者</div></div>
-<div class="kpi"><div class="lab">真实主动取消</div><div class="val num">14</div><div class="note">功能相关仅 7 例</div></div>
+<div class="kpi"><div class="lab">打通并聊成</div><div class="val num">44 人</div><div class="note">尹燕玲 22 人 · 卜文庆 22 人</div></div>
+<div class="kpi"><div class="lab">打电话的成功率</div><div class="val num">7.6%</div><div class="note">打 100 个电话，聊成的不到 8 个</div></div>
+<div class="kpi"><div class="lab">其实并没真取消的</div><div class="val num">68%</div><div class="note">44 人里 30 人：要么压根没取消过，要么不是自己取消的</div></div>
+<div class="kpi"><div class="lab">真自己取消的</div><div class="val num">14 人</div><div class="note">其中跟功能有关的只有 7 个</div></div>
 </div>
-<div class="sec"><h2>一、核心结论</h2>
-<div class="insight warn"><b>1. 取消日志 ≠ 功能不满。</b>44 名成功受访者中 30 人（68%）并非主动取消：21 人从未主动取消分享、9 人取消来自设备重绑/退货等流转操作。真实主动取消仅 14 人（32%），其中与功能体验相关的仅 7 例（卡顿、断网、隐私、观看过频、换位置等）。以取消日志直接推断功能流失会显著高估问题。</div>
-<div class="insight warn"><b>2. 主动取消的第一大原因是人际关系/角色变更（5 例）。</b>大夫离职、同事离职、班主任更换、宠物寄养家长更换、项目换甲方——被分享方角色变化后自然终止，属正常生命周期，无法也不应通过功能优化挽回。</div>
-<div class="insight"><b>3. 分享的核心价值是家人协同看护。</b>23/44 的分享对象为家人（父母/伴侣/子女/兄弟姐妹），看家、看孩子、看老人是三大场景；6 例为角色型/小微场景（店铺分享给同事、教室分享给班主任、医院值班室分享给大夫、工地分享给甲方、宠物寄养分享给家长）。</div>
-<div class="insight info"><b>4. 可落地的功能机会点：</b>①分享备注（用户分不清家人多个手机号哪个注册了 APP，且分享记录只显示手机号无法辨认对象）②老人端操作简化（父母绑定/分享操作困难需子女代办）③分享有效期设置 ④微信链接直接分享。多数受访者对现有功能表示满足。</div>
+<div class="sec"><h2>一、先说结论</h2>
+<div class="insight warn"><b>1. 最大的发现：聊成的 44 个人里，30 个（将近 7 成）其实根本没取消过分享。</b><br>其中 21 个人直接说「我没取消过啊」，另外 9 个人的「取消」是设备出毛病、重新绑定、退货这些操作顺带产生的记录。<br>所以<b>后台看到的「取消分享」数字，不能直接当成用户对功能不满意</b>。真自己动手取消的只有 14 个人，这里面跟功能体验沾边的只有 7 个（卡顿、断网、隐私、对方看得太勤、设备挪地方）。</div>
+<div class="insight warn"><b>2. 真取消的 14 个人里，排第一的原因是：看的人换人了（5 例）。</b><br>大夫离职了、班主任换班了、同事离职了、宠物寄养结束后换主人了、项目换甲方了——对面的人走了，分享自然就停了。这种取消拦不住，也不用拦。</div>
+<div class="insight"><b>3. 分享这个功能，本质是给家里人用的。</b><br>44 人里 23 人分享给家人（爸妈、对象、孩子），干的都是看家、看孩子、看老人这些事。另外有 6 个挺有意思的用法：店铺摄像头分享给同事、教室摄像头分享给班主任、医院值班室分享给大夫、工地摄像头分享给甲方、宠物寄养时分享给宠物主人。</div>
+<div class="insight info"><b>4. 值得改的 4 件事：</b><br>① <b>分享时能认出「这是谁」</b>——用户想分享给家人，但家人有好几个手机号，记不住哪个号注册了 APP，想分享不知道填哪个；分享记录里也只显示一串手机号，认不出对方是谁<br>② <b>老人不会操作</b>——绑定、分享都得子女回家代办<br>③ <b>分享能设有效期</b>——到期自动断，不用手动取消<br>④ <b>微信里点链接就能接受分享</b>——不用专门下载 APP<br>也要说明：大多数受访者说「现在挺好，没啥要改的」。</div>
 </div>
-<div class="sec"><h2>二、44 名成功受访者：取消行为逐人编码</h2>
-<table><tr><th>编码</th><th>人数</th><th>占比</th><th>说明</th></tr>
-<tr><td class="green">从未主动取消</td><td class="num">21</td><td class="num">47.7%</td><td>明确表示从未主动取消分享（含 2 人从未使用过分享功能）</td></tr>
-<tr><td class="green">设备重绑/退货引发</td><td class="num">9</td><td class="num">20.5%</td><td>设备死机重绑、退货解绑、寄回售后等设备流转引发</td></tr>
-<tr><td class="red">人际关系/角色变更</td><td class="num">5</td><td class="num">11.4%</td><td>被分享方角色变更：大夫/同事离职、换班主任、寄养家长更换、项目换甲方</td></tr>
-<tr><td >隐私顾虑</td><td class="num">2</td><td class="num">4.5%</td><td>摄像头换位置到卧室产生隐私顾虑；吵架期间不想被看到</td></tr>
-<tr><td >性能问题（卡顿/断网）</td><td class="num">2</td><td class="num">4.5%</td><td>分享后观看卡顿；设备断网不好用</td></tr>
-<tr><td >其他主动取消</td><td class="num">2</td><td class="num">4.5%</td><td>主动取消但原因不便回答/记录不完整</td></tr>
-<tr><td >设备换位置</td><td class="num">1</td><td class="num">2.3%</td><td>设备换位置后取消</td></tr>
-<tr><td >分享对象过多</td><td class="num">1</td><td class="num">2.3%</td><td>分享对象过多主动精简</td></tr>
-<tr><td >对方观看过于频繁</td><td class="num">1</td><td class="num">2.3%</td><td>对方观看过于频繁</td></tr>
+<div class="sec"><h2>二、44 个人逐个问下来，答案分成这几类</h2>
+<table><tr><th>他们的回答</th><th>人数</th><th>占比</th><th>具体是怎么回事</th></tr>
+<tr><td class="green">「我没取消过」</td><td class="num">21</td><td class="num">47.7%</td><td>说「我没取消过」「家里就 2 个人看，没必要取消」这类话；其中 2 个人压根没用过分享功能</td></tr>
+<tr><td class="green">设备折腾产生的取消</td><td class="num">9</td><td class="num">20.5%</td><td>摄像头死机重新绑定、设备退货、寄回售后——设备一动，分享记录跟着变了</td></tr>
+<tr><td class="red">看的人换人了</td><td class="num">5</td><td class="num">11.4%</td><td>大夫离职、班主任换班、同事离职、宠物换主人、项目换甲方——对面的人走了</td></tr>
+<tr><td >隐私顾虑</td><td class="num">2</td><td class="num">4.5%</td><td>摄像头挪到卧室了不想被看；吵架期间不想让对方看</td></tr>
+<tr><td >卡顿、断网</td><td class="num">2</td><td class="num">4.5%</td><td>好几个人一起看会卡；设备断网不好用，把设备收起来了</td></tr>
+<tr><td >取消了但没说原因</td><td class="num">2</td><td class="num">4.5%</td><td>确实取消了，但原因不方便说，或记录没记全</td></tr>
+<tr><td >设备挪地方</td><td class="num">1</td><td class="num">2.3%</td><td>设备从一个位置挪到了另一个位置</td></tr>
+<tr><td >分享的人太多</td><td class="num">1</td><td class="num">2.3%</td><td>分享出去的人太多，主动精简</td></tr>
+<tr><td >对方看得太勤</td><td class="num">1</td><td class="num">2.3%</td><td>对方点开看得太频繁，不想要了</td></tr>
 </table>
-<div class="insight">非主动取消（从未取消 + 设备流转）合计 <b>30 人（68.2%）</b>；主动取消 14 人（31.8%），其中人际关系/角色变更 5 例、隐私 2 例、性能 2 例、关系波动临时取消 2 例、其他 3 例。</div>
+<div class="insight">简单说：绿字的两类（没取消过 + 设备折腾）加起来 30 人，占了 68%。真正因为「不想分享了」而动手取消的是 14 人——其中看的人换人了 5 个、隐私 2 个、卡顿断网 2 个、吵架赌气 2 个、其他 3 个。</div>
 </div>
-<div class="sec"><h2>三、主动取消的真实原因（14 例）</h2>
-<h3>3.1 人际关系/角色变更（5 例，第一大类）</h3>
-<table><tr><th>场景</th><th>用户原话</th></tr>
+<div class="sec"><h2>三、真取消了的人，当时发生了什么（14 例）</h2>
+<h3>看的人换人了（5 例，最多的一类）</h3>
+<table><tr><th>哪儿的事</th><th>用户原话</th></tr>
 <tr><td>医院值班室</td><td class="quote">「大夫离职了，就取消」</td></tr>
 <tr><td>学校教室</td><td class="quote">「班主任更换班级，会取消分享，分享给其他班主任」</td></tr>
-<tr><td>职场</td><td class="quote">「同事离职了取消」</td></tr>
+<tr><td>上班的地方</td><td class="quote">「同事离职了取消」</td></tr>
 <tr><td>宠物寄养</td><td class="quote">「家长更换就会取消」</td></tr>
 <tr><td>工地项目</td><td class="quote">「项目结束后，换项目就会取消原来的甲方，分享给新项目甲方」</td></tr>
 </table>
-<h3>3.2 隐私顾虑（2 例）</h3>
-<table><tr><th>场景</th><th>用户原话</th></tr>
-<tr><td>摄像头换到卧室</td><td class="quote">「摄像头换到卧室时，有隐私，取消」</td></tr>
-<tr><td>关系波动期</td><td class="quote">「吵架不想被看到」</td></tr>
+<h3>不想被看到了（2 例）</h3>
+<table><tr><th>哪儿的事</th><th>用户原话</th></tr>
+<tr><td>摄像头挪到卧室</td><td class="quote">「摄像头换到卧室时，有隐私，取消」</td></tr>
+<tr><td>吵架期间</td><td class="quote">「吵架不想被看到」</td></tr>
 </table>
-<h3>3.3 性能问题（2 例）</h3>
-<table><tr><th>场景</th><th>用户原话</th></tr>
-<tr><td>多人同时观看卡顿</td><td class="quote">「分享后有卡顿情况就会取消」</td></tr>
+<h3>用着不爽（2 例）</h3>
+<table><tr><th>哪儿的事</th><th>用户原话</th></tr>
+<tr><td>多人一起看会卡</td><td class="quote">「分享后有卡顿情况就会取消」</td></tr>
 <tr><td>设备断网</td><td class="quote">「不好用断网后取消，把设备拿下来」</td></tr>
 </table>
-<h3>3.4 其他（5 例）</h3>
-<table><tr><th>类型</th><th>用户原话</th></tr>
-<tr><td>关系波动临时取消（后恢复）</td><td class="quote">「吵架的时候会取消分享，和好后再次分享」「当下不方便，取消又重新分享」</td></tr>
-<tr><td>分享对象过多</td><td class="quote">「人多了就取消了」</td></tr>
-<tr><td>对方观看过频</td><td class="quote">「我对象太频繁」</td></tr>
-<tr><td>设备换位置</td><td class="quote">「换位置了取消分享」</td></tr>
-<tr><td>原因不便回答</td><td class="quote">「不便回答」</td></tr>
+<h3>其他（5 例）</h3>
+<table><tr><th>情况</th><th>用户原话</th></tr>
+<tr><td>吵架赌气取消了，和好又分享回去</td><td class="quote">「吵架的时候会取消分享，和好后再次分享」「当下不方便，取消又重新分享」</td></tr>
+<tr><td>分享的人太多</td><td class="quote">「人多了就取消了」</td></tr>
+<tr><td>对方看得太勤</td><td class="quote">「我对象太频繁」</td></tr>
+<tr><td>设备挪地方</td><td class="quote">「换位置了取消分享」</td></tr>
+<tr><td>没说原因</td><td class="quote">「不便回答」</td></tr>
 </table>
-<div class="insight warn">14 例主动取消中，仅 7 例与功能体验直接相关（性能 2 + 隐私 2 + 对象管理 2 + 换位置 1 = 7 例可归类，其余为关系/角色自然终止与个人情境）。功能侧最值得回应的是<b>多人同看卡顿</b>与<b>分享对象管理</b>。</div>
+<div class="insight warn">14 例里，真正值得产品管一管的：①<b>多人一起看会卡</b>（直接导致用户取消）②<b>分享对象管理</b>（人多了想精简、想控制对方看不看）。隐私类属于用户自己的情境变化，功能上只能做到「取消方便」。至于「人走了」这类，就别花力气了。</div>
 </div>
-<div class="sec"><h2>四、分享场景与真实用法</h2>
-<table><tr><th>维度</th><th>发现</th></tr>
-<tr><td>分享对象</td><td>家人（父母/伴侣/子女/兄弟姐妹/亲戚）为主（23/44）；角色型场景 6 例：店铺→同事、教室→班主任、医院值班室→大夫、工地→甲方、宠物寄养→家长</td></tr>
-<tr><td>看护场景</td><td>看家/院子/门口为最高频（15+ 例），看孩子/老人其次；延伸场景：看宠物、看店呼叫店主、楼道租房安全、门前包裹异常</td></tr>
-<tr><td>使用感知</td><td>「大家每天都会看」「家人一起看」「都能同时看」「刚需功能」——家人协同是分享的核心价值，多位受访者称无改进需求</td></tr>
-<tr><td>分享方式</td><td>扫码分享为主流；手机号分享有使用但被吐槽「记不住家人多个号哪个注册了APP」；1 例老人需子女回家代办绑定分享</td></tr>
+<div class="sec"><h2>四、大家平时怎么用分享功能</h2>
+<table><tr><th>问什么</th><th>答案</th></tr>
+<tr><td>分享给谁</td><td>大部分是家人：爸妈、对象、孩子、兄弟姐妹（23/44）。另外 6 个特殊用法：店铺→同事、教室→班主任、医院值班室→大夫、工地→甲方、宠物寄养→宠物主人</td></tr>
+<tr><td>用来看什么</td><td>最多的是看家、看院子、看门口；其次看孩子、看老人。还有看宠物、看店来人呼叫店主、楼道安全、门口有没有包裹这些用法</td></tr>
+<tr><td>什么感受</td><td>「大家每天都会看」「家人一起看」「都能同时看」「刚需功能」——一家人一起看，就是分享的核心价值。不少人直接说没啥要改的</td></tr>
+<tr><td>怎么分享的</td><td>主流是扫码。用手机号分享的人吐槽：家人好几个号，记不住哪个号注册了 APP，想分享不知道填哪个。还有老人不会操作，得子女回家代办</td></tr>
 </table>
 </div>
-<div class="sec"><h2>五、分享功能痛点与改进期望</h2>
-<h3>5.1 体验痛点</h3>
-<table><tr><th>痛点</th><th>频次</th><th>用户原声</th></tr>
+<div class="sec"><h2>五、用户吐槽了什么、盼着什么</h2>
+<h3>吐槽</h3>
+<table><tr><th>吐槽</th><th>几个人</th><th>用户原话</th></tr>
 <tr><td>老人不会操作</td><td class="num red">2</td><td class="quote">「分享给老人，他们不会操作」「父母绑定、分享操作比较困难，需要儿子回来重新操作」</td></tr>
-<tr><td>多人同看卡顿</td><td class="num">1</td><td class="quote">「同时观看，存在卡顿」（该用户因此取消）</td></tr>
-<tr><td>二维码时效短</td><td class="num">1</td><td class="quote">「二维码要扫码，而且 1 周就过期了」</td></tr>
-<tr><td>跨 APP 不互通</td><td class="num">1</td><td class="quote">「老公使用摄像机APP没法扫码分享，必须下载智慧生活才可以」</td></tr>
-<tr><td>手机号分享门槛</td><td class="num">1</td><td class="quote">「家人用好几个号，记不住哪个号注册的APP」——手机号分享时无法确认对方账号是否正确</td></tr>
-<tr><td>被分享者看不到历史云录</td><td class="num">1</td><td class="quote">「分享后，分享者看不到之前的云录」</td></tr>
+<tr><td>多人一起看会卡</td><td class="num">1</td><td class="quote">「同时观看，存在卡顿」（这个人就因为卡取消了）</td></tr>
+<tr><td>二维码一周就过期</td><td class="num">1</td><td class="quote">「二维码要扫码，而且 1 周就过期了」</td></tr>
+<tr><td>家人没法互相扫码</td><td class="num">1</td><td class="quote">「老公使用摄像机APP没法扫码分享，必须下载智慧生活才可以」</td></tr>
+<tr><td>记不住家人哪个号注册了APP</td><td class="num">1</td><td class="quote">「家人用好几个号，记不住哪个号注册的APP」——想用手机号分享，不知道该填哪个</td></tr>
+<tr><td>分享后看不到以前的云录</td><td class="num">1</td><td class="quote">「分享后，分享者看不到之前的云录」</td></tr>
 <tr><td>加载慢</td><td class="num">1</td><td class="quote">「加载慢」</td></tr>
 </table>
-<div class="insight info">「手机号分享认不出/记不住家人账号」的用户原声与数据侧「分享记录只显示手机号」的观察相互印证：手机号既是分享的入口门槛（发起方记不住），也是分享记录的辨认障碍（列表认不出对象）。分享备注 + 更友好的账号识别（如显示昵称/头像）可直接回应这一问题。</div>
-<h3>5.2 改进期望</h3>
-<table><tr><th>期望</th><th>用户原声</th></tr>
-<tr><td>分享设置有效期（临时分享）</td><td class="quote">「分享朋友时，能设定一个有效期，比如到几月几号」</td></tr>
-<tr><td>微信链接直接分享</td><td class="quote">「分享生成链接，微信发给家人，家人直接点同意；设置转发无效」</td></tr>
-<tr><td>多数无改进需求</td><td class="quote">「目前已经满足，没有」「体验挺好的，没有问题」</td></tr>
+<div class="insight info">「手机号」两头添堵：想分享时，不知道家人哪个号注册了 APP，无从下手；看分享记录时，只显示一串手机号，认不出对方是谁。做「分享备注」和「显示昵称/头像」能把两头都解决。</div>
+<h3>盼着的功能</h3>
+<table><tr><th>盼什么</th><th>用户原话</th></tr>
+<tr><td>分享能设个期限</td><td class="quote">「分享朋友时，能设定一个有效期，比如到几月几号」</td></tr>
+<tr><td>微信点链接就能接受分享</td><td class="quote">「分享生成链接，微信发给家人，家人直接点同意；设置转发无效」</td></tr>
+<tr><td>大多数人：不用改</td><td class="quote">「目前已经满足，没有」「体验挺好的，没有问题」</td></tr>
 </table>
 </div>
-<div class="sec"><h2>六、结论与建议</h2>
-<div class="insight">1. <b>口径修正：</b>取消分享日志中约 2/3 为非主动取消（从未取消 + 设备流转）。后续监控「取消率」指标时建议剥离设备重绑类事件，单列「主动取消率」，避免高估功能流失。</div>
-<div class="insight warn">2. <b>产品优先级：</b>分享备注（已规划）与账号识别优化直接回应本次回访验证的双向手机号障碍；老人端操作简化（代办/引导）服务占比最高的家人场景；多人同看卡顿是唯一直接导致取消的性能问题。</div>
-<div class="insight info">3. <b>人群洞察：</b>长时长取消 + 老用户人群外呼接通意愿显著更高（3C 成功 14 人居首）；快速试探层新用户外呼基本无效，如需再次调研建议改用 APP 内触达。</div>
-<div class="insight">4. <b>关系/角色变更类取消（5 例）属正常生命周期</b>，不建议投入产品资源；其中教室/医院/宠物寄养等角色型场景提示存在轻量 B 端使用形态，可关注被分享方变更的便捷操作。</div>
+<div class="sec"><h2>六、这轮回访教会我们的事</h2>
+<div class="insight">1. <b>别被「取消」吓到。</b>后台的取消记录里约 2/3 不是用户主动取消（没取消过 + 设备折腾）。以后看「取消率」，建议把设备重绑的剔除掉，单看「主动取消率」，不然会高估问题。</div>
+<div class="insight warn">2. <b>要改就改这三样：</b>分享备注 + 显示昵称/头像（解决手机号两头的麻烦）、老人端简化操作（家人场景是主流）、多人同看卡顿（唯一直接把用户取消掉的性能问题）。</div>
+<div class="insight info">3. <b>打电话打不通新用户。</b>取消时间长、用得久的老用户接电话意愿高（3C 类成功 14 人最多）；新用户基本打不通。以后再调研新用户，别打电话了，改 APP 内弹问卷。</div>
+<div class="insight">4. <b>「人走了」式的取消（5 例）是正常现象</b>，不用管。但教室、医院、宠物寄养这些用法说明有小 B 端的场景在，可以顺手把「换人时转移分享」做方便点。</div>
 </div>
-<div class="sec"><h2>附录：回访执行进度（600 人名单）</h2>
-<p style="font-size:13.5px;color:#666;margin-bottom:8px">已记录回访 <b class="num">598</b>/600 人（100%），其中 16 人因账号未绑手机号未外呼，2 人待拨；有效外呼 582 人。</p>
-<table><tr><th>接通情况</th><th>记录数</th><th>占比</th><th style="width:32%"></th></tr>
+<div class="sec"><h2>附录：600 人名单打了一圈，打通情况如何</h2>
+<p style="font-size:13.5px;color:#666;margin-bottom:8px">600 人里，打了电话或有记录的 <b class="num">598</b> 人；其中 16 人账号没绑手机号没法打，2 人还没来得及打；真正拨出去的 <b class="num">582</b> 个电话。</p>
+<table><tr><th>什么情况</th><th>几个</th><th>占比</th><th style="width:32%"></th></tr>
 <tr><td >无人接听</td><td class="num">235</td><td class="num">39.3%</td><td><div class="bar"><i style="width:39.297658862876254%;background:#b9c4bb"></i></div></td></tr>
 <tr><td >用户拒绝</td><td class="num">164</td><td class="num">27.4%</td><td><div class="bar"><i style="width:27.424749163879596%;background:#b9c4bb"></i></div></td></tr>
 <tr><td >直接挂断</td><td class="num">110</td><td class="num">18.4%</td><td><div class="bar"><i style="width:18.394648829431436%;background:#b9c4bb"></i></div></td></tr>
@@ -140,18 +139,18 @@ tr:hover td{background:#fafdfa}
 <tr><td class="green">成功访问</td><td class="num">44</td><td class="num">7.4%</td><td><div class="bar"><i style="width:7.357859531772576%;background:#00B050"></i></div></td></tr>
 <tr><td >无手机号</td><td class="num">16</td><td class="num">2.7%</td><td><div class="bar"><i style="width:2.6755852842809364%;background:#b9c4bb"></i></div></td></tr>
 <tr style="font-weight:600"><td>合计</td><td class="num">598</td><td class="num">100%</td><td></td></tr></table>
-<h3>细类 × 外呼表现</h3>
-<table><tr><th>细类</th><th>已触达</th><th>成功访问</th><th>成功率</th></tr>
-<tr><td>2D 短时取消·老用户</td><td class="num">18</td><td class="num">3</td><td class="num" class="green">16.7%</td></tr>
-<tr><td>3A 中期取消(8-90天)</td><td class="num">60</td><td class="num">7</td><td class="num" class="green">11.7%</td></tr>
-<tr><td>3C 超长取消(>365天)</td><td class="num">150</td><td class="num">14</td><td class="num" >9.3%</td></tr>
-<tr><td>2A 极速取消·新用户</td><td class="num">24</td><td class="num">2</td><td class="num" >8.3%</td></tr>
-<tr><td>2C 短时取消·新用户</td><td class="num">28</td><td class="num">2</td><td class="num" >7.1%</td></tr>
-<tr><td>2B 极速取消·老用户</td><td class="num">18</td><td class="num">1</td><td class="num" >5.6%</td></tr>
-<tr><td>3B 长期取消(91-365天)</td><td class="num">90</td><td class="num">5</td><td class="num" >5.6%</td></tr>
-<tr><td>2E 较长时长试探</td><td class="num">212</td><td class="num">10</td><td class="num" >4.7%</td></tr>
+<h3>哪类人接得多、哪类人接不着</h3>
+<table><tr><th>哪类用户</th><th>打了几个</th><th>聊成几个</th><th>成功率</th></tr>
+<tr><td>取消得快·老用户</td><td class="num">18</td><td class="num">3</td><td class="num" class="green">16.7%</td></tr>
+<tr><td>取消发生在 8-90 天前</td><td class="num">60</td><td class="num">7</td><td class="num" class="green">11.7%</td></tr>
+<tr><td>取消发生在一年前</td><td class="num">150</td><td class="num">14</td><td class="num" >9.3%</td></tr>
+<tr><td>刚装不久就取消·新用户</td><td class="num">24</td><td class="num">2</td><td class="num" >8.3%</td></tr>
+<tr><td>取消得快·新用户</td><td class="num">28</td><td class="num">2</td><td class="num" >7.1%</td></tr>
+<tr><td>刚装不久就取消·老用户</td><td class="num">18</td><td class="num">1</td><td class="num" >5.6%</td></tr>
+<tr><td>取消发生在 91-365 天前</td><td class="num">90</td><td class="num">5</td><td class="num" >5.6%</td></tr>
+<tr><td>用了一阵才取消</td><td class="num">212</td><td class="num">10</td><td class="num" >4.7%</td></tr>
 <tr style="font-weight:600"><td>合计</td><td class="num">598</td><td class="num">44</td><td class="num">7.4%</td></tr></table>
-<div class="insight">未接通 538 条中：明确拒绝 + 直接挂断 274 条、无人接听 + 关机 258 条——陌生来电防御强与号码活跃度下降并存，外呼是本次回访执行的核心瓶颈。</div>
+<div class="insight">没聊成的人里，明确拒绝 + 直接挂断 274 个（怕骚扰电话），无人接听 + 关机 258 个（号码可能不用了）。打电话做回访，瓶颈就在这。</div>
 </div>
-<div class="foot">取消分享用户回访报告（终版 v1.0）｜ 数据截至 2026-12-03 09:00 ｜ 尹燕玲</div>
+<div class="foot">取消分享用户回访报告（终版 v1.1）｜ 数据截至 2026-12-03 09:00 ｜ 尹燕玲</div>
 </div></body></html>
