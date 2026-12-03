@@ -76,6 +76,28 @@ tr:hover td{background:#fafdfa}
 .quote{font-size:12px;color:#666}
 .foot{text-align:center;color:#aaa;font-size:12px;padding:16px 0 6px}
 .num{font-variant-numeric:tabular-nums}
+/* 模块四：体检小卡 + 建议卡片 */
+.sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 14px}
+@media(max-width:640px){.sumgrid{grid-template-columns:1fr}}
+.sumcard{background:#f7fafb;border-radius:10px;padding:14px 16px;text-align:center}
+.sumcard .sv{font-size:20px;font-weight:800;color:#00B050}
+.sumcard .sl{font-size:12.5px;color:#888;margin-top:2px}
+.recgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:640px){.recgrid{grid-template-columns:1fr}}
+.rec{background:#fff;border:1px solid #e8ece9;border-radius:12px;padding:16px 18px;border-top:4px solid #00B050}
+.rec.blue{border-top-color:#2980B9}
+.rec.gray{border-top-color:#b9c4bb}
+.rec .rh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rec .rh .rico{font-size:20px}
+.rec .rh .rnm{font-size:15px;font-weight:700}
+.rec .rh .rtag{margin-left:auto;font-size:11px;font-weight:600;border-radius:10px;padding:2px 9px}
+.rec.g .rtag{background:#e8f6ec;color:#1e8e4e}
+.rec.blue .rtag{background:#eaf3fa;color:#2471a3}
+.rec.gray .rtag{background:#f2f3f4;color:#7f8c8d}
+.rec .row{display:flex;gap:8px;font-size:13px;margin:5px 0;line-height:1.55}
+.rec .row .k{flex:0 0 62px;font-weight:600;color:#555}
+.rec .row .v{color:#333}
+.rec .voice{margin-top:8px;background:#f7f9f8;border-radius:8px;padding:7px 11px;font-size:12px;color:#666}
 </style>
 </head>
 <body>
@@ -153,24 +175,47 @@ tr:hover td{background:#fafdfa}
 <div class="insight">小 B 用户不流失——他们只是不断把分享从旧的人转给新的人。<b>换人时转移分享的操作是否方便，是这群人最实在的需求</b>；分享能设有效期（寄养结束、项目结束自动断）也能省掉手动取消。</div>
 </div>
 <div class="sec"><h2>四、体验总结与改进建议</h2>
-<h3>4.1 体验总结</h3>
-<table><tr><th>方面</th><th>结论</th></tr>
-<tr><td>整体满意度</td><td>高。「满足、没问题」，限制从 5 人放宽到 10 人后体验改善明显</td></tr>
-<tr><td>核心价值</td><td>家庭协同看护「刚需功能」；小 B 场景是有价值的延伸形态</td></tr>
-<tr><td>主要摩擦</td><td>手机号分享的发起门槛、老人不会操作、二维码时效短、老旧 APP 不互通、云录规则缺说明</td></tr>
-<tr><td>功能相关取消</td><td class="red">仅 4 例</td></tr>
-</table>
-<h3>4.2 改进建议</h3>
-<table><tr><th>建议</th><th>解决什么</th><th>产品怎么做</th><th>用户原声</th></tr>
-<tr><td><b>分享备注 / 账号识别</b></td><td>发起分享时不知道对方哪个号注册了 APP</td><td>输入手机号后实时显示对方注册状态与昵称/头像，确认「是这个号」再发起；已分享列表支持加备注名</td><td class="quote">「家人用好几个号，记不住哪个号注册的APP」</td></tr>
-<tr><td><b>老人端操作简化</b></td><td>绑定、分享都得子女回家代办</td><td>「远程帮家人绑定/接受分享」：子女端发起，老人手机点一次确认（或短信链接直接接受）</td><td class="quote">「父母绑定、分享操作比较困难，需要儿子回来重新操作」</td></tr>
-<tr><td><b>多人同看性能优化</b></td><td>多人同时观看卡顿，直接导致取消</td><td>同设备多观众场景优化流分发（转码/低延迟模式），保障 3 人以上同看流畅</td><td class="quote">「分享后有卡顿情况就会取消」</td></tr>
-<tr><td><b>分享时明确说明云录规则</b></td><td>分享者看不到分享以前的云录，被误解为缺陷</td><td>分享流程内提示「被分享人仅可查看分享之后的云录像」；FAQ 同步说明</td><td class="quote">「分享后，分享者看不到之前的云录」</td></tr>
-<tr><td><b>换人转移分享便捷化（小B）</b></td><td>班主任/大夫/同事更替后要取消旧的、分享新的</td><td>支持「转移分享」：直接替换分享对象，设备、权限、设置原样保留</td><td class="quote">「班主任更换班级，会取消分享，分享给其他班主任」</td></tr>
-<tr><td><b>分享有效期设置</b></td><td>临时分享场景</td><td>发起分享时可选有效期（固定日期/天数），到期自动解除</td><td class="quote">「能设定一个有效期，比如到几月几号」</td></tr>
-<tr><td><b>微信链接接受分享</b></td><td>对方不用专门下载 APP</td><td>生成分享链接发微信，点击免下载直接接受（H5 降级观看）</td><td class="quote">「微信发给家人，家人直接点同意」</td></tr>
-</table>
-<div class="insight info">不建议投入的方向：「人走了」式取消（5 例）是正常生命周期；隐私、吵架类取消属用户个人情境，功能无法也无需干预。</div>
+<h3>4.1 体验体检</h3>
+<div class="sumgrid">
+<div class="sumcard"><div class="sv">满意度 高</div><div class="sl">「满足、没问题」；限制放宽到 10 人后改善明显</div></div>
+<div class="sumcard"><div class="sv">刚需功能</div><div class="sl">家庭协同看护为核心；小 B 场景是有价值的延伸</div></div>
+<div class="sumcard"><div class="sv" style="color:#E74C3C">功能相关取消 仅 4 例</div><div class="sl">多人同看卡顿 2 + 分享对象管理 2</div></div>
+</div>
+<h3>4.2 改进建议（绿=家庭群体 · 蓝=小B群体 · 灰=通用）</h3>
+<div class="recgrid">
+<div class="rec g"><div class="rh"><span class="rico">🔍</span><span class="rnm">分享备注 / 账号识别</span><span class="rtag">家庭</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">发起分享时不知道对方哪个号注册了 APP</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">输入手机号后实时显示对方注册状态与昵称/头像，确认「是这个号」再发起；已分享列表支持加备注名</span></div>
+<div class="voice">「家人用好几个号，记不住哪个号注册的APP」</div></div>
+<div class="rec g"><div class="rh"><span class="rico">👵</span><span class="rnm">老人端操作简化</span><span class="rtag">家庭</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">绑定、分享都得子女回家代办</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">「远程帮家人绑定/接受分享」：子女端发起，老人手机点一次确认（或短信链接直接接受）</span></div>
+<div class="voice">「父母绑定、分享操作比较困难，需要儿子回来重新操作」</div></div>
+<div class="rec g"><div class="rh"><span class="rico">📶</span><span class="rnm">多人同看性能优化</span><span class="rtag">家庭</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">多人同时观看卡顿，直接导致取消</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">同设备多观众场景优化流分发（转码/低延迟模式），保障 3 人以上同看流畅</span></div>
+<div class="voice">「分享后有卡顿情况就会取消」</div></div>
+<div class="rec g"><div class="rh"><span class="rico">🎬</span><span class="rnm">分享时说明云录规则</span><span class="rtag">家庭</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">分享者看不到分享以前的云录，被误解为缺陷</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">分享流程内提示「被分享人仅可查看分享之后的云录像」；FAQ 同步说明</span></div>
+<div class="voice">「分享后，分享者看不到之前的云录」（解释隐私保护设计后用户认可）</div></div>
+<div class="rec blue"><div class="rh"><span class="rico">🔄</span><span class="rnm">换人转移分享便捷化</span><span class="rtag">小B</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">班主任/大夫/同事更替后要取消旧的、分享新的</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">支持「转移分享」：直接替换分享对象，设备、权限、设置原样保留</span></div>
+<div class="voice">「班主任更换班级，会取消分享，分享给其他班主任」</div></div>
+<div class="rec blue"><div class="rh"><span class="rico">⏳</span><span class="rnm">分享有效期设置</span><span class="rtag">小B</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">临时分享场景（寄养结束、项目结束）要手动取消</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">发起分享时可选有效期（固定日期/天数），到期自动解除</span></div>
+<div class="voice">「分享朋友时，能设定一个有效期，比如到几月几号」</div></div>
+<div class="rec gray"><div class="rh"><span class="rico">💬</span><span class="rnm">微信链接接受分享</span><span class="rtag">通用</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">对方不用专门下载 APP</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">生成分享链接发微信，点击免下载直接接受（H5 降级观看）</span></div>
+<div class="voice">「分享生成链接，微信发给家人，家人直接点同意」</div></div>
+<div class="rec gray"><div class="rh"><span class="rico">🚫</span><span class="rnm">不建议投入</span><span class="rtag">—</span></div>
+<div class="row"><span class="k">痛 点</span><span class="v">「人走了」式取消（5 例）是正常生命周期；隐私、吵架类取消属用户个人情境</span></div>
+<div class="row"><span class="k">怎么做</span><span class="v">功能无法也无需干预，资源集中在上面 7 条</span></div>
+<div class="voice">「大夫离职了，就取消」</div></div>
+</div>
 </div>
 <div class="sec"><h2>附录：回访执行进度（600 人名单）</h2>
 <p style="font-size:13px;color:#666;margin-bottom:8px">打了电话或有记录的 <b class="num">598</b> 人（16 人无手机号没法打，2 人未拨）；真正拨出 <b class="num">582</b> 个电话。</p>
