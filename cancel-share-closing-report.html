@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>取消分享专项 · 项目结项报告</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f7;color:#333;line-height:1.75}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 40px}
+.head{background:linear-gradient(135deg,#00B050,#2BBD6E);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:22px}
+.head h1{font-size:25px;margin-bottom:10px}
+.head .sub{font-size:14px;opacity:.95;line-height:1.7}
+.head .kpi{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.head .kpi span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 14px;font-size:13px}
+.head .kpi b{font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.gcard{background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.gcard .big{font-size:34px;font-weight:800;color:#E74C3C;line-height:1.2}
+.gcard .big small{font-size:15px;font-weight:600;color:#E74C3C}
+.gcard .big.green{color:#00B050}.gcard .big.green small{color:#00B050}
+.gcard .tit{font-size:15.5px;font-weight:700;margin:6px 0 4px;color:#222}
+.gcard .desc{font-size:13px;color:#777;line-height:1.6}
+.sec{background:#fff;border-radius:12px;padding:26px 30px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sec h2{font-size:19px;color:#00B050;border-left:4px solid #00B050;padding-left:10px;margin-bottom:16px}
+.sec h3{font-size:15.5px;margin:18px 0 10px;color:#333}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:#f0f7f1;color:#333;padding:8px 10px;text-align:left;border-bottom:2px solid #00B050;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:top}
+tr:hover td{background:#fafdfa}
+.red{color:#E74C3C;font-weight:600}
+.green{color:#00B050;font-weight:600}
+.blue{color:#2980B9;font-weight:600}
+.gray{color:#999}
+.num{font-variant-numeric:tabular-nums}
+.insight{background:#f7fbf8;border-left:4px solid #00B050;border-radius:0 8px 8px 0;padding:11px 15px;margin:10px 0;font-size:13.5px}
+.insight.warn{background:#fdf5f2;border-color:#E74C3C}
+.insight.info{background:#f4f9fd;border-color:#2980B9}
+.done{color:#00B050;font-weight:700}
+/* 里程碑 */
+.ms{list-style:none;margin:6px 0}
+.ms li{position:relative;padding:6px 0 6px 24px;font-size:13.5px;border-left:2px solid #cfe8d8;margin-left:8px}
+.ms li:before{content:'';position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#00B050}
+.ms li .md{display:inline-block;min-width:64px;font-weight:700;color:#00B050}
+/* 建议卡 */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:640px){.rgrid{grid-template-columns:1fr}}
+.rcard{background:#fbfcfb;border:1px solid #e6efe9;border-radius:10px;padding:14px 16px}
+.rcard h4{font-size:14.5px;margin-bottom:4px}
+.rcard p{font-size:12.8px;color:#666;line-height:1.6}
+.rcard .tag{display:inline-block;border-radius:12px;padding:1px 10px;font-size:11.5px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag.g{background:#e8f6ec;color:#1e8e4e}
+.tag.bl{background:#eaf3fa;color:#2471a3}
+.tag.gr{background:#f2f3f4;color:#7f8c8d}
+/* 交付物 */
+.dl{list-style:none;margin:6px 0}
+.dl li{padding:7px 0;border-bottom:1px dashed #eee;font-size:13.5px}
+.dl li:last-child{border-bottom:none}
+.dl b{color:#333}
+.dl .lk{font-size:12.5px;color:#2980B9;word-break:break-all}
+.footer{text-align:center;color:#999;font-size:12px;padding:8px 0 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head"><h1>取消分享专项 · 项目结项报告</h1><div class="sub">分享功能优化及取消分享用户调研专项 ｜ 周期 2026.11.19 – 12.03，12.04 结项 ｜ 执行：尹燕玲、卜文庆</div>
+<div class="kpi"><span>周期 <b>11</b> 个工作日</span><span>全量分析 <b>1,636</b> 账号</span><span>抽样回访 <b>600</b> 人</span><span>深访成功 <b>44</b> 人</span><span>交付物 <b>7</b> 项</span></div></div>
+
+<div class="sec"><h2>一、项目概览</h2>
+<p style="font-size:14px">11 月 19 日「分享功能优化及取消分享用户调研工作讨论会」启动本专项。背景：后台数据显示分享取消率高达 94.8%，需要弄清用户为什么取消分享，并评估分享功能是否存在体验问题。</p>
+<p style="font-size:14px;margin-top:8px">项目分两条线推进：<b>数据线</b>对 1,636 个取消账号做全量分层分析，还原真实取消结构；<b>回访线</b>从分层结果中抽取 600 人电话回访，用真实用户的声音验证数据判断，最终产出改进建议。汇报对象：飞总。</p>
+<div class="insight info">一句话结论：<b>94.8% 的表面取消率是渠道账号制造的幻象，真实用户取消率 76.7%；回访 44 人中七成「取消」并非用户主动操作，功能相关取消仅 4 例——分享功能没有系统性问题，需求集中在「账号识别、老人端简化、换人转移」三个方向。</b></div>
+</div>
+
+<div class="sec"><h2>二、目标完成情况</h2>
+<table>
+<tr><th>启动会确定事项</th><th>调整情况</th><th>结果</th><th>状态</th></tr>
+<tr><td>分层用户名单导出（原定 11.26）</td><td>提前至 11.23 导出</td><td>1,636 账号三层结构（58 渠道 / 864 快速试探 / 714 正常家庭），600 人抽样名单手机号回填率 97.2%</td><td class="done">✅ 完成</td></tr>
+<tr><td>一对一电话回访（原定目标 100 人）</td><td>12.01 调整为 600 人全部接触、成功多少算多少</td><td>598/600 触达、拨出 582 通、深访成功 44 人（7.6%），尹燕玲 22 + 卜文庆 22</td><td class="done">✅ 完成</td></tr>
+<tr><td>回访提纲编制</td><td>11.20 定版（v0.2 · 问句式 + 开放式追问）</td><td>六模块提纲 + PUSH 预告 + 外呼系统号，回访链路就绪</td><td class="done">✅ 完成</td></tr>
+<tr><td>数据分析报告</td><td>由阶段报告升级为三报告体系</td><td>数据洞察篇 + 电话回访篇 + 融合终版报告</td><td class="done">✅ 完成</td></tr>
+</table>
+<div class="insight">启动会确定的全部事项按期或提前完成；回访目标 12.01 根据实际接通情况调整为「600 人全部接触」后收官。</div>
+</div>
+
+<div class="sec"><h2>三、项目里程碑</h2>
+<ul class="ms">
+<li><span class="md">11.19</span>专项启动会，确定调研方向与分工（会议纪要存档）</li>
+<li><span class="md">11.20</span>项目规划文档、回访提纲 v0.2 定版</li>
+<li><span class="md">11.23</span>分层用户名单导出（1,636 账号）</li>
+<li><span class="md">11.24</span>全量数据分析完成：人群三层定版 + 600 人抽样名单</li>
+<li><span class="md">11.25</span>数据洞察报告定版；回访正式启动</li>
+<li><span class="md">11.26</span>回访触达加码（PUSH 预告 + 外呼系统号）</li>
+<li><span class="md">12.01</span>回访目标调整为「600 人全部接触」</li>
+<li><span class="md">12.03</span>回访收官（44 人深访）；融合终版报告交付</li>
+<li><span class="md">12.04</span>项目结项</li>
+</ul>
+</div>
+
+<div class="sec"><h2>四、交付物清单</h2>
+<ul class="dl">
+<li><b>《取消分享专项报告 · 数据洞察 × 电话回访》（融合终版）</b><br><span class="lk">https://yanlingyin001.github.io/reports/cancel-share-final-report.html</span></li>
+<li><b>数据洞察篇</b>（1,636 账号全量分析，2026.11.26 定版）<br><span class="lk">https://yanlingyin001.github.io/reports/cancel-share-analysis.html</span></li>
+<li><b>电话回访篇</b>（44 人深访分析，2026.12.03 定版）<br><span class="lk">https://yanlingyin001.github.io/reports/cancel-share-revisit-report.html</span></li>
+<li><b>回访名单表</b>（飞书表格三 sheet：原始清单 1,636 / 抽样名单 600 / 回访池 659，19 列含回访记录）<br><span class="lk">https://my.feishu.cn/sheets/Wb0EsFdkBhUSgctGPCKcyCXOnVf</span></li>
+<li><b>项目规划文档</b>（飞书 docx，含字段清单附录与口径更新）</li>
+<li><b>回访提纲 v0.2</b>（飞书 docx，六模块问句式提纲）</li>
+<li><b>启动会会议纪要</b>（2026.11.19，纳米录音笔记）</li>
+</ul>
+</div>
+
+<div class="sec"><h2>五、核心发现</h2>
+<div class="grid">
+<div class="gcard"><div class="big">94.8%<small> → 76.7%</small></div><div class="tit">表面取消率严重失真</div><div class="desc">58 个渠道账号（占 3.5%）贡献 87.7% 分享、90.0% 取消；剔除后真实用户取消率 76.7%</div></div>
+<div class="gcard"><div class="big">3<small> 层人群</small></div><div class="tit">取消账号结构定版</div><div class="desc">58 渠道批量 / 864 快速试探 / 714 正常家庭——各层性质完全不同，不能混在一个口径里看</div></div>
+<div class="gcard"><div class="big">64%<small> · 28/44 人</small></div><div class="tit">「取消」日志七成不是用户真在取消</div><div class="desc">没取消过 21 人 + 设备重绑/退货连带记录 7 人；用取消日志衡量功能不满会放大三倍</div></div>
+<div class="gcard"><div class="big green">4<small> 例</small></div><div class="tit">功能相关取消仅 4 例</div><div class="desc">多人同看卡顿 2 + 分享对象太多 1 + 看得太勤 1——功能无系统性问题</div></div>
+</div>
+<div class="grid">
+<div class="gcard"><div class="big">86%<small> vs 14%</small></div><div class="tit">两大群体画像分化</div><div class="desc">家庭看护 38 人（看家看娃看老人，刚需功能）；小 B 场景 6 人（寄养店/教室/值班室/工地/店铺，摄像头是管理工具）</div></div>
+<div class="gcard"><div class="big">27<small> 人（71%）</small></div><div class="tit">家庭群体取消非主动</div><div class="desc">真取消的 11 人原因全在家里：吵架临时 2、隐私 2、卡顿断网 2 等——本质是家庭关系与生活的变化，不是产品问题</div></div>
+</div>
+<div class="insight warn">对业务的直接含义：①取消率等总指标在评估分享功能前须先剔除渠道层；②「快速试探」高频群体多为设备重绑/退货连带记录，不代表体验失败；③小 B 场景（约 14%）不流失，只是不断把分享从旧人转给新人——「换人转移」是被低估的真实需求。</div>
+</div>
+
+<div class="sec"><h2>六、产品改进建议</h2>
+<div class="rgrid">
+<div class="rcard"><h4>🔍 分享备注 / 账号识别<span class="tag g">家庭</span></h4><p>输入手机号后实时显示对方注册状态与昵称/头像，确认「是这个号」再发起；已分享列表支持加备注名</p></div>
+<div class="rcard"><h4>👵 老人端操作简化<span class="tag g">家庭</span></h4><p>「远程帮家人绑定/接受分享」：子女端发起，老人手机点一次确认（或短信链接直接接受）</p></div>
+<div class="rcard"><h4>📶 多人同看性能优化<span class="tag g">家庭</span></h4><p>同设备多观众场景优化流分发，保障 3 人以上同看流畅——回访中唯一直接导致取消的功能问题</p></div>
+<div class="rcard"><h4>🎬 分享时说明云录规则<span class="tag g">家庭</span></h4><p>分享流程内提示「被分享人仅可查看分享之后的云录像」，FAQ 同步说明</p></div>
+<div class="rcard"><h4>🔄 换人转移分享<span class="tag bl">小B</span></h4><p>支持「转移分享」：直接替换分享对象，设备、权限、设置原样保留</p></div>
+<div class="rcard"><h4>⏳ 分享有效期设置<span class="tag bl">小B</span></h4><p>发起分享时可选有效期（固定日期/天数），到期自动解除——寄养、项目类临时场景</p></div>
+<div class="rcard"><h4>💬 微信链接接受分享<span class="tag gr">通用</span></h4><p>生成分享链接发微信，点击免下载直接接受（H5 降级观看），降低对方使用门槛</p></div>
+<div class="rcard" style="background:#f7f7f7;border-color:#e8e8e8"><h4>🚫 不建议投入<span class="tag gr">排除</span></h4><p>「人走了」式取消（5 例）是正常生命周期；隐私、吵架类取消属用户个人情境，功能无法也无需干预</p></div>
+</div>
+<div class="insight info">建议优先级：账号识别（家庭群体发起门槛第一痛点）→ 老人端简化 + 多人同看性能（家庭主场景）→ 换人转移 + 有效期（小 B 场景延伸）。</div>
+</div>
+
+<div class="sec"><h2>七、遗留事项与后续建议</h2>
+<table>
+<tr><th>事项</th><th>说明</th><th>建议</th></tr>
+<tr><td>17 人无手机号</td><td>抽样名单中 15 邮箱账号 + 2 异常，未拨</td><td>占比 2.8%，对结论无实质影响，不再补拨</td></tr>
+<tr><td>分享备注功能（二期）</td><td>启动会确定的分享优化方向之一</td><td>与本报告「账号识别」建议合并推进</td></tr>
+<tr><td>绑定设备引导分享二期</td><td>11.30 已上线（点引导直接跳分享页）</td><td>建议观察上线后新增分享与取消结构变化</td></tr>
+<tr><td>用户群体标签埋点</td><td>启动会确定在绑定设备等低干扰节点加「有宝宝/看护老人/养宠物」标签</td><td>埋点数据可替代后续同类电话调研，建议按计划落地</td></tr>
+<tr><td>取消率监控口径</td><td>总取消率含渠道噪声，直接使用易误判</td><td>后续看板若纳入取消率，建议按本报告三层口径先剔除渠道层</td></tr>
+</table>
+</div>
+
+<div class="footer">取消分享专项 · 项目结项报告 ｜ 专项周期 2026.11.19 – 12.03 ｜ 数据截至 2026-11-22 · 回访截至 2026-12-03 ｜ 尹燕玲</div>
+</div>
+</body>
+</html>
