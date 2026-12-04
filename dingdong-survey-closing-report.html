@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>叮咚机调研 · 项目结项报告</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f7;color:#333;line-height:1.75}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 40px}
+.head{background:linear-gradient(135deg,#00B050,#2BBD6E);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:22px}
+.head h1{font-size:25px;margin-bottom:10px}
+.head .sub{font-size:14px;opacity:.95;line-height:1.7}
+.head .kpi{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.head .kpi span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 14px;font-size:13px}
+.head .kpi b{font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.gcard{background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.gcard .big{font-size:34px;font-weight:800;color:#E74C3C;line-height:1.2}
+.gcard .big small{font-size:15px;font-weight:600;color:#E74C3C}
+.gcard .big.green{color:#00B050}.gcard .big.green small{color:#00B050}
+.gcard .tit{font-size:15.5px;font-weight:700;margin:6px 0 4px;color:#222}
+.gcard .desc{font-size:13px;color:#777;line-height:1.6}
+.sec{background:#fff;border-radius:12px;padding:26px 30px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sec h2{font-size:19px;color:#00B050;border-left:4px solid #00B050;padding-left:10px;margin-bottom:16px}
+.sec h3{font-size:15.5px;margin:18px 0 10px;color:#333}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:#f0f7f1;color:#333;padding:8px 10px;text-align:left;border-bottom:2px solid #00B050;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:top}
+td.done{white-space:nowrap}
+tr:hover td{background:#fafdfa}
+.red{color:#E74C3C;font-weight:600}
+.green{color:#00B050;font-weight:600}
+.blue{color:#2980B9;font-weight:600}
+.gray{color:#999}
+.num{font-variant-numeric:tabular-nums}
+.insight{background:#f7fbf8;border-left:4px solid #00B050;border-radius:0 8px 8px 0;padding:11px 15px;margin:10px 0;font-size:13.5px}
+.insight.warn{background:#fdf5f2;border-color:#E74C3C}
+.insight.info{background:#f4f9fd;border-color:#2980B9}
+.done{color:#00B050;font-weight:700}
+/* 里程碑 */
+.ms{list-style:none;margin:6px 0}
+.ms li{position:relative;padding:6px 0 6px 24px;font-size:13.5px;border-left:2px solid #cfe8d8;margin-left:8px}
+.ms li:before{content:'';position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#00B050}
+.ms li .md{display:inline-block;min-width:64px;font-weight:700;color:#00B050}
+/* 建议卡 */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:640px){.rgrid{grid-template-columns:1fr}}
+.rcard{background:#fbfcfb;border:1px solid #e6efe9;border-radius:10px;padding:14px 16px}
+.rcard h4{font-size:14.5px;margin-bottom:4px}
+.rcard p{font-size:12.8px;color:#666;line-height:1.6}
+.rcard .tag{display:inline-block;border-radius:12px;padding:1px 10px;font-size:11.5px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag.g{background:#e8f6ec;color:#1e8e4e}
+.tag.bl{background:#eaf3fa;color:#2471a3}
+.tag.gr{background:#f2f3f4;color:#7f8c8d}
+/* 交付物 */
+.dl{list-style:none;margin:6px 0}
+.dl li{padding:7px 0;border-bottom:1px dashed #eee;font-size:13.5px}
+.dl li:last-child{border-bottom:none}
+.dl b{color:#333}
+.dl .lk{font-size:12.5px;color:#2980B9;word-break:break-all}
+.footer{text-align:center;color:#999;font-size:12px;padding:8px 0 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head"><h1>叮咚机调研 · 项目结项报告</h1><div class="sub">可视门铃室内带屏叮咚机（室内机）需求调研专项 ｜ 周期 2026.11.19 – 12.04 ｜ 执行：尹燕玲</div>
+<div class="kpi"><span>有效样本 <b>182</b> 份</span><span>正购买意向 <b>62.6%</b></span><span>触达 <b>59,288</b> 人次</span><span>设备核验通过率 <b>97.5%</b></span><span>交付物 <b>6</b> 项</span></div></div>
+
+<div class="sec"><h2>一、项目概览</h2>
+<p style="font-size:14px">11 月 19 日启动本专项。背景：国内安防预研一款搭配 360 可视门铃的室内带屏叮咚机（成本低于 S1 智能屏），产品侧在供电、屏幕、价位上暂不清晰，需要通过用户调研采集输入、探测创新性需求，为产品定义提供决策依据。</p>
+<p style="font-size:14px;margin-top:8px">调研经问卷设计（3 轮修订）→ 投放执行（智慧生活 APP 定向 PUSH 5 轮，覆盖 360 可视门铃用户）→ 数据回收与多轮报告迭代 → 终版结论与行动建议五个阶段。问卷于 11.25 定稿投放，计划 12.09 回收截止，实际有效样本 182 份、超额完成 100–150 份目标。</p>
+<div class="insight info">一句话结论：<b>需求真实存在且基本盘扎实——62.6% 正意向、91.2% 基本盘、97.5% 样本为真门铃用户；产品方向明确：按铃弹画面、逗留亮屏、双向对讲为 P0 功能，5 英寸+横屏、可充锂电、摆玄关为形态共识，100–199 元为价格带、149 元为锚点、200 元为红线；4G 版用户（77.4%）与家庭老幼看护场景是最值得优先切入的人群。</b></div>
+</div>
+
+<div class="sec"><h2>二、目标完成情况</h2>
+<table>
+<tr><th>立项时确定目标</th><th>调整情况</th><th>结果</th><th>状态</th></tr>
+<tr><td>问卷设计（V3.0，3 轮修订）</td><td>11.22 定版</td><td>覆盖购买意向、价格、形态、功能优先级、智能屏替代、开放题等 30+ 维度，含创新性需求探测</td><td class="done">✅ 完成</td></tr>
+<tr><td>回收 100–150 份</td><td>5 轮 PUSH 分批追加（R1–R5）</td><td>有效样本 182 份，超额 21%；触达 59,288 人次，转化率 0.31%（PUSH 渠道正常水平）</td><td class="done">✅ 完成</td></tr>
+<tr><td>调研规划文档</td><td>11.20 重建可执行落地版</td><td>数据源/执行人/时间节点/交付物四要素齐备（飞书 doc）</td><td class="done">✅ 完成</td></tr>
+<tr><td>数据报告</td><td>由单一报告升级为中期→阶段→终版三段式</td><td>中期报告（155 份）→ 阶段报告 v2.0–v2.4（181 份）→ 终版 v3.0（182 份，9 条评审意见+3 新模块）</td><td class="done">✅ 完成</td></tr>
+<tr><td>样本真实性核验</td><td>158 人留号反查</td><td>97.5% 名下确有门铃，16.5% 持 2 台及以上——结论可直接用于门铃存量用户运营</td><td class="done">✅ 完成</td></tr>
+</table>
+<div class="insight">立项目标全部完成；回收截止日（12.09）前长尾回收已趋零（日均 1–5 份），12.04 数据冻结口径为 182 份。</div>
+</div>
+
+<div class="sec"><h2>三、项目里程碑</h2>
+<ul class="ms">
+<li><span class="md">11.19</span>专项启动：国内安防预研立项，调研目标确认</li>
+<li><span class="md">11.20</span>调研规划文档（可执行落地版）交付</li>
+<li><span class="md">11.22</span>问卷 V3.0 定版（3 轮修订 + 修订对照表）</li>
+<li><span class="md">11.25</span>问卷投放：R1–R3 同日三轮定向 PUSH（触达 20,464）</li>
+<li><span class="md">11.27</span>R4 加推（触达 38,824，单日回收峰值 66 份）</li>
+<li><span class="md">11.30</span>中期数据报告交付（155 份口径）</li>
+<li><span class="md">12.02</span>阶段报告 v2.0–v2.1 交付（175 份）；设备持有核验模块上线</li>
+<li><span class="md">12.03</span>阶段报告 v2.2–v2.3（9 条评审意见前半）；R5 加推（触达 19,407）</li>
+<li><span class="md">12.04</span>终版报告 v3.0 交付（182 份，含 9 条评审意见全量落实 + P0–P2 功能分级 + 差异化价值论证 + 行动建议）；项目结项</li>
+</ul>
+</div>
+
+<div class="sec"><h2>四、交付物清单</h2>
+<ul class="dl">
+<li><b>《叮咚机问卷最终数据报告》（v3.0 · 182 份终版）</b><br><span class="lk">https://yanlingyin001.github.io/reports/dingdong-survey-final-report.html</span></li>
+<li><b>阶段数据报告（v2.4 · 181 份）</b>——9 条评审意见中期版，历史版本保留<br><span class="lk">https://yanlingyin001.github.io/reports/dingdong-survey-stage2-report.html</span></li>
+<li><b>中期数据报告（155 份 · 11.30）</b><br><span class="lk">https://yanlingyin001.github.io/reports/dingdong-survey-midterm-report.html</span></li>
+<li><b>调研规划文档（飞书）</b><br><span class="lk">https://my.feishu.cn/docx/OcYtd2c2toYfOyxaiRUcup54njg</span></li>
+<li><b>调研数据表（飞书，182 条行级数据）</b><br><span class="lk">https://my.feishu.cn/sheets/WIRlsbbpnh7Yqnt06MfcpZXanRh</span></li>
+<li><b>问卷 V3.0 + 修订对照表 + 三档尺寸模拟图</b>（v21 定版）<br><span class="lk">outputs/dingdong-survey/（问卷V3.0.md · 修订对照表 · sim-images/v21/）</span></li>
+</ul>
+</div>
+
+<div class="sec"><h2>五、核心发现</h2>
+<div class="grid">
+<div class="gcard"><div class="big">62.6%<small> · 114/182</small></div><div class="tit">需求基本盘扎实</div><div class="desc">肯定会买 22 + 可能会买 92；加上不确定 28.6%，基本盘 91.2%——这不是小众尝鲜需求</div></div>
+<div class="gcard"><div class="big">100–199<small> 元（47.8%）</small></div><div class="tit">价格带明确，锚点 149 元</div><div class="desc">200 元以上仅 7.7%（红线）；不确定人群价格预期更低，分级款是 12 月转化关键</div></div>
+<div class="gcard"><div class="big green">53.0%<small> · P0 首位</small></div><div class="tit">按铃弹画面是第一功能</div><div class="desc">逗留亮屏 46.7%、双向对讲 41.8% 紧随；73.6% 要求 4 秒内出画面——体验生死线</div></div>
+<div class="gcard"><div class="big green">97.5%<small> · 154/158</small></div><div class="tit">样本是真门铃用户</div><div class="desc">留号用户按账号反查，97.5% 名下确有门铃，16.5% 持 2 台以上——结论可直接用于存量运营</div></div>
+</div>
+<div class="grid">
+<div class="gcard"><div class="big">77.4%<small> vs 62.9%</small></div><div class="tit">4G 版用户意向显著更高</div><div class="desc">5Pro 4G 版 81.2% 全场第一；4G 用户对联网稳定性的付费意愿已验证，适合首发瞄准</div></div>
+<div class="gcard"><div class="big">77.8%<small> · 二人世界</small></div><div class="tit">老幼看护是需求土壤</div><div class="desc">二人世界 77.8% &gt; 有老人同住 68.6% &gt; 有未成年子女 59.5% &gt;&gt; 单身独居 38.5%；玄关常显 + 老幼免学即用是核心场景</div></div>
+</div>
+<div class="insight warn">需要正视的风险：①「5 英寸+大屏」与「100–149 元价格带」存在成本矛盾，需与产品侧确认 BOM 可行性；②开放题已出现「手机就能看」质疑（83 人为最大替代来源），详情页/话术必须正面回答差异化；③不确定人群 52 人（28.6%）是最大转化池，价格下探/分级款是撬动杠杆。</div>
+</div>
+
+<div class="sec"><h2>六、产品与行动建议</h2>
+<div class="rgrid">
+<div class="rcard"><h4>🔔 P0 功能三件套<span class="tag g">必做</span></h4><p>按铃弹画面（53.0%）+ 逗留亮屏（46.7%）+ 双向对讲（41.8%）；性能底线 4 秒内出画面（73.6% 要求），电量网络常显（79.0%）</p></div>
+<div class="rcard"><h4>📐 形态定案方向<span class="tag g">共识</span></h4><p>5 英寸及以上（49.5%）+ 横屏 16:9（47.3%）+ 可充锂电池（58.8%）+ 玄关免打孔摆放（65.9%）</p></div>
+<div class="rcard"><h4>💰 定价策略<span class="tag g">转化</span></h4><p>主力 100–199 元（47.8%），锚点 149 元；200 元是红线（7.7%）；不确定人群预期更低 → 分级款/入门款撬动 52 人转化池</p></div>
+<div class="rcard"><h4>🎯 首发人群<span class="tag bl">定位</span></h4><p>4G 版门铃用户（77.4%，5Pro 4G 81.2% 第一）+ 二人世界/老幼同住家庭——意向最高、场景最明确</p></div>
+<div class="rcard"><h4>💬 沟通话术<span class="tag bl">定位</span></h4><p>主话术「门铃响，不用掏手机」；对「手机够用」人群正面回应 4 秒、老幼、玄关常显三个差异点，少堆参数、多拍场景短视频</p></div>
+<div class="rcard" style="background:#f7f7f7;border-color:#e8e8e8"><h4>⏸️ 暂缓项<span class="tag gr">P2 需求池</span></h4><p>AI 识别、门牌联动、自定义回复进需求池观察；「替换室内基站」涉及架构决策，建议提前与产品侧对齐后再评估</p></div>
+</div>
+<div class="insight info">行动顺序建议：先与产品侧确认 5 英寸 + 149 元 BOM 可行性（成本矛盾是唯一硬约束）→ 可行则按 P0 三件套 + 形态共识出 MVP 定义 → 12 月以首发人群定向转化试点验证价格锚点。</div>
+</div>
+
+<div class="footer">叮咚机调研 · 项目结项报告 ｜ 专项周期 2026.11.19 – 12.04 ｜ 数据截至 2026-12-03（182 份，12.09 截止日前冻结口径）｜ 尹燕玲</div>
+</div>
+</body>
+</html>
