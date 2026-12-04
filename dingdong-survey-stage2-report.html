@@ -47,6 +47,13 @@ table.dt tr.neg td { color:#E74C3C; }
 .og-n { font-weight:400; color:#999; font-size:12px; margin-left:8px; }
 .og-card ul { padding-left:18px; }
 .og-card li { font-size:12.5px; color:#555; margin-bottom:4px; }
+.og-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+.og-grid .og-card { margin-bottom:0; padding:10px 12px; }
+.og-grid .og-card ul { padding-left:16px; margin:2px 0 0; }
+.og-grid .og-card li { font-size:12px; line-height:1.5; margin-bottom:2px; }
+.tblcard { background:#fafbfa; border:1px solid #e4ebe4; border-radius:10px; padding:12px 14px; margin:12px 0 6px; }
+.verline { font-size:11.5px; opacity:.75; margin-top:6px; }
+.lead { font-size:13px; color:#666; margin:0 0 10px; }
 .note { font-size:12px; color:#999; margin-top:8px; }
 .footer { text-align:center; font-size:12px; color:#aaa; padding:18px 0 6px; }
 .concl-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:12px 0; }
@@ -63,7 +70,7 @@ table.dt tr.neg td { color:#E74C3C; }
 .insight-card { background:#fff; border:1px solid #e4ebe4; border-left:4px solid #00B050; border-radius:10px; padding:12px 14px; font-size:13px; color:#444; line-height:1.55; }
 .insight-card b { color:#E74C3C; }
 .insight-card .ic-head { font-weight:700; color:#333; margin-bottom:4px; font-size:13.5px; }
-@media(max-width:720px){ .kpis{grid-template-columns:repeat(2,1fr);} .grid2{grid-template-columns:1fr;} .section{padding:20px 16px;} .concl-grid,.risk-grid,.insight-grid{grid-template-columns:1fr;} }
+@media(max-width:720px){ .kpis{grid-template-columns:repeat(2,1fr);} .grid2{grid-template-columns:1fr;} .section{padding:20px 16px;} .concl-grid,.risk-grid,.insight-grid,.og-grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -73,6 +80,7 @@ table.dt tr.neg td { color:#E74C3C; }
 <h1>可视门铃室内带屏叮咚机 · 问卷中期数据报告</h1>
 <div class="sub">叮咚机调研（搭配360可视门铃的室内机需求调研）</div>
 <div class="meta">数据周期：2026.11.25 – 12.03 09:33 ｜ 有效样本：181 份 ｜ 数据源：问卷星（ID 400420170）回收全量 + 智慧生活APP账号设备反查 ｜ 回收截止 12.09</div>
+<div class="verline">版本 v2.4 ｜ 12.04 按评审意见修订</div>
 </div>
 
 
@@ -81,10 +89,19 @@ table.dt tr.neg td { color:#E74C3C; }
 <div class="insight-grid">
 <div class="insight-card"><div class="ic-head">🎯 需求真实存在，基本盘扎实</div><b>62.4%</b> 正向购买意向（113/181），叠加 28.7% 不确定后基本盘达 <b>91.1%</b>；目标人群清晰：26–45 岁、有老幼同住的家庭。</div>
 <div class="insight-card"><div class="ic-head">💰 价格锚点 149 元，200 元是红线</div>100–199 元为主共识（47.5%）；正意向人群锚点 <b>149 元</b>；不确定人群价格预期更低，<b>低价档/分级款</b>是转化关键杠杆。</div>
-<div class="insight-card"><div class="ic-head">📐 产品形态有明确公约数</div><b>5 英寸+ 横屏 · 可充锂电 · 桌面免打孔</b>（49.2%/47.5%/59.1%）；放置首选玄关（66.3%），是桌面摆件而非墙装设备。</div>
+<div class="insight-card"><div class="ic-head">📐 形态偏好集中：屏大一点、横向放、可充电、摆桌上</div>最多人同时选中的组合是 <b>5 英寸以上屏（49.2%）+ 横屏（47.5%）+ 可充锂电池（59.1%）+ 放桌面免打孔（38.1%）</b>；<b>66.3%</b> 打算摆在玄关，选挂墙的只有 13.8%——用户想要的是「摆在玄关柜上的小屏」，不是「装在墙上」的设备。</div>
 <div class="insight-card"><div class="ic-head">⚡ 4 秒出画面是体验生死线</div><b>74.0%</b> 要求按铃后 4 秒内亮屏；按铃弹画面、移动逗留亮屏、双向对讲是需求最集中的<b>功能三件套</b>。</div>
 <div class="insight-card"><div class="ic-head">🔍 4G 门铃用户意向显著更高</div>4G 版用户正意向率 <b>76.7%</b> > WiFi 版 62.8%；门铃6 与 5Pro 4G 版用户最积极，哨兵版与门铃5Pro 用户意向偏弱。</div>
 <div class="insight-card"><div class="ic-head">🚀 七成非智能屏用户是增量空间</div>71.8% 未用智能屏，主因手机替代与价格；叮咚机以 <b>100–199 元、功能聚焦</b>切入正好补位，且需讲清「免掏手机、老幼即看即答」的差异化价值。</div>
+<div class="insight-card"><div class="ic-head">👨‍👩‍👧 买的人 26–45 岁，用的人多是老人和小孩</div>26–45 岁占 <b>70.2%</b>；主要使用者里自己 82.3%、<b>老人 49.2%</b>、小孩 33.7%；有未成年子女 42 人 + 有老人同住 34 人 = <b>42.0%</b> 的样本家庭涉及老幼看护——交互必须做到老人小孩不用学就会用。</div>
+<div class="insight-card"><div class="ic-head">✅ 填问卷的确实是真门铃用户</div>158 位留手机号的用户按账号反查，<b>97.5%（154/158）</b>名下确有门铃，16.5% 持 2 台及以上；样本不是泛人群，结论可直接用于门铃存量用户运营。</div>
+</div>
+<h3>风险与待确认</h3>
+<div class="risk-grid">
+<div class="risk-card"><b>① 样本偏差</b><br>样本以 PUSH 触达的活跃用户为主，沉默用户意向要等 12.09 回收截止后复核</div>
+<div class="risk-card"><b>② 成本矛盾</b><br>「5 英寸以上大屏」与「100–149 元价格带」存在成本矛盾，需与产品侧确认 BOM 是否可行</div>
+<div class="risk-card"><b>③ 价值质疑</b><br>开放题已出现「手机就能看，为什么要多一块屏」，最终版需补「与手机看画面的差异化价值」论证</div>
+<div class="risk-card"><b>④ 架构决策</b><br>「一台室内机连多台门铃」与「替换室内基站」涉及架构决策，建议提前与产品侧对齐</div>
 </div>
 </div>
 
@@ -93,6 +110,7 @@ table.dt tr.neg td { color:#E74C3C; }
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
 <li><span class="k">意向</span><b>62.4% 正向</b> + 28.7% 不确定 = 91.1% 基本盘，需求真实</li>
 <li><span class="k">型号</span>4G 版正意向 <b>76.7%</b> 显著高于 WiFi 版 62.8%；5Pro 4G（80.0%）/门铃6（76.0%）最高，门铃5Pro（50.0%）/哨兵版（52.2%）偏低</li>
+<li><span class="k">家庭</span>二人世界正意向 <b>77.8%</b> 最高，其次有老人同住 67.6%、有未成年子女 59.5%；<b>单身独居仅 38.5%</b></li>
 <li><span class="k">价格</span>主共识 <b>100–199 元</b>（47.5%），正意向人群锚点 <b>149 元</b>，200 元是红线（仅 7.7%）</li>
 <li><span class="k">杠杆</span>不确定人群价格预期更低（50–99 元最大档）→ <b>定价下探/分级款</b>是 12 月转化关键</li>
 </ul></div>
@@ -106,11 +124,8 @@ table.dt tr.neg td { color:#E74C3C; }
 <table class="dt"><tr><th>选项（按意愿强度降序）</th><th>人数</th><th>占比</th><th style="width:34%">分布</th></tr><tr><td>肯定会买</td><td class="num">22</td><td class="num">12.2%</td><td><div class="barwrap"><div class="bar" style="width:24.2%"></div></div></td></tr><tr><td>可能会买</td><td class="num">91</td><td class="num">50.3%</td><td><div class="barwrap"><div class="bar" style="width:100.0%"></div></div></td></tr><tr><td>不确定</td><td class="num">52</td><td class="num">28.7%</td><td><div class="barwrap"><div class="bar" style="width:57.1%"></div></div></td></tr><tr class="neg"><td>可能不会买</td><td class="num">12</td><td class="num">6.6%</td><td><div class="barwrap"><div class="bar" style="width:13.2%"></div></div></td></tr><tr class="neg"><td>肯定不会买</td><td class="num">4</td><td class="num">2.2%</td><td><div class="barwrap"><div class="bar" style="width:4.4%"></div></div></td></tr></table>
 <h3>价格接受区间</h3>
 <table class="dt"><tr><th>选项（按价格升序）</th><th>人数</th><th>占比</th><th style="width:34%">分布</th></tr><tr><td>50–99元</td><td class="num">42</td><td class="num">23.2%</td><td><div class="barwrap"><div class="bar" style="width:84.0%"></div></div></td></tr><tr><td>100–149元</td><td class="num">50</td><td class="num">27.6%</td><td><div class="barwrap"><div class="bar" style="width:100.0%"></div></div></td></tr><tr><td>150–199元</td><td class="num">36</td><td class="num">19.9%</td><td><div class="barwrap"><div class="bar" style="width:72.0%"></div></div></td></tr><tr><td>200元及以上</td><td class="num">14</td><td class="num">7.7%</td><td><div class="barwrap"><div class="bar" style="width:28.0%"></div></div></td></tr><tr><td>视具体功能再定</td><td class="num">39</td><td class="num">21.5%</td><td><div class="barwrap"><div class="bar" style="width:78.0%"></div></div></td></tr></table>
-</div>
-
-
 <h3>门铃型号 × 购买意向（交叉）</h3>
-<div><table class="dt"><tr><th>门铃型号</th><th>样本</th><th>肯定会买</th><th>可能会买</th><th>正意向</th><th>正意向率</th><th>不确定</th><th>负向</th></tr>
+<div class="tblcard"><table class="dt"><tr><th>门铃型号</th><th>样本</th><th>肯定会买</th><th>可能会买</th><th>正意向</th><th>正意向率</th><th>不确定</th><th>负向</th></tr>
 <tr><td>5Pro 4G版</td><td class="num">15</td><td class="num">2</td><td class="num">10</td><td class="num">12</td><td class="num" style="color:#00B050">80.0%</td><td class="num">2</td><td class="num">1</td></tr>
 <tr><td>门铃6</td><td class="num">25</td><td class="num">4</td><td class="num">15</td><td class="num">19</td><td class="num" style="color:#00B050">76.0%</td><td class="num">4</td><td class="num">2</td></tr>
 <tr><td>6Pro 4G版</td><td class="num">15</td><td class="num">1</td><td class="num">10</td><td class="num">11</td><td class="num" style="color:#00B050">73.3%</td><td class="num">4</td><td class="num">0</td></tr>
@@ -122,8 +137,22 @@ table.dt tr.neg td { color:#E74C3C; }
 <tr><td>其他/记不清型号</td><td class="num">19</td><td class="num">3</td><td class="num">4</td><td class="num">7</td><td class="num">36.8%</td><td class="num">11</td><td class="num">1</td></tr>
 <tr><td><b>合计</b></td><td class="num">181</td><td class="num">22</td><td class="num">91</td><td class="num">113</td><td class="num">62.4%</td><td class="num">52</td><td class="num">16</td></tr></table></div>
 <div class="note">注：正意向=肯定会买+可能会买；负向=可能不会买+肯定不会买；「其他/记不清」含 D819、R810 等少量型号及 11 人记不清型号。</div>
+<h3>家庭结构 × 购买意向（交叉）</h3>
+<div class="tblcard"><table class="dt"><tr><th>家庭结构</th><th>样本</th><th>正意向</th><th>正意向率</th><th>其余（不确定+负向）</th><th style="width:30%">正意向率对比</th></tr>
+<tr><td>二人世界</td><td class="num">36</td><td class="num">28</td><td class="num" style="color:#00B050">77.8%</td><td class="num">8</td><td><div class="barwrap"><div class="bar" style="width:100.0%"></div></div></td></tr>
+<tr><td>有老人同住</td><td class="num">34</td><td class="num">23</td><td class="num" style="color:#00B050">67.6%</td><td class="num">11</td><td><div class="barwrap"><div class="bar" style="width:86.9%"></div></div></td></tr>
+<tr><td>有未成年子女</td><td class="num">42</td><td class="num">25</td><td class="num" style="color:#00B050">59.5%</td><td class="num">17</td><td><div class="barwrap"><div class="bar" style="width:76.5%"></div></div></td></tr>
+<tr class="neg"><td>单身独居</td><td class="num">13</td><td class="num">5</td><td class="num">38.5%</td><td class="num">8</td><td><div class="barwrap"><div class="bar" style="width:49.5%"></div></div></td></tr>
+<tr><td><b>四类合计</b></td><td class="num">125</td><td class="num">81</td><td class="num">64.8%</td><td class="num">44</td><td>—</td></tr></table></div>
+<div class="note">注：家庭结构为多选题，一人可同时属于多类（如既有老人同住又有未成年子女），故四类之和 125 人小于 181 份；「其他/合租/不愿透露」未单列。结论：有伴侣/有老幼同住的家庭正意向明显高于单身独居，老幼看护是需求土壤。</div>
+<h3>样本门铃型号分布（本轮 181 份）</h3>
+<table class="dt"><tr><th>型号</th><th>人数</th><th>占比</th></tr><tr><td>6Max双摄</td><td class="num">31</td><td class="num">17.1%</td></tr><tr><td>门铃6</td><td class="num">25</td><td class="num">13.8%</td></tr><tr><td>门铃6哨兵版</td><td class="num">23</td><td class="num">12.7%</td></tr><tr><td>6Pro WiFi版</td><td class="num">22</td><td class="num">12.2%</td></tr><tr><td>5Pro WiFi版</td><td class="num">21</td><td class="num">11.6%</td></tr><tr><td>6Pro 4G版</td><td class="num">15</td><td class="num">8.3%</td></tr><tr><td>5Pro 4G版</td><td class="num">15</td><td class="num">8.3%</td></tr><tr><td>记不清型号</td><td class="num">13</td><td class="num">7.2%</td></tr><tr><td>门铃5Pro</td><td class="num">10</td><td class="num">5.5%</td></tr><tr><td>其他型号〖D819 / R810 / 6Ppro全景版 / 5max双摄 / 4〗</td><td class="num">6</td><td class="num">3.3%</td></tr></table>
+<div class="note">注：型号按用户自填「目前在用的门铃」归类，6 系合计 116 人（64.1%），与定向投放口径一致。</div>
+</div>
+
 <div class="section">
-<h2>二、用户画像</h2>
+<h2>附录1、调研用户画像</h2>
+<p class="lead">这一节说明「回答问卷的是谁」，读者可据此判断结论能推广到哪类人群。</p>
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
 <li><span class="k">人群</span>26–45 岁为主力（127 人，70.2%），男性 60.2%，一线+新一线 51.4%</li>
 <li><span class="k">家庭</span>有未成年子女 42 + 有老人同住 34 = <b>42.0%</b> → <b>老幼看护是第一需求土壤</b></li>
@@ -135,12 +164,10 @@ table.dt tr.neg td { color:#E74C3C; }
 <div class="cell"><h4>城市级别</h4><div id="c-city" class="chart"></div></div>
 <div class="cell"><h4>性别</h4><div id="c-sex" class="chart"></div></div>
 </div>
-<h3>样本门铃型号分布</h3>
-<table class="dt"><tr><th>型号</th><th>人数</th><th>占比</th></tr><tr><td>6Max双摄</td><td class="num">31</td><td class="num">17.1%</td></tr><tr><td>门铃6</td><td class="num">25</td><td class="num">13.8%</td></tr><tr><td>门铃6哨兵版</td><td class="num">23</td><td class="num">12.7%</td></tr><tr><td>6Pro WiFi版</td><td class="num">22</td><td class="num">12.2%</td></tr><tr><td>5Pro WiFi版</td><td class="num">21</td><td class="num">11.6%</td></tr><tr><td>6Pro 4G版</td><td class="num">15</td><td class="num">8.3%</td></tr><tr><td>5Pro 4G版</td><td class="num">15</td><td class="num">8.3%</td></tr><tr><td>记不清型号</td><td class="num">13</td><td class="num">7.2%</td></tr><tr><td>门铃5Pro</td><td class="num">10</td><td class="num">5.5%</td></tr><tr><td>其他型号〖D819 / R810 / 6Ppro全景版 / 5max双摄 / 4〗</td><td class="num">6</td><td class="num">3.3%</td></tr></table>
 </div>
 
 <div class="section">
-<h2>三、需求优先级</h2>
+<h2>二、需求优先级</h2>
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
 <li><span class="k">三件套</span>按铃弹画面（53.0%）→ 移动/逗留亮屏（47.0%）→ 双向对讲（42.0%）</li>
 <li><span class="k">提醒</span>「响铃+亮屏」组合占 81.2%，纯安静模式需求弱</li>
@@ -160,7 +187,7 @@ table.dt tr.neg td { color:#E74C3C; }
 </div>
 
 <div class="section">
-<h2>四、产品形态偏好</h2>
+<h2>三、产品形态偏好</h2>
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
 <li><span class="k">共识</span><b>5 英寸+（49.2%）· 横屏（47.5%）· 可充锂电（59.1%）· 玄关免打孔</b></li>
 <li><span class="k">形态</span>桌面 69 人 + 胶贴 40 人 = 60.2%，挂墙仅 13.8% → <b>桌面摆件，不是墙装设备</b></li>
@@ -181,7 +208,7 @@ table.dt tr.neg td { color:#E74C3C; }
 </div>
 
 <div class="section">
-<h2>五、智能屏替代空间</h2>
+<h2>四、智能屏替代空间</h2>
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
 <li><span class="k">空间</span>71.8% 未用智能屏，未购主因：手机/平板替代（48+35）与价格偏贵（48）并列第一</li>
 <li><span class="k">补位</span>叮咚机以 <b>100–199 元、功能聚焦</b>切入正好补位</li>
@@ -198,18 +225,25 @@ table.dt tr.neg td { color:#E74C3C; }
 <table class="dt"><tr><th>选项</th><th>人数</th><th>占比</th><th style="width:34%">分布</th></tr><tr><td>已有手机/平板替代</td><td class="num">48</td><td class="num">26.5%</td><td><div class="barwrap"><div class="bar" style="width:100.0%"></div></div></td></tr><tr><td>价格偏贵</td><td class="num">48</td><td class="num">26.5%</td><td><div class="barwrap"><div class="bar" style="width:100.0%"></div></div></td></tr><tr><td>习惯用手机看门铃画面</td><td class="num">35</td><td class="num">19.3%</td><td><div class="barwrap"><div class="bar" style="width:72.9%"></div></div></td></tr><tr><td>还不知道有智能屏</td><td class="num">31</td><td class="num">17.1%</td><td><div class="barwrap"><div class="bar" style="width:64.6%"></div></div></td></tr><tr><td>没有摆放位置</td><td class="num">17</td><td class="num">9.4%</td><td><div class="barwrap"><div class="bar" style="width:35.4%"></div></div></td></tr><tr><td>不了解产品功能</td><td class="num">15</td><td class="num">8.3%</td><td><div class="barwrap"><div class="bar" style="width:31.3%"></div></div></td></tr><tr><td>担心安装配网麻烦</td><td class="num">15</td><td class="num">8.3%</td><td><div class="barwrap"><div class="bar" style="width:31.3%"></div></div></td></tr><tr><td>隐私顾虑</td><td class="num">9</td><td class="num">5.0%</td><td><div class="barwrap"><div class="bar" style="width:19.6%"></div></div></td></tr></table>
 <h3>在用智能屏的痛点（在用 51 人，多选）</h3>
 <table class="dt"><tr><th>选项</th><th>人数</th><th>占比</th><th style="width:34%">分布</th></tr><tr><td>画面卡顿、延迟或连接不稳定</td><td class="num">26</td><td class="num">51.0%</td><td><div class="barwrap"><div class="bar" style="width:100.0%"></div></div></td></tr><tr><td>屏幕画质一般</td><td class="num">17</td><td class="num">33.3%</td><td><div class="barwrap"><div class="bar" style="width:65.4%"></div></div></td></tr><tr><td>提醒不及时</td><td class="num">16</td><td class="num">31.4%</td><td><div class="barwrap"><div class="bar" style="width:61.5%"></div></div></td></tr><tr><td>内置内容广告打扰</td><td class="num">17</td><td class="num">33.3%</td><td><div class="barwrap"><div class="bar" style="width:65.4%"></div></div></td></tr><tr><td>与门铃联动不畅</td><td class="num">11</td><td class="num">21.6%</td><td><div class="barwrap"><div class="bar" style="width:42.3%"></div></div></td></tr><tr><td>对讲声音小或不清楚</td><td class="num">6</td><td class="num">11.8%</td><td><div class="barwrap"><div class="bar" style="width:23.1%"></div></div></td></tr><tr><td>体积偏大</td><td class="num">4</td><td class="num">2.3%</td><td><div class="barwrap"><div class="bar" style="width:15.4%"></div></div></td></tr><tr><td>供电布线麻烦</td><td class="num">3</td><td class="num">1.7%</td><td><div class="barwrap"><div class="bar" style="width:11.5%"></div></div></td></tr></table>
-<h3>智能屏使用 × 购买意向</h3>
-<table class="dt"><tr><th>智能屏使用</th><th>购买意向</th><th>人数</th></tr><tr><td>未用/停用</td><td>可能会买</td><td class="num">71</td></tr><tr><td>未用/停用</td><td>不确定</td><td class="num">37</td></tr><tr><td>在用智能屏</td><td>可能会买</td><td class="num">20</td></tr><tr><td>未用/停用</td><td>肯定会买</td><td class="num">12</td></tr><tr><td>在用智能屏</td><td>不确定</td><td class="num">15</td></tr><tr><td>在用智能屏</td><td>肯定会买</td><td class="num">10</td></tr><tr><td>未用/停用</td><td>可能不会买</td><td class="num">8</td></tr><tr><td>在用智能屏</td><td>可能不会买</td><td class="num">4</td></tr><tr><td>在用智能屏</td><td>肯定不会买</td><td class="num">2</td></tr><tr><td>未用/停用</td><td>肯定不会买</td><td class="num">2</td></tr></table>
+<h3>智能屏在用 / 未用 × 购买意向（正向意愿对比）</h3>
+<div class="tblcard">
+<table class="dt"><tr><th>人群</th><th>样本</th><th>正意向<br><span style="font-weight:400;color:#999;font-size:11.5px">肯定会买+可能会买</span></th><th>正意向率</th><th>不确定</th><th>负向</th><th style="width:22%">正意向率对比</th></tr>
+<tr><td>在用智能屏</td><td class="num">51</td><td class="num">30</td><td class="num">58.8%</td><td class="num">15</td><td class="num">6</td><td><div class="barwrap"><div class="bar" style="width:92.2%"></div></div></td></tr>
+<tr><td>未用 / 停用</td><td class="num">130</td><td class="num">83</td><td class="num" style="color:#00B050">63.8%</td><td class="num">37</td><td class="num">10</td><td><div class="barwrap"><div class="bar" style="width:100.0%"></div></div></td></tr>
+<tr><td><b>合计</b></td><td class="num">181</td><td class="num">113</td><td class="num">62.4%</td><td class="num">52</td><td class="num">16</td><td></td></tr></table>
+<div class="note">注：正意向=肯定会买+可能会买；负向=可能不会买+肯定不会买。未用/停用人群的正向率（63.8%）略高于在用人群（58.8%），说明「家里没有智能屏」不等于「不需要」，未用/停用的 130 人是叮咚机的主要增量池。</div>
+</div>
 </div>
 
 <div class="section">
-<h2>六、用户原声：响应速度、隐私与「无广告」是三大焦虑（开放题 24 条）</h2>
+<h2>五、用户原声：响应速度、隐私与「无广告」是三大焦虑（开放题 24 条）</h2>
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
 <li><span class="k">Top1</span>响应速度 8 条——与 74.0% 的 4 秒门槛互为印证，是第一焦虑</li>
 <li><span class="k">Top2</span>隐私安全 4 条（物理遮挡挡板 / 防泄露）</li>
 <li><span class="k">Top3</span>无广告 2 条 + 联动生态 3 条（门锁联动 / 替换基站）</li>
 <li><span class="k">信号</span>1 条「手机可替代」质疑 → 沟通必须讲清「免掏手机、老幼即看即答」的差异化价值</li>
 </ul></div>
+<div class="og-grid">
 <div class="og-card"><div class="og-title">响应速度与流畅度<span class="og-n">8条</span></div><ul><li>希望能够优化一下网络要提高一下硬件配置。目前的屏幕机是有延迟，而且操作起来有卡顿</li><li>音质好点</li><li>画面流畅清晰</li><li>响应速度要快，按下门铃要快速亮屏响应。也要支持摄像机</li><li>联动的时候反应慢</li><li>网络卡顿，传输不及时</li><li>屏幕够大，画质要高，不卡顿</li><li>画面清晰度，彩色画面（12.3 新增）</li></ul></div>
 <div class="og-card"><div class="og-title">隐私与安全<span class="og-n">4条</span></div><ul><li>功能联动各品牌门锁，信号和稳定性要好，会不会有额外包月收费、有没有广告、隐私问题</li><li>摄像物理关闭挡板，保护隐私</li><li>隐私性强</li><li>隐私是否会泄露</li></ul></div>
 <div class="og-card"><div class="og-title">AI识别与智能功能<span class="og-n">4条</span></div><ul><li>AI人形与包裹检测、人脸识别与访客管理、自然变声</li><li>加入声控功能，免打扰功能</li><li>希望可以自己设置固定回复文字</li><li>优化有人移动的辨认</li></ul></div>
@@ -218,35 +252,15 @@ table.dt tr.neg td { color:#E74C3C; }
 <div class="og-card"><div class="og-title">续航与可移动性<span class="og-n">2条</span></div><ul><li>如果能充电那么摆放位置就会特别方便实用，不用在固定一个位置了，续航能力也要长点</li><li>担心固定在一个位置不能挪动，其他房间看不到（12.3 新增）</li></ul></div>
 <div class="og-card"><div class="og-title">价值质疑<span class="og-n">1条</span></div><ul><li>其实不用带室内屏，有手机平板下载app就能实现可视功能，如果家里有小孩的可能需要外接屏</li></ul></div>
 </div>
-
-<div class="section">
-<h2>七、中期结论与风险提示</h2>
-<h3>中期结论</h3>
-<div class="concl-grid">
-<div class="concl-card"><div class="cc-head">🎯 购买意向</div><div class="cc-main"><b>62.4% 正向</b>，基本盘扎实</div><div class="cc-sub">28.7% 不确定人群是 12 月转化主战场，其价格预期更低（50–99 元为最大档）</div><div class="cc-data">113 / 181 正向</div></div>
-<div class="concl-card"><div class="cc-head">💰 定价</div><div class="cc-main">主共识 <b>100–199 元</b>，锚点 <b>149 元</b>，200 元为红线</div><div class="cc-sub">不确定人群需更低价位或分级款撬动</div><div class="cc-data">86 人选择 100-199 元</div></div>
-<div class="concl-card"><div class="cc-head">📐 形态</div><div class="cc-main"><b>5 英寸+ 横屏 · 可充锂电 · 桌面免打孔</b></div><div class="cc-sub">三者为最大公约数，挂墙需求仅 13.8%</div><div class="cc-data">49.2% / 47.5% / 59.1%</div></div>
-<div class="concl-card"><div class="cc-head">⚡ 核心功能</div><div class="cc-main">按铃弹画面 + 移动逗留亮屏 + 双向对讲<b>三件套</b></div><div class="cc-sub"><b>4 秒响应</b>是体验硬门槛</div><div class="cc-data">74.0% 要求 ≤4s</div></div>
-<div class="concl-card"><div class="cc-head">👨‍👩‍👧 人群</div><div class="cc-main">26–45 岁为主力购买者，<b>老人小孩为核心受益者</b></div><div class="cc-sub">老幼友好交互是产品成败关键</div><div class="cc-data">老幼家庭 42.5%</div></div>
-<div class="concl-card"><div class="cc-head">🚀 市场空间</div><div class="cc-main"><b>71.8% 非智能屏用户</b> + 价格敏感 + 手机替代疲劳</div><div class="cc-sub">叮咚机补位空间明确</div><div class="cc-data">130 / 181 未用智能屏</div></div>
-<div class="concl-card"><div class="cc-head">✅ 样本质量</div><div class="cc-main"><b>97.5% 反查确有门铃</b>，样本纯度高</div><div class="cc-sub">多门铃家庭约 1/6，「一机带多铃」绑定需求真实</div><div class="cc-data">154 / 158 反查有铃</div></div>
-<div class="concl-card"><div class="cc-head">🔍 型号差异</div><div class="cc-main"><b>4G 版用户正意向 76.7%</b> > WiFi 版 62.8%</div><div class="cc-sub">5Pro 4G 版 80.0% / 门铃6 76.0% 最高；哨兵版与门铃5Pro 仅五成</div><div class="cc-data">23/30 vs 27/43</div></div>
-</div>
-<h3>风险提示</h3>
-<div class="risk-grid">
-<div class="risk-card"><b>① 样本偏差</b><br>样本以 PUSH 触达的活跃用户为主，沉默用户意向待回收截止后复核</div>
-<div class="risk-card"><b>② 成本矛盾</b><br>「5 英寸+大屏」与「100–149 元价格」存在成本矛盾，需与产品侧确认 BOM 可行性</div>
-<div class="risk-card"><b>③ 价值质疑</b><br>开放题已出现「手机可替代」质疑，最终版报告建议补「与手机看画面的差异化价值」论证</div>
-<div class="risk-card"><b>④ 架构决策</b><br>多门铃绑定容量（一机带多铃）与「替换基站」诉求涉及架构决策，建议提前与产品侧对齐</div>
-</div>
 </div>
 
 <div class="section">
-<h2>附录A、设备持有穿透</h2>
+<h2>附录2、设备持有核验（样本是不是真用户）</h2>
+<p class="lead">这一节回答一个问题：留了手机号的 158 位用户，账号下到底有没有门铃、有几台。用它判断「答卷的人是不是真用户」，以及「一台室内机要能连几台门铃」这个需求有多大规模。</p>
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
-<li><span class="k">纯度</span>反查口径下 <b>97.5% 名下确有门铃</b>，样本纯度高</li>
-<li><span class="k">绑定</span>多门铃家庭 16.5%（26/158）→「一机带多铃」容量需求真实</li>
-<li><span class="k">延伸</span>41 人（25.9%）同持摄像头、28 人（17.7%）同持记录仪 → <b>室内屏可评估向摄像头画面延伸/多设备轮巡</b></li>
+<li><span class="k">真实性</span>按账号反查，<b>97.5% 名下确有门铃</b>，说明填问卷的确实是门铃用户</li>
+<li><span class="k">多台门铃</span>16.5%（26/158）持有 2 台及以上 →「一台室内机连多台门铃」是真实需求</li>
+<li><span class="k">其他设备</span>41 人（25.9%）同时有摄像头、28 人（17.7%）同时有记录仪 → <b>室内屏可评估向摄像头画面延伸/多设备轮巡</b></li>
 </ul></div>
 <div class="kpis">
 <div class="kpi"><div class="v">158</div><div class="l">账号反查成功（人）</div><div class="s">181 份中 159 人留号，158 人成功反查</div></div>
@@ -262,7 +276,7 @@ table.dt tr.neg td { color:#E74C3C; }
 
 
 <div class="section">
-<h2>附录B、问卷回收情况（附录）</h2>
+<h2>附录3、问卷回收情况</h2>
 <div class="sumline"><div class="sl-title">⚡ 小结</div><ul>
 <li><span class="k">转化</span>四轮 PUSH 触达 59,288 人次 → 回收 181 份，转化率 <b>0.31%</b>，超额完成目标</li>
 <li><span class="k">检查</span>12.02 检查点②远超 80 份预警线，<b>无需扩圈</b></li>
@@ -274,11 +288,21 @@ table.dt tr.neg td { color:#E74C3C; }
 <div class="kpi"><div class="v">0.31<small>%</small></div><div class="l">投放回收转化率</div><div class="s">181 份 / 59,288 人次</div></div>
 <div class="kpi"><div class="v">66</div><div class="l">单日峰值（11.27）</div><div class="s">第四轮 PUSH 当日</div></div>
 </div>
+<h3>分轮投放时间与回收转化</h3>
+<div class="tblcard">
+<table class="dt"><tr><th>轮次</th><th>投放时间</th><th>触达（人次）</th><th>本轮回收（份）</th><th>转化率<br><span style="font-weight:400;color:#999;font-size:11.5px">回收÷触达</span></th><th>备注</th></tr>
+<tr><td>R1–R3</td><td>11.25</td><td class="num">20,464</td><td class="num">41</td><td class="num">0.20%</td><td>投放当日收 37 份，11.26 再收 4 份</td></tr>
+<tr><td>R4 加推</td><td>11.27</td><td class="num">38,824</td><td class="num">66</td><td class="num">0.17%</td><td>当日单日峰值，累计回收 107 份</td></tr>
+<tr><td>自然长尾</td><td>11.28–12.03</td><td class="num">—</td><td class="num">74</td><td class="num">—</td><td>无追加投放，靠自有入口与转发</td></tr>
+<tr><td><b>合计</b></td><td>11.25–12.03</td><td class="num">59,288</td><td class="num">181</td><td class="num">0.31%</td><td>目标 100–150 份，已完成</td></tr></table>
+<div class="note">注：触达为人次口径（同一用户可能被多次触达）；转化率=本轮回收份数 ÷ 该轮触达人次；R1–R3 为 11.25 同日三次定向推送合计（次日再收 4 份计入本轮），R4 为 11.27 针对未回收人群的加推；自然长尾为投放停止后的自然流入，无分母故不计转化率。三行回收 41+66+74=181，与合计一致。</div>
+</div>
+<h3>按日回收节奏</h3>
 <div id="c-days" class="chart"></div>
 </div>
 
 
-<div class="footer">叮咚机调研 · 中期数据报告 ｜ 数据截至 2026.12.03 09:33 ｜ 下次更新：回收截止后（12.09–12.12）</div>
+<div class="footer">叮咚机调研 · 中期数据报告 ｜ 数据截至 2026.12.03 09:33 ｜ 版本 v2.4 ｜ 下次更新：回收截止后（12.09–12.12）</div>
 </div>
 
 <script>
