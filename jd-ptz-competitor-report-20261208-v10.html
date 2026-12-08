@@ -185,7 +185,7 @@ function renderTable(){
       <td class="num">${n||'-'}</td>
       <td class="num">${n?`${t['好评']||0}/${t['中评']||0}/${t['差评']||0}`:'-'}</td>
       <td>${n?`<div class="starbar">${starBar(r.stars)}</div>`:'<span style="color:#b6bdcc">—</span>'}</td>
-      <td class="num">${esc(r.rate||'-')}</td>
+      <td class="num">${esc(r.rate||'-')}${r.count?`<div style="color:#8a94a6;font-size:11px;margin-top:1px">${esc(r.count)} 评</div>`:''}</td>
       <td class="num">${r.price?'¥'+esc(r.price):'-'}</td>
       <td class="num"><span class="tag">${esc(r.caliber||'-')}</span></td>
       <td class="num">${r.imgs_in?(r.imgs_in+(r.imgs_skip?` / ${r.imgs_in+r.imgs_skip}`:'')):'-'}</td>
