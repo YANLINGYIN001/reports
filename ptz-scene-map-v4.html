@@ -40,6 +40,23 @@ body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;backgr
 .qq{font-size:12.5px;color:#444;line-height:1.55;margin:3px 0}
 .qs{color:#999;font-size:11px}
 .mn{min-width:72px;white-space:nowrap}
+.ingrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.ibig{border-radius:10px;padding:16px 14px;text-align:center;border-top:4px solid #ccc}
+.ibig.g{background:#f0f9f4;border-top-color:#2BBD6E}
+.ibig.r{background:#fdf3f2;border-top-color:#E74C3C}
+.ibig.o{background:#fef7ee;border-top-color:#F39C12}
+.ibig.b{background:#eef4fb;border-top-color:#3468C0}
+.ibicon{font-size:26px}
+.ibnum{font-size:30px;font-weight:800;line-height:1.2;margin:4px 0}
+.ibig.g .ibnum{color:#00874a}
+.ibig.r .ibnum{color:#c0392b}
+.ibig.o .ibnum{color:#c87f0a}
+.ibig.b .ibnum{color:#2a5db0}
+.iblab{font-size:14px;font-weight:700}
+.ibsub{font-size:12px;color:#666;margin-top:6px;line-height:1.5}
+.irow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.imini{background:#f7f9f8;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.7;color:#333}
+.itag{display:inline-block;font-size:12.5px;font-weight:700;color:#00874a;margin-right:8px}
 .pd{font-size:10.5px;margin-left:8px;padding:1px 6px;border-radius:8px;font-weight:400}
 .pd.g{background:#d9efe2;color:#067d46}
 .pd.r{background:#f7ddd9;color:#a93226}
@@ -63,19 +80,17 @@ td{padding:8px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
 </div>
 
 <div class="card"><h2>核心洞察</h2>
-<div class="concl">
+<div class="ingrid">
 
-<div class="citem"><div class="ct">📌 八大场景三分格局：防盗基本盘 · 偏远增量 · 高要求高危</div>
-🛡️ 看家防盗是绝对基本盘（1,234 条 · 差评率仅 11%）；🏡 农村老家 / 🐟 鱼塘果园 / 🌳 院子构成「偏远/免布线」增量带（合计 1,056 条，差评率 6-16%）；🚗 车位（27%）/ 🏗️ 工地（33%）对画质变焦、工业级可靠性要求最高，差评率显著超场景均值，是消费级产品的翻车重灾区。</div>
+<div class="ibig g"><div class="ibicon">🛡️</div><div class="ibnum">1,234</div><div class="iblab">看家防盗 基本盘</div><div class="ibsub">差评率仅 <b>11%</b> · 八大场景提及量第一</div></div>
+<div class="ibig r"><div class="ibicon">🏗️</div><div class="ibnum">33%</div><div class="iblab">工地场景 差评率最高</div><div class="ibsub">车位 27% 次之 · 消费级上工地/车位 = 翻车重灾区</div></div>
+<div class="ibig o"><div class="ibicon">📞</div><div class="ibnum">1,036</div><div class="iblab">客服售后 差评TOP1</div><div class="ibsub">占差评 1/4，压过画质/硬件一切 · 存储回放 794 条居次</div></div>
+<div class="ibig b"><div class="ibicon">🐟</div><div class="ibnum">1,056</div><div class="iblab">偏远免布线 增量带</div><div class="ibsub">农村老家+鱼塘果园+院子 · 差评率 6-16% 机会带</div></div>
 
-<div class="citem"><div class="ct">🎯 场景特异性：同一功能，场景不同权重天差地别</div>
-「侦测/推送及时」在看家防盗场景 ↑25pp（全池 8% → 场景 33%）——防盗用户要的是「抓得住」；「连接/远程稳定」同场景 ↑33pp——远程查看是刚需。而车位场景「画质/夜视」诉求压过一切：车牌识别是硬门槛。产品定义按场景分配功能权重，比全场景拉满更现实。</div>
-
-<div class="citem"><div class="ct">⚠️ 差评结构：服务 > 硬件，与多数人直觉相反</div>
-差评 TOP1 不是画质不是质量，是<b>客服推诿/售后差</b>（1,036 条，占差评四分之一）——购买后无人管、换货扯皮是最大流失源。存储/回放问题（794 条）第二，云存储订阅贵、SD 卡兼容差是高频导火索。户外场景「装在屋顶上出问题没人来修」放大了服务缺位的后果。</div>
-
-<div class="citem"><div class="ct">💡 360 机会点：场景化套餐而非全场景拉满</div>
-① 农村老家场景「给老人装」语境高频——简化 APP + 一键分享子女代管是可复制卖点；② 店铺场景差评率 24% 集中在断电断网后不可用+取证难——本地存储兜底+回放调证一键导出；③ 全场景通用的售后响应 SLA 是差评最大杠杆，一次主动回访可挽回的口碑远超硬件升级。</div>
+</div>
+<div class="irow">
+<div class="imini"><span class="itag">🎯 场景特异性</span>侦测及时 ↑25pp、远程稳定 ↑33pp（防盗场景）；车位则画质/车牌识别压倒一切——<b>按场景分配功能权重，不求全拉满</b></div>
+<div class="imini"><span class="itag">💡 360 机会</span>①农村「给老人装」→简化APP+子女代管分享 ②店铺取证难→本地兜底+一键导出 ③<b>售后响应SLA是最大口碑杠杆</b></div>
 
 </div></div>
 <div class="card"><h2>一、八大户外场景总览（提及降序）</h2><table><tr><th>场景</th><th>关键词</th><th>核心诉求</th><th>场景频次</th><th>好评提及率</th><th>差评提及率</th><th>好评点 TOP2</th><th>差评 TOP3 痛点</th></tr>
