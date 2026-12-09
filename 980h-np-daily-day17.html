@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>980H 4G记录仪新品跟踪日报 · Day 17</title>
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang Sans GB","Microsoft YaHei",sans-serif; background:#f5f6fa; color:#333; line-height:1.6; }
+.container { max-width:1000px; margin:0 auto; padding:20px; }
+.header { background:linear-gradient(135deg,#00B050,#2BBD6E); color:#fff; border-radius:16px; padding:30px; margin-bottom:24px; text-align:center; }
+.header h1 { font-size:24px; margin-bottom:8px; }
+.header .subtitle { font-size:14px; opacity:0.9; }
+.header .date-range { font-size:13px; opacity:0.8; margin-top:6px; }
+.overview { background:#fff; border-left:4px solid #00B050; border-radius:8px; padding:14px 20px; margin-bottom:20px; font-size:14px; color:#333; }
+.kpi-grid{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:12px;margin-bottom:16px;}
+.kpi-card{background:#fff;border-radius:10px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.kpi-label{font-size:13px;color:#999;margin-bottom:6px;}
+.kpi-value{font-size:30px;font-weight:700;color:#E74C3C;line-height:1.2;}
+.kpi-sub{font-size:12px;color:#999;margin-top:6px;}
+.kpi-item{font-size:16px;font-weight:700;color:#333;padding:3px 0;}
+.kpi-delta{color:#E74C3C;font-size:13px;font-weight:600;}
+.kpi-none{color:#00B050;font-size:13px;font-weight:600;}
+.section { background:#fff; border-radius:12px; padding:24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.section-title { font-size:18px; font-weight:600; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.section-title::before { content:""; width:4px; height:20px; background:#00B050; border-radius:2px; }
+.insight-box { border-radius:10px; padding:16px; margin-bottom:12px; }
+.insight-green { background:#e8f5e9; border-left:4px solid #00B050; }
+.insight-orange { background:#fff3e0; border-left:4px solid #F39F12; }
+.insight-red { background:#fdecea; border-left:4px solid #E74C3C; }
+.insight-box p { font-size:14px; line-height:1.8; }
+.insight-box strong { color:#00B050; }
+.insight-orange strong { color:#F39F12; }
+.insight-red strong { color:#c0392b; }
+.channel-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.channel-tag { background:#e8f5e9; color:#00B050; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:500; }
+.channel-tag .count { background:#00B050; color:#fff; border-radius:10px; padding:1px 8px; margin-left:4px; font-size:12px; }
+.cat-cards { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; margin-bottom:16px; }
+.cat-card { min-width:0; border-radius:8px; padding:12px 6px; text-align:center; color:#fff; }
+.cat-card .cat-icon { font-size:20px; }
+.cat-card .cat-name { font-size:12px; white-space:nowrap; margin-top:4px; }
+.cat-card .cat-count { font-size:20px; font-weight:700; margin-top:2px; }
+.detail-table { width:100%; border-collapse:collapse; font-size:13px; }
+.detail-table th { background:#f0f7f1; color:#333; padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #00B050; white-space:nowrap; }
+.detail-table td { padding:10px 8px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+.badge-consult { background:#e8f5e9; color:#00692e; border:1px solid #a5d6a7; }
+.badge-defect { background:#fdecea; color:#c0392b; border:1px solid #f5b7b1; }
+.risk-row td { background:#fdf3f2; }
+.baseline-table { width:100%; border-collapse:collapse; font-size:13px; }
+.baseline-table th { background:#f0f7f1; padding:8px; border-bottom:2px solid #00B050; text-align:center; }
+.baseline-table td { padding:8px; border-bottom:1px solid #f0f0f0; text-align:center; }
+.footer { text-align:center; padding:20px; color:#999; font-size:12px; }
+@media (max-width:768px) {
+  .kpi-grid { grid-template-columns:repeat(2,1fr); }
+  .cat-cards { grid-template-columns:repeat(3,1fr); }
+}
+
+.detail-fixed { table-layout:fixed; }
+.detail-fixed td, .detail-fixed th { word-break:break-word; overflow-wrap:anywhere; }
+.detail-fixed td:nth-child(2) { line-height:1.5; }
+
+.detail-fixed .badge { white-space:nowrap; }
+.detail-fixed th:nth-child(2) { width:15%; }
+.detail-fixed th:nth-child(1) { width:4%; }
+.detail-fixed th:nth-child(3) { width:8%; }
+.detail-fixed td:nth-child(2) .badge { padding:2px 5px; white-space:normal; overflow-wrap:anywhere; }
+</style>
+
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>🚗 980H 4G记录仪新品跟踪日报 · Day 17</h1>
+  <div class="subtitle">累计汇总 | 数据周期 2026.11.19 - 12.08 | 累计反馈 70 条</div>
+  <div class="date-range">数据来源:飞书表格「980H 4G记录仪新品跟踪表」· 用户问题反馈汇总 | 更新时间:2026-12-09 17:40</div>
+</div>
+
+<div class="overview">累计反馈70条（较Day 16+2，渠道6个）；问题分布以咨询类为主（占比90%），疑似缺陷累计7条（今日新现1条）；本期新增2条：车内看连接失败(+1)、未分类(+1)。</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">累计反馈问题</div><div class="kpi-value">70</div><div class="kpi-sub">较 Day 16（68 条）+2</div></div>
+  <div class="kpi-card"><div class="kpi-label">Top3 问题（累计条数 · 本期新增）</div><div class="kpi-item">流量收费咨询 <span style="color:#999;font-weight:400;">13条</span> <span class="kpi-none">持平</span></div><div class="kpi-item">4G云盒单卖咨询 <span style="color:#999;font-weight:400;">9条</span> <span class="kpi-none">持平</span></div><div class="kpi-item">安装咨询 <span style="color:#999;font-weight:400;">6条</span> <span class="kpi-none">持平</span></div><div class="kpi-sub">按问题类型反馈量；疑似缺陷类不在此列，单独呈现于右侧</div></div>
+  <div class="kpi-card"><div class="kpi-label">疑似缺陷（累计 7 条 · 本期新增 1 条）</div><div class="kpi-item" style="font-size:14px">APP连接失败 <span style="color:#999;font-weight:400;">累计1条</span> <span class="kpi-none">持平</span></div><div class="kpi-item" style="font-size:14px">OBD熄火未进入哨兵 <span style="color:#999;font-weight:400;">累计1条</span> <span class="kpi-none">持平</span></div><div class="kpi-item" style="font-size:14px">不开机 <span style="color:#999;font-weight:400;">累计1条</span> <span class="kpi-none">持平</span></div><div class="kpi-item" style="font-size:14px">其余 4 类共 4 条 <span class="kpi-delta">+1</span></div></div>
+</div>
+
+
+
+<div class="section">
+  <div class="section-title">核心洞察</div>
+  <div class="insight-box insight-orange"><p><strong>🟡 缺陷侧新增1条，其余1条为咨询类</strong>:疑似缺陷累计7条（今日+1）；新增缺陷：车内看连接失败+1。</p></div>
+  <div class="insight-box insight-green"><p><strong>🟢 咨询焦点「流量收费咨询」累计13条，居全类型第1位</strong>:TOP3咨询：流量收费咨询13条、4G云盒单卖咨询9条、安装咨询6条——认知差主导，商详页/FAQ前置仍是消化主路径。</p></div>
+</div>
+<div class="section">
+  <div class="section-title">渠道反馈分布(6渠道)</div>
+  <div class="channel-tags"><span class="channel-tag">400在线<span class="count">25</span></span><span class="channel-tag">有赞<span class="count">22</span></span><span class="channel-tag">京东自营<span class="count">15</span></span><span class="channel-tag">抖音<span class="count">5</span></span><span class="channel-tag">400热线<span class="count">2</span></span><span class="channel-tag">APP后台<span class="count">1</span></span></div>
+  <p style="font-size:12.5px;color:#666;margin-top:4px;">400在线为主渠道(占比36%)。</p>
+</div>
+
+<div class="section">
+  <div class="section-title">问题主题分类(累计70条)</div>
+  <div class="cat-cards">
+    <div class="cat-card" style="background:#E74C3C"><div class="cat-icon">⚠️</div><div class="cat-name">疑似缺陷</div><div class="cat-count">7</div></div>
+    <div class="cat-card" style="background:#00B050"><div class="cat-icon">📶</div><div class="cat-name">流量网络供电类</div><div class="cat-count">33</div></div>
+    <div class="cat-card" style="background:#8E44AD"><div class="cat-icon">☁️</div><div class="cat-name">云录权益类</div><div class="cat-count">2</div></div>
+    <div class="cat-card" style="background:#16A085"><div class="cat-icon">🏠</div><div class="cat-name">安装类</div><div class="cat-count">8</div></div>
+    <div class="cat-card" style="background:#3498DB"><div class="cat-icon">🔧</div><div class="cat-name">功能使用类</div><div class="cat-count">20</div></div>
+  </div>
+  <table class="detail-table" style="margin-top:16px;">
+    <thead><tr><th>分类</th><th>反馈量</th><th>占比</th><th>较昨日</th><th>包含问题类型(二级标签)</th></tr></thead>
+    <tbody>
+    <tr><td style="color:#E74C3C;font-weight:600">疑似缺陷</td><td>7</td><td>10%</td><td style="color:#E74C3C">+1</td><td style="font-size:12px">有人靠近不提醒(×1)、无法定位(×1)、OBD熄火未进入哨兵(×1)、不开机(×1)、屏幕不亮(×1)、APP连接失败(×1)、车内看连接失败(×1)</td></tr>
+    <tr><td style="color:#00B050;font-weight:600">流量网络供电类</td><td>33</td><td>47%</td><td style="color:#999">持平</td><td style="font-size:12px">流量收费咨询(×13)、4G云盒单卖咨询(×9)、换4G卡咨询(×4)、远程查看是否要流量咨询(×2)、WiFi频段咨询(×1)、流量资费咨询(×1)、4G功能咨询(×1)、是否开通流量功能对比咨询(×1)、个人号卡流量使用查询咨询(×1)</td></tr>
+    <tr><td style="color:#8E44AD;font-weight:600">云录权益类</td><td>2</td><td>3%</td><td style="color:#999">持平</td><td style="font-size:12px">云录时长咨询(×2)</td></tr>
+    <tr><td style="color:#16A085;font-weight:600">安装类</td><td>8</td><td>11%</td><td style="color:#999">持平</td><td style="font-size:12px">安装咨询(×6)、是否包安装咨询(×1)、安装视频咨询(×1)</td></tr>
+    <tr><td style="color:#3498DB;font-weight:600">功能使用类</td><td>20</td><td>29%</td><td style="color:#E74C3C">+1</td><td style="font-size:12px">HDR功能咨询(×2)、APP连接咨询(×2)、设备共享咨询(×2)、是否支持远程查看咨询(×1)、AR渲染咨询(×1)、OBD工作模式咨询(×1)、熄火提示咨询(×1)、质保时长咨询(×1)、电子说明书咨询(×1)、雨感取电咨询(×1)、关闭速度显示咨询(×1)、其他咨询(×1)、电压档位电量参数咨询(×1)、忽略，非本品(×1)、左右录哨兵咨询(×1)、内置号卡运营商咨询(×1)、未分类(×1)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:#999;margin-top:8px;">注:占比按反馈条数(累计70)计算,各分类互斥;主题分类为工作分类。</p>
+</div>
+
+<div class="section">
+  <div class="section-title">本期新增反馈明细(2条)</div>
+  <table class="detail-table detail-fixed">
+    <thead><tr><th>序</th><th>类型</th><th>反馈量<br><span style="font-weight:400;font-size:11px">累计(新增)</span></th><th style="width:40%">用户问题(渠道·时间)</th><th style="width:30%">客服解决方案</th></tr></thead>
+    <tbody>
+    <tr class="risk-row"><td>1</td><td><span class="badge badge-defect">车内看连接失败</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td style="width:40%">1. 车内观看回放连不上，且在车内也无法在设置里更改功能选项<span style="color:#999">(APP后台·12月8日)</span></td><td style="width:30%;font-size:12px">转在线客服（未回复）</td></tr>
+    <tr><td>2</td><td><span class="badge badge-consult">未分类</span></td><td><strong>1</strong><span style="color:#E74C3C;font-size:11px"> (+1)</span></td><td style="width:40%">1. 咨询G980多摄版四摄后摄像头分辨率<span style="color:#999">(400在线·12月8日)</span></td><td style="width:30%;font-size:12px">告知用户三摄分辨率4K，四摄分辨率3K</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:#999;margin-top:8px;">注:同一问题类型合并为一行;排序=疑似缺陷置顶,其余按新增降序;新增口径=表格录入行71-72;淡红底行=疑似缺陷类。</p>
+</div>
+
+  <div class="footer">
+    数据来源:飞书表格「980H 4G记录仪新品跟踪表」· 用户问题反馈汇总 | 11/22开售 · 渠道客服反馈跟踪<br>
+    由 🦞尹燕玲-报告分析专家 自动生成 · 每个工作日17:40更新
+  </div>
+
+</div>
+
+</body>
+</html>
