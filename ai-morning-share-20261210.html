@@ -170,24 +170,35 @@ h2{font-size:60px;font-weight:900;margin:0 0 14px;color:var(--g0)}
   <div class="ft"><span>04</span><span>AI 数据分析实战</span></div>
 </section>
 
-<!-- ===== SLIDE 5 · 双bot分工 ===== -->
+<!-- ===== SLIDE 5 · bot 分工全景 ===== -->
 <section class="slide light pad">
-  <div class="kicker reveal d1">TWO-BOT SYSTEM</div>
-  <h2 class="reveal d1">两个 Agent，各管一段，互相校验</h2>
-  <div class="bots" style="margin-top:44px">
-    <div class="bot a reveal d2">
-      <div class="h">🤖 报告分析专家（主 · 在线）</div>
-      <div class="r">① 全链路主产出：拉数 → 打标 → 分析 → 报告 → 部署推送<br>② 直接在线上写作，日报/周报/深读常态化输出<br>③ 值守复核：逐格对账对方产物的数据、原声、结构</div>
+  <div class="kicker reveal d1">BOT DIVISION</div>
+  <h2 class="reveal d1">五个角色，串起一条数据流水线</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:40px">
+    <div class="gc reveal d2" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start">
+      <div style="font-size:40px">📡</div>
+      <div><div class="h" style="margin:0 0 6px;font-size:28px">原始数据更新 bot</div>
+      <div class="p" style="font-size:21px">公测反馈一同步完成，自动在群里 @ 分析 bot 触发全流程——事件驱动的发令枪，不用人盯</div></div>
     </div>
-    <div class="bot b reveal d3">
-      <div class="h">🤖 报告专家备份（备 · 本地）</div>
-      <div class="r">① 本地同步双写，与主版并行、互不覆盖<br>② 主通道假死时接手重跑，产出零中断<br>③ 交叉校验主版：抓串行错值、算术越界、口径不一致</div>
+    <div class="gc reveal d2" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start">
+      <div style="font-size:40px">🕷️</div>
+      <div><div class="h" style="margin:0 0 6px;font-size:28px">纳米 Work</div>
+      <div class="p" style="font-size:21px">数据采集协作 bot：多源数据探测与抓取，与本地采集互补</div></div>
+    </div>
+    <div class="gc reveal d3" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start">
+      <div style="font-size:40px">💻</div>
+      <div><div class="h" style="margin:0 0 6px;font-size:28px">WorkBuddy（本地）</div>
+      <div class="p" style="font-size:21px">球机项目全部原始数据采集：245 款 2.3 万条京东评价的源头，本地跑避开风控</div></div>
+    </div>
+    <div class="gc reveal d3" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start;background:linear-gradient(160deg,#0F4430,#00B050);border:none">
+      <div style="font-size:40px">🤖</div>
+      <div><div class="h" style="margin:0 0 6px;font-size:28px;color:#fff">分析双 bot：主（在线）+ 备（本地）</div>
+      <div class="p" style="font-size:21px;color:#EAF6EF">主 bot 在线全链路产出；备 bot 本地双写互不覆盖、交叉校验、主通道假死时接手</div></div>
     </div>
   </div>
-  <div class="vs reveal d4">双写互备 · 交叉校验 · 人是最后防线</div>
-  <div class="gc reveal d5" style="margin-top:38px;border-left:6px solid var(--g2);display:flex;gap:28px;align-items:center">
-    <div style="min-width:150px;font-size:26px;font-weight:900;color:var(--g0)">案例<br><span style="font-size:20px;color:var(--grey);font-weight:700">球机场景地图 v5</span></div>
-    <div class="p" style="font-size:22px;line-height:1.65;color:var(--grey)">备份bot 全量重跑语义打标（942 → 11,171 行）→ 主bot 交叉核验，抓出 <b style="color:var(--red)">13 处原声挂错</b>逐条修复 → 94 条原声终验全绿，当日上线。<b style="color:var(--g0)">单bot客自检都没发现的问题，双bot互相校验拦下了。</b></div>
+  <div class="reveal d4" style="margin-top:32px;background:var(--lgrey);border-left:6px solid var(--g2);border-radius:16px;padding:24px 34px;display:flex;gap:26px;align-items:center">
+    <div style="min-width:140px;font-size:24px;font-weight:900;color:var(--g0)">案例<br><span style="font-size:19px;color:var(--grey);font-weight:700">球机场景地图 v5</span></div>
+    <div style="font-size:21px;line-height:1.6;color:var(--grey)">备份 bot 全量重跑语义打标（942 → 11,171 行）→ 主 bot 交叉核验抓出 <b style="color:var(--red)">13 处原声挂错</b>逐条修复 → 94 条终验全绿当日上线。<b style="color:var(--g0)">单 bot 自检发现不了的错，双 bot 互校拦下了。</b></div>
   </div>
   <div class="ft"><span>05</span><span>AI 数据分析实战</span></div>
 </section>
