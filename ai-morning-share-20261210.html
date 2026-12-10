@@ -90,6 +90,14 @@ h2{font-size:60px;font-weight:900;margin:0 0 14px;color:var(--g0)}
 .ft{position:absolute;left:110px;right:110px;bottom:46px;display:flex;justify-content:space-between;font-size:20px;color:#9DB5A8}
 .dark .ft{color:#7FA893}
 
+.ft a{color:var(--g4);text-decoration:none;border-bottom:2px solid var(--g3)}
+
+/* case steps */
+.cs{display:flex;gap:26px;align-items:center;margin-top:20px}
+.cs .no{width:60px;height:60px;min-width:60px;border-radius:50%;background:var(--g2);color:#fff;font-size:29px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cs .tx{font-size:25px;line-height:1.5;color:#EAF6EF}
+.cs .rl{margin-left:auto;background:rgba(0,176,80,.18);color:var(--g3);border-radius:999px;padding:8px 22px;font-size:21px;font-weight:700;white-space:nowrap}
+
 /* bot scheme for slide 5 */
 .bots{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px}
 .bot{border-radius:26px;padding:52px 54px}
@@ -170,37 +178,44 @@ h2{font-size:60px;font-weight:900;margin:0 0 14px;color:var(--g0)}
   <div class="ft"><span>04</span><span>AI 数据分析实战</span></div>
 </section>
 
-<!-- ===== SLIDE 5 · bot 分工全景 ===== -->
+<!-- ===== SLIDE 5 · bot 职责分工 ===== -->
 <section class="slide light pad">
   <div class="kicker reveal d1">BOT DIVISION</div>
-  <h2 class="reveal d1">五个角色，串起一条数据流水线</h2>
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:40px">
-    <div class="gc reveal d2" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start">
-      <div style="font-size:40px">📡</div>
-      <div><div class="h" style="margin:0 0 6px;font-size:28px">原始数据更新 bot</div>
-      <div class="p" style="font-size:21px">公测反馈一同步完成，自动在群里 @ 分析 bot 触发全流程——事件驱动的发令枪，不用人盯</div></div>
+  <h2 class="reveal d1">四个 Bot，各管一段</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:44px">
+    <div class="gc reveal d2" style="padding:34px 40px">
+      <div style="display:flex;align-items:center;gap:18px"><span style="font-size:40px">📡</span><span class="h" style="margin:0;font-size:30px">原始数据更新 bot</span><span class="tag" style="margin:0 0 0 auto">外网采集</span></div>
+      <div class="p" style="font-size:22.5px;margin-top:16px">问卷星问卷部署 · 问卷星数据读取 · 更新文档数据读取——所有外网原始数据的采集入口</div>
     </div>
-    <div class="gc reveal d2" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start">
-      <div style="font-size:40px">🕷️</div>
-      <div><div class="h" style="margin:0 0 6px;font-size:28px">纳米 Work</div>
-      <div class="p" style="font-size:21px">数据采集协作 bot：多源数据探测与抓取，与本地采集互补</div></div>
+    <div class="gc reveal d3" style="padding:34px 40px">
+      <div style="display:flex;align-items:center;gap:18px"><span style="font-size:40px">🕷️</span><span class="h" style="margin:0;font-size:30px">纳米 Work</span><span class="tag" style="margin:0 0 0 auto">内网采集</span></div>
+      <div class="p" style="font-size:22.5px;margin-top:16px">用户 APP 反馈数据拉取 · SN 设备情况查询 · 手机号/QID 互查 · 云存礼品赠送——内网数据触手</div>
     </div>
-    <div class="gc reveal d3" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start">
-      <div style="font-size:40px">💻</div>
-      <div><div class="h" style="margin:0 0 6px;font-size:28px">WorkBuddy（本地）</div>
-      <div class="p" style="font-size:21px">球机项目全部原始数据采集：245 款 2.3 万条京东评价的源头，本地跑避开风控</div></div>
+    <div class="gc reveal d4" style="padding:34px 40px">
+      <div style="display:flex;align-items:center;gap:18px"><span style="font-size:40px">💻</span><span class="h" style="margin:0;font-size:30px">WorkBuddy</span><span class="tag" style="margin:0 0 0 auto">本地采集+监控</span></div>
+      <div class="p" style="font-size:22.5px;margin-top:16px">微信消息监控 · 京东原始数据采集——球机项目 245 款 2.3 万条评价的源头</div>
     </div>
-    <div class="gc reveal d3" style="padding:28px 34px;display:flex;gap:24px;align-items:flex-start;background:linear-gradient(160deg,#0F4430,#00B050);border:none">
-      <div style="font-size:40px">🤖</div>
-      <div><div class="h" style="margin:0 0 6px;font-size:28px;color:#fff">分析双 bot：主（在线）+ 备（本地）</div>
-      <div class="p" style="font-size:21px;color:#EAF6EF">主 bot 在线全链路产出；备 bot 本地双写互不覆盖、交叉校验、主通道假死时接手</div></div>
+    <div class="gc reveal d5" style="padding:34px 40px;background:linear-gradient(160deg,#0F4430,#00B050);border:none">
+      <div style="display:flex;align-items:center;gap:18px"><span style="font-size:40px">🤖</span><span class="h" style="margin:0;font-size:30px;color:#fff">分析双 bot</span><span class="tag" style="margin:0 0 0 auto;background:rgba(255,255,255,.2);color:#fff">分析产出</span></div>
+      <div class="p" style="font-size:22.5px;margin-top:16px;color:#EAF6EF">主 bot 在线全链路产出报告；备 bot 本地双写互不覆盖、交叉校验、主通道假死时接手重跑</div>
     </div>
-  </div>
-  <div class="reveal d4" style="margin-top:32px;background:var(--lgrey);border-left:6px solid var(--g2);border-radius:16px;padding:24px 34px;display:flex;gap:26px;align-items:center">
-    <div style="min-width:140px;font-size:24px;font-weight:900;color:var(--g0)">案例<br><span style="font-size:19px;color:var(--grey);font-weight:700">球机场景地图 v5</span></div>
-    <div style="font-size:21px;line-height:1.6;color:var(--grey)">备份 bot 全量重跑语义打标（942 → 11,171 行）→ 主 bot 交叉核验抓出 <b style="color:var(--red)">13 处原声挂错</b>逐条修复 → 94 条终验全绿当日上线。<b style="color:var(--g0)">单 bot 自检发现不了的错，双 bot 互校拦下了。</b></div>
   </div>
   <div class="ft"><span>05</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 6 · 案例：球机场景地图 v5 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">CASE STUDY</div>
+  <h2 class="reveal d1" style="color:#fff">一个案例看懂协作：球机场景地图 v5</h2>
+  <div style="margin-top:40px">
+    <div class="cs reveal d2"><div class="no">1</div><div class="tx"><b>数据采集</b> — 京东 245 款 / 2.3 万条评价入库，汇成竞品总册底池</div><div class="rl">WorkBuddy</div></div>
+    <div class="cs reveal d3"><div class="no">2</div><div class="tx"><b>分析成图</b> — 关键词打标生成场景地图，收到「原声与标签语义错位」反馈</div><div class="rl">主 bot</div></div>
+    <div class="cs reveal d4"><div class="no">3</div><div class="tx"><b>全量重跑</b> — 语义打标 10 规则（情感门控+星级门控），942 → 11,171 行</div><div class="rl">备份 bot</div></div>
+    <div class="cs reveal d5"><div class="no">4</div><div class="tx"><b>交叉核验</b> — 抓出 <b style="color:var(--g3)">13 处原声挂错</b>，逐条替换修复</div><div class="rl">主 bot</div></div>
+    <div class="cs reveal d6"><div class="no">5</div><div class="tx"><b>终验上线</b> — 94 条原声三重校验全绿，当日部署</div><div class="rl">双 bot + 人工验收</div></div>
+  </div>
+  <div class="reveal d6" style="margin-top:34px;background:rgba(0,176,80,.15);border:1px solid rgba(124,217,167,.35);border-radius:16px;padding:22px 36px;font-size:25px;font-weight:800;color:#fff">💡 单 bot 自检发现不了的错，双 bot 互校拦下了——人验收，是最后防线</div>
+  <div class="ft"><span>06</span><span>AI 数据分析实战</span></div>
 </section>
 
 <!-- ===== SLIDE 6 · 结语 ===== -->
@@ -215,7 +230,7 @@ h2{font-size:60px;font-weight:900;margin:0 0 14px;color:var(--g0)}
     <div class="n"><div class="v">📋</div><div class="l">全部成果看板可查</div></div>
     <div class="n"><div class="v">💬</div><div class="l">欢迎随时找我聊落地</div></div>
   </div>
-  <div class="ft"><span>看板：yanlingyin001.github.io/reports/project-dashboard.html</span><span>06 · 谢谢</span></div>
+  <div class="ft"><a href="https://yanlingyin001.github.io/reports/project-dashboard.html" target="_blank">项目看板：点此直达 ↗</a><span>07 · 谢谢</span></div>
 </section>
 
 </div></div>
