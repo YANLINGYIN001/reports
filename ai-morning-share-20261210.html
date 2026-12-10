@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AI 数据分析实战分享</title>
+<style>
+/* === VIEWPORT BASE (mandatory) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#0b3d2e)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#0b3d2e)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{html,body{width:1920px;height:auto;overflow:visible;background:#fff}.deck-viewport{position:static;overflow:visible;background:#fff}.deck-stage{position:static;width:auto;height:auto;transform:none !important;background:none}.slide{position:relative;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;width:1920px;height:1080px;break-after:page;page-break-after:always}.slide:last-child{break-after:auto;page-break-after:auto}.deck-controls{display:none !important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.2s !important}}
+
+/* === DESIGN SYSTEM: 360 绿 · 数据工作台 === */
+*{box-sizing:border-box}
+:root{
+  --g0:#0A2E1F; --g1:#0F4430; --g2:#00B050; --g3:#2BBD6E; --g4:#7CD9A7;
+  --ink:#12291E; --grey:#5B6B62; --lgrey:#EAF2ED;
+  --red:#E74C3C; --orange:#F39C12;
+  --white:#FFFFFF;
+}
+.slide{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+.dark{background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 62%,#11543A 100%);color:#fff}
+.light{background:
+  radial-gradient(1200px 500px at 92% -10%, rgba(0,176,80,.07), transparent 60%),
+  radial-gradient(900px 420px at -6% 108%, rgba(0,176,80,.09), transparent 55%),
+  var(--white)}
+.pad{padding:88px 110px}
+.kicker{font-size:26px;letter-spacing:.42em;font-weight:700;color:var(--g2);text-transform:uppercase}
+.dark .kicker{color:var(--g4)}
+h1{font-size:96px;line-height:1.18;font-weight:900;margin:26px 0 0}
+h2{font-size:60px;font-weight:900;margin:0 0 14px;color:var(--g0)}
+.sub{font-size:30px;color:var(--grey);margin-top:18px;line-height:1.6}
+.dark .sub{color:#BFDCCB}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.active .reveal{animation-play-state:running}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}.d5{animation-delay:.48s}.d6{animation-delay:.58s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* number strip */
+.strip{display:flex;gap:70px;margin-top:64px}
+.n .v{font-size:88px;font-weight:900;color:var(--g2);line-height:1;font-variant-numeric:tabular-nums}
+.n .l{font-size:25px;margin-top:14px;color:var(--grey)}
+.dark .n .l{color:#BFDCCB}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:0;margin-top:56px}
+.card{background:var(--lgrey);border-radius:22px;padding:44px 48px}
+.card.hot{background:linear-gradient(160deg,var(--g1),var(--g2));color:#fff;box-shadow:0 24px 60px rgba(0,176,80,.35)}
+.card .t{font-size:27px;font-weight:800;opacity:.75}
+.card .m{font-size:72px;font-weight:900;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.card .d{font-size:23px;line-height:1.55;opacity:.85}
+.arrow{text-align:center;font-size:56px;color:var(--g2);font-weight:900}
+
+/* grid cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:54px}
+.gc{background:#fff;border:1px solid #DFEAE3;border-radius:20px;padding:36px 38px;box-shadow:0 10px 34px rgba(10,46,31,.06)}
+.gc .ic{font-size:44px}
+.gc .h{font-size:31px;font-weight:800;margin:14px 0 10px;color:var(--g0)}
+.gc .p{font-size:22.5px;line-height:1.6;color:var(--grey)}
+.tag{display:inline-block;background:rgba(0,176,80,.12);color:#0A6B36;font-size:20px;font-weight:700;border-radius:999px;padding:6px 18px;margin-top:16px}
+
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:0;margin-top:70px}
+.st{flex:1;background:#fff;border:1px solid #DFEAE3;border-radius:18px;padding:34px 26px;text-align:center;position:relative}
+.st .ic{font-size:46px}
+.st .h{font-size:27px;font-weight:800;margin:12px 0 8px;color:var(--g0)}
+.st .p{font-size:20px;color:var(--grey);line-height:1.5}
+.jt{display:flex;align-items:center;padding:0 12px;font-size:38px;color:var(--g2);font-weight:900}
+
+/* metric rows */
+.mrow{display:flex;align-items:center;gap:40px;background:rgba(255,255,255,.07);border:1px solid rgba(124,217,167,.25);border-radius:18px;padding:26px 40px;margin-top:22px}
+.mrow .v{font-size:56px;font-weight:900;color:var(--g3);min-width:270px;font-variant-numeric:tabular-nums}
+.mrow .t{font-size:26px;line-height:1.5;color:#EAF6EF}
+.mrow .s{font-size:21px;color:#9DC7B2;display:block;margin-top:4px}
+
+/* quote */
+.quote{max-width:1500px;margin:64px auto 0;text-align:center}
+.quote .q{font-size:46px;font-weight:900;line-height:1.55;color:#fff}
+.quote .q em{color:var(--g3);font-style:normal}
+.quote .a{font-size:24px;color:#9DC7B2;margin-top:26px}
+
+/* footer */
+.ft{position:absolute;left:110px;right:110px;bottom:46px;display:flex;justify-content:space-between;font-size:20px;color:#9DB5A8}
+.dark .ft{color:#7FA893}
+
+/* bot scheme for slide 5 */
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px}
+.bot{border-radius:26px;padding:52px 54px}
+.bot.a{background:#fff;border:2px solid var(--g2)}
+.bot.b{background:var(--g0);color:#fff}
+.bot .h{font-size:34px;font-weight:900}
+.bot .r{font-size:22px;margin-top:14px;line-height:1.65}
+.bot.a .r{color:var(--grey)}.bot.b .r{color:#BFDCCB}
+.vs{text-align:center;font-size:30px;font-weight:900;color:var(--g2);margin-top:34px}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><div class="deck-stage">
+
+<!-- ===== SLIDE 1 · 封面 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">MORNING SHARE · AI IN ACTION</div>
+  <h1 class="reveal d2">我用 AI 做数据分析：<br>把报告产出从<span style="color:var(--g3)">「天」压到「分钟」</span></h1>
+  <div class="strip reveal d3">
+    <div class="n"><div class="v">20+</div><div class="l">在跑项目</div></div>
+    <div class="n"><div class="v">2.3万+</div><div class="l">条评价自动分析</div></div>
+    <div class="n"><div class="v">7×24</div><div class="l">无人值守</div></div>
+    <div class="n"><div class="v">0</div><div class="l">数据事故红线</div></div>
+  </div>
+  <div class="ft"><span>尹燕玲 · 用户研究 & 数据分析</span><span>2026.12</span></div>
+</section>
+
+<!-- ===== SLIDE 2 · 之前 vs 现在 ===== -->
+<section class="slide light pad">
+  <div class="kicker reveal d1">BEFORE → AFTER</div>
+  <h2 class="reveal d1">以前怎么做，现在怎么做</h2>
+  <div class="ba">
+    <div class="card reveal d2">
+      <div class="t">人工流程</div>
+      <div class="m">3–5 天</div>
+      <div class="d">手动导表 → 逐条看反馈 → Excel 分类 → 写报告<br>每份竞品深读、每周周报都要人肉重来一遍</div>
+    </div>
+    <div class="arrow reveal d3">→</div>
+    <div class="card hot reveal d4">
+      <div class="t">AI 流程</div>
+      <div class="m">分钟级</div>
+      <div class="d">Agent 自动拉数 → 清洗打标 → 分析成文 → 部署上线<br>我的角色从「做报告」变成「审结论」</div>
+    </div>
+  </div>
+  <div class="reveal d5" style="margin-top:50px"><span class="tag">关键变化：人只做判断，机器做重复劳动</span></div>
+  <div class="ft"><span>02</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 3 · 我搭的体系 ===== -->
+<section class="slide light pad">
+  <div class="kicker reveal d1">HOW IT WORKS</div>
+  <h2 class="reveal d1">一条全自动数据流水线</h2>
+  <div class="pipe">
+    <div class="st reveal d2"><div class="ic">📥</div><div class="h">自动取数</div><div class="p">公测反馈表<br>电商评价 · 舆情<br>定时/事件触发</div></div>
+    <div class="jt reveal d2">›</div>
+    <div class="st reveal d3"><div class="ic">🏷️</div><div class="h">清洗打标</div><div class="p">统一标签体系<br>语义级校验<br>多源去重对账</div></div>
+    <div class="jt reveal d3">›</div>
+    <div class="st reveal d4"><div class="ic">📊</div><div class="h">分析成文</div><div class="p">日报/周报/深读<br>场景地图·竞品矩阵<br>图表自动生成</div></div>
+    <div class="jt reveal d4">›</div>
+    <div class="st reveal d5"><div class="ic">🚀</div><div class="h">部署推送</div><div class="p">外网报告上线<br>定时推送·看板<br>全程无人值守</div></div>
+  </div>
+  <div class="grid" style="margin-top:46px">
+    <div class="gc reveal d5"><div class="ic">🤖</div><div class="h">两个 Agent 双写互备</div><div class="p">主备同时各写一版，交叉校验数据与原声，错误在交付前被拦下</div></div>
+    <div class="gc reveal d6"><div class="ic">⏰</div><div class="h">定时 + 事件驱动</div><div class="p">日报到点自动出，数据一更新立刻触发，不用人盯</div></div>
+    <div class="gc reveal d6"><div class="ic">🛡️</div><div class="h">全链路自检</div><div class="p">表格加总对账、原声溯源、页面渲染验收，不达标不上线</div></div>
+  </div>
+  <div class="ft"><span>03</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 4 · 实际成果 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">RESULTS</div>
+  <h2 class="reveal d1" style="color:#fff">拿数字说话</h2>
+  <div class="mrow reveal d2"><div class="v">76 个</div><div class="t">G980H 公测自动识别的 Bug<div class="s">46 人公测 · 反馈自动打标分类 · 日报分钟级产出</div></div></div>
+  <div class="mrow reveal d3"><div class="v">245 款</div><div class="t">竞品总册：13 品牌 2.3 万条京东评价自动归档分析<div class="s">8 个品牌深读报告 + 场景地图 + 竞品矩阵，为产品定义直接供数</div></div></div>
+  <div class="mrow reveal d4"><div class="v">17 份</div><div class="t">公测 / 新品跟踪报告常态化自动产出<div class="s">日报到点自动推送，周报/月报/重点问题监控全链路无人值守</div></div></div>
+  <div class="mrow reveal d5"><div class="v">1225 人</div><div class="t">51 个项目的公测用户台账自动化管理<div class="s">项目进展与交付物一屏总览</div></div></div>
+  <div class="ft"><span>04</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 5 · 质量保障 ===== -->
+<section class="slide light pad">
+  <div class="kicker reveal d1">QUALITY & TRUST</div>
+  <h2 class="reveal d1">AI 快，但不能错</h2>
+  <div class="bots">
+    <div class="bot a reveal d2">
+      <div class="h">🤖 报告分析专家（主）</div>
+      <div class="r">数据拉取 · 打标分析 · 报告生成 · 部署推送<br>在线上直接写作，全流程自动</div>
+    </div>
+    <div class="bot b reveal d3">
+      <div class="h">🤖 报告专家备份（备）</div>
+      <div class="r">本地同步写作，产出后两版互相校验<br>主通道异常时无缝接管，产出零中断</div>
+    </div>
+  </div>
+  <div class="vs reveal d4">双写互备 · 交叉校验 · 人是最后防线</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:44px">
+    <div class="gc reveal d5"><div class="ic">🔍</div><div class="h">数据对账</div><div class="p">表格加总 = 正文口径，抽样逐格 diff，不一致不上线</div></div>
+    <div class="gc reveal d5"><div class="ic">🎯</div><div class="h">语义校验</div><div class="p">不止查关键词，还查语境——错标率从 20% 压到 0</div></div>
+    <div class="gc reveal d6"><div class="ic">👤</div><div class="h">人工终审</div><div class="p">所有对外结论我逐份验收，AI 供数、人来拍板</div></div>
+  </div>
+  <div class="ft"><span>05</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 6 · 结语 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">TAKEAWAY</div>
+  <div class="quote">
+    <div class="q reveal d2">AI 不是替我工作，<br>是把「重复劳动」变成<em>「判断工作」</em>。</div>
+    <div class="a reveal d3">— 我的经验：先让 AI 接手一件最耗时的重复事，跑稳后再扩</div>
+  </div>
+  <div class="strip reveal d4" style="justify-content:center">
+    <div class="n"><div class="v">🚀</div><div class="l">已在 20+ 项目落地</div></div>
+    <div class="n"><div class="v">📋</div><div class="l">全部成果看板可查</div></div>
+    <div class="n"><div class="v">💬</div><div class="l">欢迎随时找我聊落地</div></div>
+  </div>
+  <div class="ft"><span>看板：yanlingyin001.github.io/reports/project-dashboard.html</span><span>06 · 谢谢</span></div>
+</section>
+
+</div></div>
+<div class="deck-controls"></div>
+<script>
+(function(){
+  var stage=document.querySelector('.deck-stage'),slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((innerHeight-1080*s)/2)+'px) scale('+s+')';}
+  addEventListener('resize',fit);fit();
+  function go(n){if(n<0||n>=slides.length)return;slides[i].classList.remove('active');i=n;slides[i].classList.add('active');}
+  go(0);
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].indexOf(e.key)>=0)go(i+1);
+    else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0)go(i-1);
+  });
+  addEventListener('click',function(e){if(e.clientX>innerWidth*0.7)go(i+1);else if(e.clientX<innerWidth*0.3)go(i-1);});
+  var sx=null;addEventListener('touchstart',function(e){sx=e.touches[0].clientX});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(dx<-40)go(i+1);else if(dx>40)go(i-1);sx=null;});
+})();
+</script>
+</body>
+</html>
