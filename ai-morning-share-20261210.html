@@ -170,25 +170,24 @@ h2{font-size:60px;font-weight:900;margin:0 0 14px;color:var(--g0)}
   <div class="ft"><span>04</span><span>AI 数据分析实战</span></div>
 </section>
 
-<!-- ===== SLIDE 5 · 质量保障 ===== -->
+<!-- ===== SLIDE 5 · 双bot分工 ===== -->
 <section class="slide light pad">
-  <div class="kicker reveal d1">QUALITY & TRUST</div>
-  <h2 class="reveal d1">AI 快，但不能错</h2>
-  <div class="bots">
+  <div class="kicker reveal d1">TWO-BOT SYSTEM</div>
+  <h2 class="reveal d1">两个 Agent，各管一段，互相校验</h2>
+  <div class="bots" style="margin-top:44px">
     <div class="bot a reveal d2">
-      <div class="h">🤖 报告分析专家（主）</div>
-      <div class="r">数据拉取 · 打标分析 · 报告生成 · 部署推送<br>在线上直接写作，全流程自动</div>
+      <div class="h">🤖 报告分析专家（主 · 在线）</div>
+      <div class="r">① 全链路主产出：拉数 → 打标 → 分析 → 报告 → 部署推送<br>② 直接在线上写作，日报/周报/深读常态化输出<br>③ 值守复核：逐格对账对方产物的数据、原声、结构</div>
     </div>
     <div class="bot b reveal d3">
-      <div class="h">🤖 报告专家备份（备）</div>
-      <div class="r">本地同步写作，产出后两版互相校验<br>主通道异常时无缝接管，产出零中断</div>
+      <div class="h">🤖 报告专家备份（备 · 本地）</div>
+      <div class="r">① 本地同步双写，与主版并行、互不覆盖<br>② 主通道假死时接手重跑，产出零中断<br>③ 交叉校验主版：抓串行错值、算术越界、口径不一致</div>
     </div>
   </div>
   <div class="vs reveal d4">双写互备 · 交叉校验 · 人是最后防线</div>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:44px">
-    <div class="gc reveal d5"><div class="ic">🔍</div><div class="h">数据对账</div><div class="p">表格加总 = 正文口径，抽样逐格 diff，不一致不上线</div></div>
-    <div class="gc reveal d5"><div class="ic">🎯</div><div class="h">语义校验</div><div class="p">不止查关键词，还查语境——错标率从 20% 压到 0</div></div>
-    <div class="gc reveal d6"><div class="ic">👤</div><div class="h">人工终审</div><div class="p">所有对外结论我逐份验收，AI 供数、人来拍板</div></div>
+  <div class="gc reveal d5" style="margin-top:38px;border-left:6px solid var(--g2);display:flex;gap:28px;align-items:center">
+    <div style="min-width:150px;font-size:26px;font-weight:900;color:var(--g0)">案例<br><span style="font-size:20px;color:var(--grey);font-weight:700">球机场景地图 v5</span></div>
+    <div class="p" style="font-size:22px;line-height:1.65;color:var(--grey)">备份bot 全量重跑语义打标（942 → 11,171 行）→ 主bot 交叉核验，抓出 <b style="color:var(--red)">13 处原声挂错</b>逐条修复 → 94 条原声终验全绿，当日上线。<b style="color:var(--g0)">单bot客自检都没发现的问题，双bot互相校验拦下了。</b></div>
   </div>
   <div class="ft"><span>05</span><span>AI 数据分析实战</span></div>
 </section>
