@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>球机品类洞察研究 · 结项报告</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f4f6f5;color:#333;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:24px 20px}
+header{background:linear-gradient(135deg,#00B050,#2BBD6E);color:#fff;border-radius:12px;padding:28px 32px;margin-bottom:18px}
+header h1{font-size:24px;margin-bottom:6px}
+header .sub{font-size:13px;opacity:.92}
+header .meta{font-size:12px;opacity:.85;margin-top:8px}
+.card{background:#fff;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+h2{font-size:19px;color:#00874a;border-left:4px solid #00B050;padding-left:10px;margin-bottom:8px}
+h3{font-size:15px;color:#00874a;margin:16px 0 8px}
+.sum{background:#eff8f1;border-left:4px solid #00B050;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:#1a4d33}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:6px}
+.kpi{background:#f0f7f2;border-radius:10px;padding:14px 12px;border:1px solid #dceee2}
+.kpi .num{font-size:26px;font-weight:700;color:#00B050}
+.kpi .num.r{color:#c0392b}
+.kpi .lbl{font-size:12px;color:#666;margin-top:4px}
+.kpi .note{font-size:11px;color:#999;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13px}
+th{background:#00874a;color:#fff;padding:7px 9px;text-align:left;font-weight:600;font-size:12px}
+td{padding:6px 9px;border-bottom:1px solid #eef3f0;vertical-align:top}
+tr:hover td{background:#f7fbf8}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.n.g{color:#00874a;font-weight:700}
+.n.r{color:#c0392b;font-weight:700}
+.n.o{color:#e67e22;font-weight:700}
+.small{font-size:11px;color:#999}
+.insight{border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px}
+.insight.r{background:#fdf0ef;border-left:4px solid #e74c3c}
+.insight.g{background:#eff8f1;border-left:4px solid #00B050}
+.insight.k{background:#f7f7f9;border-left:4px solid #999}
+.bars{margin:10px 0}
+.brow{display:flex;align-items:center;margin:5px 0;font-size:12px}
+.brow .bl{width:180px;text-align:right;padding-right:10px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .bt{flex:1;background:#eef3f0;border-radius:3px;height:18px;position:relative}
+.brow .bf{height:18px;background:linear-gradient(90deg,#00B050,#2BBD6E);border-radius:3px;color:#fff;font-size:11px;line-height:18px;padding:0 6px;min-width:28px}
+.tag{display:inline-block;background:#eef8f1;color:#00874a;border-radius:4px;padding:1px 7px;font-size:11px;margin:1px 2px}
+footer{text-align:center;color:#999;font-size:11px;padding:16px 0 30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>球机品类洞察研究 · 结项报告</h1><div class="sub">研究周期 2026-11-06 → 2026-12-11（36 天）· 数据截至 2026-12-01 · 京东单一数据源</div><div class="meta">数据底座：竞品总册 v10（245 款 / 23,532 条 / 15 品牌 / 886 图）+ 打标池 v3（11,171 条 / 12 品牌）+ 167 款球机 SKU 定稿表（夜视×供电×联网×摄数）+ 94 条经燕玲逐条核验的真实原声｜差评 = ≤2★｜范围：只含户外球机</div></header>
+
+<div class="card">
+<h2>一、项目概览</h2>
+<div class="sum">📌 球机品类洞察研究历时 36 天，从零数据起步完成「全供给扫描 → 品牌深读 → 场景打标 → 双核心报告」完整链路，沉淀 13 份交付物与一套可复用的打标体系；核心结论：黑光全彩是唯一被验证的口碑分化点，360 在球机品类存在明确的中高端空档机会。</div>
+<div class="kpis">
+<div class="kpi"><div class="num">36</div><div class="lbl">研究天数（11.6-12.11）</div><div class="note">原计划 11.10-12.10 一个月，11.6 提前启动</div></div>
+<div class="kpi"><div class="num">245</div><div class="lbl">总册覆盖 SKU</div><div class="note">v10：23,532 条评价 / 15 品牌 / 886 图</div></div>
+<div class="kpi"><div class="num">11,171</div><div class="lbl">打标池条数</div><div class="note">12 品牌，场景+痛点双维打标 v3 定稿</div></div>
+<div class="kpi"><div class="num">13</div><div class="lbl">交付物（份）</div><div class="note">1 总册 + 2 核心报告 + 8 品牌深读 + 2 邮件截图套图</div></div>
+<div class="kpi"><div class="num r">3570</div><div class="lbl">差评条数（≤2★）</div><div class="note">占打标池 32.0%——差评是研究主素材</div></div>
+</div>
+<h3>里程碑时间线</h3>
+<table>
+<tr><th style="width:110px">日期</th><th>节点</th></tr>
+<tr><td>11-06</td><td>项目启动：飞书 wiki 主题二立项，研究框架文档交付（7 章 104 块）</td></tr>
+<tr><td>11-10</td><td>W1 原计划开始：京东评论 API 受限（数据中心 IP 被风控），转入 codex 慢采 + 录屏链路</td></tr>
+<tr><td>11-16</td><td>燕玲拍板延期：采集受风控受阻，W2 继续补数据，后续节点整体顺延</td></tr>
+<tr><td>11-17 ~ 11-24</td><td>数据攻坚期：京东登录态打通 → 机房 IP 被判死 → 燕玲本机脚本接续；竞品总册 v2-v8 滚动并入（乔安 / 萤石回补 / 全量批次）</td></tr>
+<tr><td>11-25</td><td>口径大切换：全部数据/报告只用燕玲指定 bot 采集数据，自采出局；旧版 8 报告下线</td></tr>
+<tr><td>11-27 ~ 11-30</td><td>三大品牌深读定版（海康 / 乐橙 / 萤石）+ 竞品总册 v8 全量并入</td></tr>
+<tr><td>12-03</td><td>TP-LINK 深读 v5（84 款模具族）+ 总册 v9（204 款）</td></tr>
+<tr><td>12-08</td><td>总册 v10 定版：245 款 / 23,532 条，新增页面好评率+评论数字段；场景地图 v4 + 矩阵 v1.1 当日约 10 轮迭代</td></tr>
+<tr><td>12-10</td><td>场景地图 v6 大版本：燕玲逐条核对飞书表 94 条原声 → 打标 v3 重算全量数字</td></tr>
+<tr><td>12-11</td><td>终版交付日：场景地图 v7（原声层定稿）+ 竞品矩阵 v2.0（约 20 轮迭代收敛）+ 两套邮件截图（21 张 + 12 张）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>二、研究方法与口径</h2>
+<div class="sum">📌 四次关键口径迭代让研究逐步收敛：范围从「全户外安防」收敛到「只户外球机」；数据源从「四源交叉」收敛到「京东单一源」；打标从关键词匹配演进到 v3 语义规则 + 人工逐条核验闭环；差评统一 ≤2★ 口径。</div>
+<h3>2.1 范围与数据口径</h3>
+<table>
+<tr><th style="width:170px">口径项</th><th>定版口径</th><th style="width:240px">演进过程</th></tr>
+<tr><td>产品范围</td><td>只含户外球机（剔记录仪/枪机/半球/车载/室内/NVR 与重复）</td><td>11-09 曾扩大至枪机/太阳能/电池/4G 全户外形态，12 月收敛回球机</td></tr>
+<tr><td>数据源</td><td>京东单一源（bot 采集批次）</td><td>11-09 原规划京东+天猫电商评论+深访+问卷四源，11-25 切换</td></tr>
+<tr><td>差评定义</td><td>≤2★，分母 = 该类型全部评价</td><td>全程统一</td></tr>
+<tr><td>SKU 口径</td><td>矩阵展示 182 款 9 品牌（另大华 1 款、360 4 款按指示不展示）；打标定稿表 167 款</td><td>167 定版 → 176 → 187 回补 → 12-11 定版 182 展示</td></tr>
+<tr><td>萤石差评率</td><td>以京东页面好评率 94.8% 为准</td><td>采集池好评抽样缺失，池内直算虚高至 65.8% 不可用</td></tr>
+</table>
+<h3>2.2 打标体系演进（v1 → v3）</h3>
+<table>
+<tr><th style="width:70px">版本</th><th>方法</th><th>结果</th></tr>
+<tr><td>v1</td><td>关键词正则匹配场景词表</td><td>召回可用但误标多（组合场景漏判）</td></tr>
+<tr><td>v2</td><td>语义规则 10 条（含组合场景拆分「A｜B」）</td><td>11,171 条全量重打，八大场景 + 痛点双维</td></tr>
+<tr><td class="n g">v3（定稿）</td><td>燕玲飞书表逐条核对 94 条标记 → 规则修正 → 全量重算</td><td>存储 765 / 客服 737 / 断连 451 / 发货 139，数字与场景地图 v7 完全同源</td></tr>
+</table>
+<div class="insight k">方法沉淀：v3 的「AI 打标 → 人工抽核 → 规则修正 → 全量重算」闭环是本项目最有复用价值的流程资产，已固化至后续品类研究 SOP。</div>
+</div>
+
+<div class="card">
+<h2>三、交付物清单</h2>
+<div class="sum">📌 共 13 份交付物全部外网可访问（GitHub Pages 永久链接），按「总册（原始记录库）→ 核心报告（结论层）→ 品牌深读（单品牌供给层）→ 邮件套图（传播层）」四层组织。</div>
+<h3>3.1 核心报告（2 份）</h3>
+<table>
+<tr><th>交付物</th><th>规模与要点</th><th style="width:330px">链接</th></tr>
+<tr><td>场景地图 v7（终版）</td><td>八大户外场景 · 94+23 条真实原声（燕玲逐条核验）· 双栏好/差评点 · 原声高亮</td><td class="small"><a href="https://yanlingyin001.github.io/reports/ptz-scene-map-v7.html">ptz-scene-map-v7.html</a>（v6 保留回溯）</td></tr>
+<tr><td>竞品矩阵 v2.0（终版）</td><td>182 款 9 品牌 · 8 章紧凑版（全景/类型/价格/节奏/需求/格局/机会）· 当日约 20 轮迭代定稿</td><td class="small"><a href="https://yanlingyin001.github.io/reports/ptz-matrix-v2.html">ptz-matrix-v2.html</a></td></tr>
+</table>
+<h3>3.2 数据底座（1 份）</h3>
+<table>
+<tr><th>交付物</th><th>规模</th><th style="width:330px">链接</th></tr>
+<tr><td>竞品总册 v10</td><td>245 款 / 23,532 条评价 / 15 品牌 / 886 图（含页面好评率、评论数）</td><td class="small"><a href="https://yanlingyin001.github.io/reports/jd-ptz-competitor-report-20261208-v10.html">jd-ptz-competitor-report-20261208-v10.html</a></td></tr>
+</table>
+<h3>3.3 品牌深读（8 份）</h3>
+<table>
+<tr><th>品牌</th><th class="n">款数</th><th>深读定位</th></tr>
+<tr><td>TP-LINK</td><td class="n">84</td><td>铺货型霸主：67 款球机覆盖 87-1,099 元全价段，9 模具族头图归类</td></tr>
+<tr><td>海康威视</td><td class="n">10</td><td>工程型：家用线精简，专业渠道为主</td></tr>
+<tr><td>萤石</td><td class="n">21</td><td>产品线型：魔丸系列细分 4G/太阳能中高端（中位 456 元）</td></tr>
+<tr><td>乐橙</td><td class="n">17</td><td>口碑型标杆：差评率 6.4% 全场最低</td></tr>
+<tr><td>小米</td><td class="n">7</td><td>爆款型：7 款但单款评价量 182 条/款</td></tr>
+<tr><td>神眸</td><td class="n">18</td><td>低价冲量型反面教材：差评率 68.2% 全场最高</td></tr>
+<tr><td>鸿蒙智选</td><td class="n">9</td><td>新锐型：生态位入场，差评率 34.5% 居中</td></tr>
+<tr><td>乔安</td><td class="n">13</td><td>跟风铺货型：16 款分散 8 个类型，单类最多 2 款</td></tr>
+</table>
+<h3>3.4 邮件截图套图（2 套 33 张）</h3>
+<table>
+<tr><th>套图</th><th class="n">张数</th><th>规格</th></tr>
+<tr><td>场景地图 v7 拆分版</td><td class="n">21</td><td>2160px / 2x，高宽比全部 ≤0.80，超长场景卡按好/差评流边界二分 + 差评续片绿色标识条</td></tr>
+<tr><td>竞品矩阵 v2.0 模块版</td><td class="n">12</td><td>2160px / 2x，高宽比全部 ≤0.74，按 h2 边界分块、超长节按内部 h3 二次切分</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>四、核心发现 · 需求侧（八大户外场景）</h2>
+<div class="sum">📌 需求侧三层结构清晰：看家防盗是基本盘（提及第一、差评率最低）；车位/工地/店铺是高危场景（差评率 30%+，现有产品未满足）；院子/鱼塘是低差评利基（免布线太阳能方案的舒适区）。太阳能4G 在免电免网场景居首。</div>
+<div class="kpis">
+<div class="kpi"><div class="num">891</div><div class="lbl">看家防盗提及（第一）</div><div class="note">差评率 10.4%，基本盘属性</div></div>
+<div class="kpi"><div class="num">656</div><div class="lbl">农村/自建房提及（第二）</div><div class="note">差评率 20.7%，太阳能4G 首选场景</div></div>
+<div class="kpi"><div class="num r">34.9%</div><div class="lbl">车位场景差评率</div><div class="note">292 条提及，TOP 痛点画质/夜视</div></div>
+<div class="kpi"><div class="num g">6.8%</div><div class="lbl">院子场景差评率（最低）</div><div class="note">281 条提及，免布线方案舒适区</div></div>
+<div class="kpi"><div class="num">100</div><div class="lbl">农村场景太阳能4G 条数</div><div class="note">免电免网场景该类型居首（鱼塘 50 / 工地 17 同理）</div></div>
+</div>
+<h3>八大场景全景（提及降序）</h3>
+<table>
+<tr><th>场景</th><th class="n">提及</th><th class="n">差评率</th><th>TOP 痛点（差评内）</th><th>场景定性</th></tr>
+<tr><td>🛡️ 看家防盗/安全</td><td class="n">891</td><td class="n g">10.4%</td><td class="small">存储/回放 21 · 防盗失职 16 · 客服/售后 16</td><td>基本盘：量最大 + 口碑最好</td></tr>
+<tr><td>🏡 农村/自建房/老家</td><td class="n">656</td><td class="n o">20.7%</td><td class="small">客服/售后 43 · 断连/离线 34 · 存储/回放 20</td><td>太阳能4G 第一场景（100 条）</td></tr>
+<tr><td>🚗 车位/车库/车辆</td><td class="n">292</td><td class="n r">34.9%</td><td class="small">画质/夜视 65 · 客服/售后 14 · 存储/回放 12</td><td>高危：差评率最高梯队</td></tr>
+<tr><td>🌳 院子/庭院/花园</td><td class="n">281</td><td class="n g">6.8%</td><td class="small">客服/售后 5 · 存储/回放 4 · 安装/配件 3</td><td>利基：低差评舒适区</td></tr>
+<tr><td>🚪 门口/入户/楼道</td><td class="n">250</td><td class="n o">18.8%</td><td class="small">客服/售后 10 · 存储/回放 6 · 画质/夜视 5</td><td>近人距场景，画质要求中等</td></tr>
+<tr><td>🏪 店铺/门面/商用</td><td class="n">101</td><td class="n r">30.7%</td><td class="small">客服/售后 8 · 存储/回放 5 · 断连/离线 4</td><td>商用可靠性要求未被满足</td></tr>
+<tr><td>🏗️ 工地/农场/养殖</td><td class="n">94</td><td class="n r">29.8%</td><td class="small">客服/售后 13 · 画质/夜视 6 · 断连/离线 6</td><td>高危：远距 + 免布线双要求</td></tr>
+<tr><td>🐟 看鱼塘/果园等农产</td><td class="n">71</td><td class="n g">9.9%</td><td class="small">画质/夜视 2 · 云台/转动 1 · 客服/售后 1</td><td>利基：太阳能4G 覆盖良好</td></tr>
+</table>
+<div class="insight g">共性 vs 独有：存储/回放、客服/售后、断连/离线是全场景共性痛点（存储 765 / 客服 737 / 断连 451）；车位场景独有痛点是画质/夜视（65 条），防盗场景独有「防盗失职」（16 条）——场景地图 v7 已按此分「共性基础诉求 vs 场景独有诉求」两层呈现。</div>
+</div>
+
+<div class="card">
+<h2>五、核心发现 · 供给侧（竞争格局）</h2>
+<div class="sum">📌 供给侧三个关键事实：①黑光全彩是唯一被验证的口碑分化点（12.4% vs 全彩 37.5%，低 25pp 且未溢价）；②供给近六成挤在 200-399 价带、400+ 中高端空档；③品牌口碑两极分化（乐橙 6.3% vs 神眸 68.2%），2025Q4 起竞品上新加速。</div>
+<div class="kpis">
+<div class="kpi"><div class="num">12.4%</div><div class="lbl">黑光全彩差评率</div><div class="note">37 款 n=1,288，vs 全彩 37.5%（低 25pp）；中位价 339 元未溢价</div></div>
+<div class="kpi"><div class="num">12.0%</div><div class="lbl">4G+WiFi 双模差评率</div><div class="note">12 款 n=552，联网分水岭（4G 31.6% / WiFi 34.2%）</div></div>
+<div class="kpi"><div class="num">57%</div><div class="lbl">200-399 价带供给占比</div><div class="note">95/166 款有价；400-599 仅 49 款——中高端空档</div></div>
+<div class="kpi"><div class="num">51</div><div class="lbl">2026 前三季上新（款）</div><div class="note">2025Q4 拐点 22 款 → 2026Q3 峰值 26 款</div></div>
+<div class="kpi"><div class="num r">68.2%</div><div class="lbl">神眸差评率（最高）</div><div class="note">16 款 n=578；vs 乐橙 6.3%（最低）</div></div>
+</div>
+<h3>类型结构（27 类主标签，前 6 类）</h3>
+<table>
+<tr><th>主标签</th><th class="n">款数</th><th class="n">占比</th><th class="n">差评率</th><th>解读</th></tr>
+<tr><td>普通球机</td><td class="n">31</td><td class="n">17%</td><td class="n o">43.5%</td><td>存量红海，口碑最差梯队</td></tr>
+<tr><td>太阳能4G</td><td class="n">27</td><td class="n">15%</td><td class="n o">—</td><td>免布线最大池（电池+4G 组合差评提及率 59% 是短板）</td></tr>
+<tr><td>4G电池机</td><td class="n">22</td><td class="n">12%</td><td class="n">—</td><td>农村/工地主力形态</td></tr>
+<tr><td>普通双摄球机</td><td class="n">18</td><td class="n">10%</td><td class="n o">40.6%</td><td>双摄整体 40.6% vs 单摄 30.3%（双摄未兑现口碑）</td></tr>
+<tr><td>4G电池机黑光全彩</td><td class="n">10</td><td class="n">5%</td><td class="n g">低</td><td>黑光 × 免布线组合，机会区</td></tr>
+<tr><td>4G电池机双摄黑光全彩</td><td class="n">10</td><td class="n">5%</td><td class="n">—</td><td>竞品已在试水的高配组合</td></tr>
+</table>
+<h3>品牌格局（矩阵口径 182 款 9 品牌）</h3>
+<table>
+<tr><th>品牌</th><th class="n">款数</th><th class="n">差评率</th><th>打法标签</th></tr>
+<tr><td>TP-LINK</td><td class="n">67</td><td class="n o">19.1%</td><td>铺货型：87-1,099 元全价段覆盖</td></tr>
+<tr><td>乐橙</td><td class="n">18</td><td class="n g">6.4%</td><td>口碑型：全场最低差评率</td></tr>
+<tr><td>萤石</td><td class="n">22</td><td class="n g">94.8%*</td><td>产品线型：魔丸系列中高端（*京东页面好评率）</td></tr>
+<tr><td>乔安</td><td class="n">16</td><td class="n r">42.8%</td><td>跟风铺货型：16 款分散 8 类</td></tr>
+<tr><td>神眸</td><td class="n">16</td><td class="n r">68.2%</td><td>低价冲量型：差评率全场最高</td></tr>
+<tr><td>海康威视</td><td class="n">14</td><td class="n r">42.4%</td><td>工程型：专业渠道为主</td></tr>
+<tr><td>鸿蒙智选</td><td class="n">13</td><td class="n o">34.5%</td><td>新锐型：生态位入场</td></tr>
+<tr><td>小湃</td><td class="n">9</td><td class="n r">44.3%</td><td>低价跟随型</td></tr>
+<tr><td>小米</td><td class="n">7</td><td class="n r">43.6%</td><td>爆款型：单款 182 条评价</td></tr>
+</table>
+<div class="insight r">⚠️ 神眸困局：页面好评率 95.8% 但采集差评率 68.2%——低价冲量 + 电商评价维护掩盖真实口碑崩坏，是「页面好评率区分度低（93-98% 挤在一起）」的最佳例证，也是竞品研究必须用采集差评率交叉验证的原因。</div>
+</div>
+
+<div class="card">
+<h2>六、360 机会点（按优先级）</h2>
+<div class="sum">📌 五条机会全部来自供给侧与需求侧的交叉验证：黑光全彩扩主力价位是首选（口碑分化 + 未溢价 + 供给不足三重支撑）；499 价位打太阳能4G黑光全彩空档次之。</div>
+<table>
+<tr><th style="width:56px">优先级</th><th style="width:220px">机会点</th><th>依据</th></tr>
+<tr><td class="n g">P0</td><td>黑光全彩扩主力价位</td><td>差评率 12.4% vs 全彩 37.5%（低 25pp）且中位价 339 元未溢价；供给仅 37 款、黑光落在 4G电池机 20 + 市电 13 + 太阳能 4——主力价位缺位</td></tr>
+<tr><td class="n g">P1</td><td>499 价位卡位太阳能4G黑光全彩</td><td>400-599 价带 49 款中太阳能4G 系占 20 款为绝对主力，但黑光组合稀缺；600+ 价带该组合已验证（9 款）——499 是空档切入点</td></tr>
+<tr><td class="n o">P2</td><td>双模（4G+WiFi）冗余设计</td><td>双模差评率 12.0% 是联网分水岭（4G 31.6% / WiFi 34.2%），仅 12 款供给——联网可靠性是产品力杠杆</td></tr>
+<tr><td class="n o">P3</td><td>星光夜视卡位</td><td>星光差评率 7.7% 全场最低（仅高于双模），仅 10 款供给；作为黑光的下位替代卡中低价位</td></tr>
+<tr><td class="n r">P4（规避）</td><td>避开红外伪高端</td><td>红外款 5 款中位价却高于全彩（339 元）——夜视技术代差未被市场惩罚的定价错位，360 入局红外高端无胜算</td></tr>
+</table>
+<div class="insight g">机会点与需求侧的闭环：P0/P1 直击高危场景（车位 34.9% / 店铺 30.7% / 工地 29.8% 的画质夜视与可靠性痛点）；P2 直击农村场景断连痛点（TOP2）；院子/鱼塘低差评利基由现有太阳能4G 已覆盖，不需新增供给。</div>
+</div>
+
+<div class="card">
+<h2>七、数据资产与可复用沉淀</h2>
+<div class="sum">📌 项目沉淀的不只是报告，是一套「采集 → 打标 → 双报告 → 邮件套图」的品类研究流水线，后续品类（枪机/卡片机等）可直接复用。</div>
+<h3>7.1 数据资产</h3>
+<table>
+<tr><th>资产</th><th class="n">规模</th><th>位置</th></tr>
+<tr><td>竞品总册数据（v10 底座）</td><td class="n">245 款 / 23,532 条</td><td class="small">总册 HTML 内嵌 + 采集批次 JSON</td></tr>
+<tr><td>打标池 v3（场景+痛点双维）</td><td class="n">11,171 条 / 12 品牌</td><td class="small">outputs/ptz-dome/w1-research-cn/v5-audit/pool-v3-20261210.csv</td></tr>
+<tr><td>SKU 定稿表（四维标签）</td><td class="n">176 款（球机 167）</td><td class="small">outputs/ptz-dome/w1-research-cn/sku-176-final-20261211.json</td></tr>
+<tr><td>真实原声核验表</td><td class="n">94 条</td><td class="small">飞书表格（燕玲逐条标记）+ pool v3 回写</td></tr>
+<tr><td>邮件截图套图</td><td class="n">33 张</td><td class="small">outputs/ptz-dome/email-shots-v7b/ + matrix-v2-modules/</td></tr>
+</table>
+<h3>7.2 可复用流程资产</h3>
+<table>
+<tr><th>资产</th><th>说明</th></tr>
+<tr><td>打标体系 v3 规则集</td><td>八大场景 + 痛点分类语义规则（含组合场景拆分），已验证可全量重算与人工核验闭环</td></tr>
+<tr><td>双报告生成链路</td><td>场景地图（需求侧）+ 竞品矩阵（供给侧）模板与脚本，支持新数据批次快速重建</td></tr>
+<tr><td>邮件截图 SOP</td><td>scene_email_shots_v7.py（超长卡流边界二分 + 标识条）+ report_modules_screenshot.py（h2 分块）双脚本固化</td></tr>
+<tr><td>品牌深读模板</td><td>8 份深读共用骨架（产品线梳理 + 款级表格 + 模具族归类），新品牌可套用</td></tr>
+<tr><td>巡检协作模式</td><td>主 bot 执行 + 备份 bot 只读核验的双 bot 协作，本期矩阵 v2.0 约 20 轮迭代中抓出 11 处数字错位</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>八、遗留事项与后续建议</h2>
+<div class="sum">📌 三项数据层遗留（不影响已交付结论）+ 一项可选后续：品类研究方法已就绪，若启动枪机/卡片机研究可直接复用流水线。</div>
+<table>
+<tr><th style="width:56px">类型</th><th style="width:230px">事项</th><th>说明与建议</th></tr>
+<tr><td class="n o">数据</td><td>70迈批次疑似标签污染</td><td>打标池 70 迈 113 条中有异常差评聚集，深读阶段未出正式深读；若后续纳入需先清洗（剔除该批次或人工复核）</td></tr>
+<tr><td class="n o">数据</td><td>萤石好评抽样缺失</td><td>采集池萤石差评率直算 65.8% 与京东页面 94.8% 矛盾（好评被漏采），矩阵已用页面好评率替代；后续采集脚本需补好评抽样</td></tr>
+<tr><td class="n o">口径</td><td>补标 475+593 条写回</td><td>燕玲 Sheet 中标记待补标的 475+593 条尚未写回正式池（打标 v3 已定稿，写回需燕玲拍板触发）</td></tr>
+<tr><td class="n k">搁置</td><td>深访 + 问卷</td><td>原 W2/W3 规划，11-25 口径切换时移出交付范围；重启需重新排期（用户名单 + 投放渠道为前置条件）</td></tr>
+<tr><td class="n k">可选</td><td>品类研究复用</td><td>枪机/卡片机为飞书 wiki 同主题姊妹篇；打标规则集 + 双报告模板 + 截图 SOP 可直接迁移，预计数据齐后 2 周内可出双报告</td></tr>
+</table>
+<div class="insight k">结项口径：本报告所有数字与场景地图 v7、竞品矩阵 v2.0 两份定稿完全同源（pool v3 + SKU 定稿表复算）；三份报告构成「结项报告（结论层）→ 核心报告（分析层）→ 总册（原始层）」的引用链，任何数字可回溯至打标池原始行。</div>
+</div>
+
+<footer>球机品类洞察研究 · 结项报告 · 36 天 / 245 款 SKU / 11,171 条打标 / 13 份交付物</footer>
+</div>
+</body>
+</html>
