@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AI 数据分析实战 · 5分钟版</title>
+<style>
+/* === VIEWPORT BASE (mandatory) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#0b3d2e)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#0b3d2e)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{html,body{width:1920px;height:auto;overflow:visible;background:#fff}.deck-viewport{position:static;overflow:visible;background:#fff}.deck-stage{position:static;width:auto;height:auto;transform:none !important;background:none}.slide{position:relative;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;width:1920px;height:1080px;break-after:page;page-break-after:always}.slide:last-child{break-after:auto;page-break-after:auto}.deck-controls{display:none !important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.2s !important}}
+
+/* === DESIGN SYSTEM: 360 绿 · 数据工作台 === */
+*{box-sizing:border-box}
+:root{
+  --g0:#0A2E1F; --g1:#0F4430; --g2:#00B050; --g3:#2BBD6E; --g4:#7CD9A7;
+  --ink:#12291E; --grey:#5B6B62; --lgrey:#EAF2ED;
+  --red:#E74C3C; --orange:#F39C12;
+  --white:#FFFFFF;
+}
+.slide{font-family:"Noto Sans SC","PingFang Sans SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+.dark{background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 62%,#11543A 100%);color:#fff}
+.light{background:
+  radial-gradient(1200px 500px at 92% -10%, rgba(0,176,80,.07), transparent 60%),
+  radial-gradient(900px 420px at -6% 108%, rgba(0,176,80,.09), transparent 55%),
+  var(--white)}
+.pad{padding:78px 110px}
+.kicker{font-size:25px;letter-spacing:.42em;font-weight:700;color:var(--g2);text-transform:uppercase}
+.dark .kicker{color:var(--g4)}
+h1{font-size:88px;line-height:1.18;font-weight:900;margin:24px 0 0}
+h2{font-size:56px;font-weight:900;margin:0 0 10px;color:var(--g0)}
+.sub{font-size:29px;color:var(--grey);margin-top:16px;line-height:1.6}
+.dark .sub{color:#BFDCCB}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.active .reveal{animation-play-state:running}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}.d5{animation-delay:.48s}.d6{animation-delay:.58s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* number strip */
+.strip{display:flex;gap:70px;margin-top:60px}
+.n .v{font-size:84px;font-weight:900;color:var(--g3);line-height:1;font-variant-numeric:tabular-nums}
+.n .l{font-size:25px;margin-top:14px;color:#BFDCCB}
+.dark .n .l{color:#BFDCCB}
+.light .n .l{color:var(--grey)}
+.light .n .v{color:var(--g2)}
+
+/* footer */
+.ft{position:absolute;left:110px;right:110px;bottom:36px;display:flex;justify-content:space-between;font-size:20px;color:#9DB5A8}
+.dark .ft{color:#7FA893}
+.light .ft{color:#7C948A}
+.dash{margin-bottom:60px}
+.ft a{color:var(--g4);text-decoration:none;border-bottom:2px solid var(--g3)}
+
+/* dashboard mock (slide 2) */
+.dash{margin-top:46px;background:#fff;border:1px solid #D8E5DD;border-radius:24px;box-shadow:0 24px 70px rgba(10,46,31,.14);overflow:hidden}
+.dash-bar{display:flex;align-items:center;gap:16px;background:var(--g0);padding:20px 34px}
+.dash-bar .dot{width:16px;height:16px;border-radius:50%}
+.dash-bar .ttl{color:#fff;font-size:25px;font-weight:800;margin-left:10px}
+.dash-bar .upd{margin-left:auto;color:#9DC7B2;font-size:19px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:24px 34px 4px}
+.kpi{background:var(--lgrey);border-radius:18px;padding:20px 26px}
+.kpi .v{font-size:50px;font-weight:900;color:var(--g2);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:19px;color:var(--grey);margin-top:8px}
+.zone{padding:12px 34px 4px}
+.zone .zt{font-size:21px;font-weight:800;color:var(--g0);margin:14px 0 10px}
+.zone .zt em{font-style:normal;color:var(--grey);font-weight:600;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{border:1px solid #DFEAE3;border-radius:14px;padding:16px 18px;background:#fff}
+.pc .pn{font-size:19.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.pc .pp{font-size:16px;color:var(--g2);font-weight:700;margin-top:8px}
+.pc.done{background:#F6FAF7}
+.pc.done .pp{color:#9AA9A0}
+.dash-tip{margin-top:20px;text-align:center;font-size:23px;font-weight:700;color:var(--g0)}
+.dash-tip a{color:var(--g2);text-decoration:none;border-bottom:3px solid var(--g3)}
+
+/* bot cards (slide 3) */
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.bot{background:#fff;border:1px solid #DFEAE3;border-radius:20px;padding:30px 36px;box-shadow:0 10px 34px rgba(10,46,31,.06)}
+.bot .bt{display:flex;align-items:center;gap:16px}
+.bot .ic{font-size:38px}
+.bot .nm{font-size:28px;font-weight:900;color:var(--g0)}
+.bot .tag{margin-left:auto;background:rgba(0,176,80,.12);color:#0A6B36;font-size:18px;font-weight:700;border-radius:999px;padding:5px 16px;white-space:nowrap}
+.bot .ds{font-size:21.5px;line-height:1.62;color:var(--grey);margin-top:14px}
+.bot .ds b{color:var(--ink)}
+.bot.core{background:linear-gradient(160deg,#0F4430,#00B050);border:none}
+.bot.core .nm{color:#fff}
+.bot.core .tag{background:rgba(255,255,255,.2);color:#fff}
+.bot.core .ds{color:#EAF6EF}
+.bot.core .ds b{color:#fff}
+.bot-note{margin-top:26px;background:var(--lgrey);border-radius:16px;padding:20px 34px;font-size:23px;font-weight:700;color:var(--g0);text-align:center}
+
+/* business flow (slides 4-6) */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:52px}
+.st{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(124,217,167,.25);border-radius:18px;padding:30px 24px;text-align:center}
+.st .ic{font-size:42px}
+.st .h{font-size:25px;font-weight:800;margin:12px 0 8px;color:#fff}
+.st .p{font-size:18.5px;color:#BFDCCB;line-height:1.5}
+.jt{display:flex;align-items:center;padding:0 12px;font-size:36px;color:var(--g3);font-weight:900}
+.case-strip{display:flex;gap:22px;margin-top:34px}
+.cm{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(124,217,167,.25);border-radius:18px;padding:24px 28px}
+.cm .cv{font-size:50px;font-weight:900;color:var(--g3);line-height:1;font-variant-numeric:tabular-nums}
+.cm .cl{font-size:20px;color:#EAF6EF;margin-top:10px;line-height:1.45}
+.cm .cs{font-size:17px;color:#9DC7B2;margin-top:6px}
+
+/* light case variant */
+.light .flow .st{background:#fff;border:1px solid #DFEAE3;box-shadow:0 10px 34px rgba(10,46,31,.06)}
+.light .flow .st .h{color:var(--g0)}
+.light .flow .st .p{color:var(--grey)}
+.light .flow .jt{color:var(--g2)}
+
+/* mrow */
+.mrow{display:flex;align-items:center;gap:40px;background:rgba(255,255,255,.07);border:1px solid rgba(124,217,167,.25);border-radius:18px;padding:24px 38px;margin-top:20px}
+.mrow .v{font-size:52px;font-weight:900;color:var(--g3);min-width:250px;font-variant-numeric:tabular-nums}
+.mrow .t{font-size:25px;line-height:1.5;color:#EAF6EF}
+.mrow .s{font-size:20px;color:#9DC7B2;display:block;margin-top:4px}
+
+/* insight box */
+.ins{margin-top:32px;background:rgba(0,176,80,.15);border:1px solid rgba(124,217,167,.35);border-radius:16px;padding:22px 36px;font-size:24px;font-weight:800;color:#fff;line-height:1.55}
+.light .ins{background:var(--lgrey);border:1px solid #CFE6D8;color:var(--g0)}
+.ins em{font-style:normal;color:var(--g3)}
+.light .ins em{color:var(--g2)}
+
+/* quote */
+.quote{max-width:1500px;margin:70px auto 0;text-align:center}
+.quote .q{font-size:44px;font-weight:900;line-height:1.55;color:#fff}
+.quote .q em{color:var(--g3);font-style:normal}
+.quote .a{font-size:24px;color:#9DC7B2;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><div class="deck-stage">
+
+<!-- ===== SLIDE 1 · 封面 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">MORNING SHARE · 5 MIN</div>
+  <h1 class="reveal d2">我用 AI 做数据分析：<br>一套跑了 <span style="color:var(--g3)">20+ 项目</span>的无人值守体系</h1>
+  <div class="strip reveal d3">
+    <div class="n"><div class="v">22</div><div class="l">在跑 / 收官项目</div></div>
+    <div class="n"><div class="v">2.3万+</div><div class="l">条评价自动分析</div></div>
+    <div class="n"><div class="v">4+1</div><div class="l">个 Bot 协作分工</div></div>
+    <div class="n"><div class="v">7×24</div><div class="l">无人值守</div></div>
+  </div>
+  <div class="sub reveal d4">看板开场 → Bot 职责 → 三类业务流：新品公测 · 新品跟踪 · 专项研究</div>
+  <div class="ft"><span>尹燕玲 · 用户研究 & 数据分析</span><span>2026.12</span></div>
+</section>
+
+<!-- ===== SLIDE 2 · 项目看板（开场总览） ===== -->
+<section class="slide light pad" style="padding:64px 110px">
+  <div class="kicker reveal d1">THE DASHBOARD · 先看全貌</div>
+  <h2 class="reveal d1">所有项目，一屏看板</h2>
+  <div class="dash reveal d2">
+    <div class="dash-bar">
+      <span class="dot" style="background:#E74C3C"></span><span class="dot" style="background:#F39C12"></span><span class="dot" style="background:#2BBD6E"></span>
+      <span class="ttl">🦞 安防车品 · 项目看板</span>
+      <span class="upd">自动更新 · 每周五 17:30</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi reveal d3"><div class="v">22</div><div class="l">项目总数</div></div>
+      <div class="kpi reveal d3"><div class="v">8</div><div class="l">正在进行中</div></div>
+      <div class="kpi reveal d4"><div class="v">3</div><div class="l">固定周更 / 月更</div></div>
+      <div class="kpi reveal d4"><div class="v">1225</div><div class="l">公测用户台账（人）</div></div>
+    </div>
+    <div class="zone">
+      <div class="zt reveal d4">正在进行中 <em>＋ 固定周期输出</em></div>
+      <div class="cards reveal d4">
+        <div class="pc"><div class="pn">980H 新品跟踪</div><div class="pp">日报至 12.25 收官</div></div>
+        <div class="pc"><div class="pn">球机品类洞察</div><div class="pp">终版冲刺</div></div>
+        <div class="pc"><div class="pn">4G增值服务研究</div><div class="pp">12月底 v2.0</div></div>
+        <div class="pc"><div class="pn">门铃离线追踪</div><div class="pp">每晚 22:00 · 19台</div></div>
+        <div class="pc"><div class="pn">重点问题监控</div><div class="pp">每日 18:00 三群</div></div>
+        <div class="pc"><div class="pn">安防车品周报</div><div class="pp">每周一 16:00</div></div>
+        <div class="pc"><div class="pn">IOT月度反馈分析</div><div class="pp">每月月初</div></div>
+        <div class="pc"><div class="pn">公测用户清单管理</div><div class="pp">51项目 · 持续维护</div></div>
+      </div>
+    </div>
+    <div class="zone" style="padding-bottom:26px">
+      <div class="zt reveal d5">已完成 <em>· 公测 / 新品跟踪 / 专项研究 · 报告全部归档可查</em></div>
+      <div class="cards reveal d5">
+        <div class="pc done"><div class="pn">9pro 云台公测</div><div class="pp">收官</div></div>
+        <div class="pc done"><div class="pn">G980H 记录仪公测</div><div class="pp">收官</div></div>
+        <div class="pc done"><div class="pn">叮咚机调研</div><div class="pp">结项</div></div>
+        <div class="pc done"><div class="pn">取消分享专项</div><div class="pp">结项</div></div>
+        <div class="pc done"><div class="pn">T200·V6·6pro 等</div><div class="pp">14 项已收官</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dash-tip reveal d6">👁 每个项目：状态 · 节点 · 交付物 · 数据源全挂着 —— <a href="https://yanlingyin001.github.io/reports/project-dashboard.html" target="_blank">线上看板点此直达 ↗</a></div>
+  <div class="ft"><span>02</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 3 · Bot 职责 ===== -->
+<section class="slide light pad" style="padding:64px 110px">
+  <div class="kicker reveal d1">BOT DIVISION · 谁在干活</div>
+  <h2 class="reveal d1">五个 Bot，各管一段</h2>
+  <div class="bots">
+    <div class="bot reveal d2">
+      <div class="bt"><span class="ic">📡</span><span class="nm">原始数据更新</span><span class="tag">外网采集</span></div>
+      <div class="ds">问卷部署 · 问卷星读取 · 更新文档同步<br><b>外网原始数据统一入口</b>，采完即在群里 @ 通知下一步</div>
+    </div>
+    <div class="bot reveal d3">
+      <div class="bt"><span class="ic">🕷️</span><span class="nm">纳米 Work</span><span class="tag">内网采集</span></div>
+      <div class="ds">APP 反馈拉取 · SN 设备查询 · 手机号 / QID 互查 · 云存礼品赠送<br><b>内网数据触手</b></div>
+    </div>
+    <div class="bot reveal d4">
+      <div class="bt"><span class="ic">💻</span><span class="nm">WorkBuddy</span><span class="tag">本地采集+监控</span></div>
+      <div class="ds">微信消息监控 · 京东评论采集——<b>球机 245 款 / 2.3 万条评价的源头</b></div>
+    </div>
+    <div class="bot core reveal d5">
+      <div class="bt"><span class="ic">🤖</span><span class="nm">分析主 / 备 Bot</span><span class="tag">分析产出 · 核心</span></div>
+      <div class="ds">主 bot 全链路产出报告；备 bot <b>双写互备、交叉校验</b>，主通道假死时自动接手</div>
+    </div>
+  </div>
+  <div class="bot-note reveal d6">机制：数据采集 → 自动 @ 通知 → 分析 bot 产出 → 人只验收结论。采集与分析解耦，各司其职。</div>
+  <div class="ft"><span>03</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 4 · 业务流① 新品公测 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">FLOW 1 · 新品公测</div>
+  <h2 class="reveal d1" style="color:#fff">案例：9pro 400万4G云台 · 30人公测</h2>
+  <div class="flow">
+    <div class="st reveal d2"><div class="ic">📋</div><div class="h">招募收数</div><div class="p">问卷部署收作业<br>30人反馈入飞书表</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">原始数据更新</div></div>
+    <div class="jt reveal d2">›</div>
+    <div class="st reveal d3"><div class="ic">🏷️</div><div class="h">打标监控</div><div class="p">数据一更新即 @<br>拉数·打标·出日报</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">分析 bot · 事件驱动</div></div>
+    <div class="jt reveal d3">›</div>
+    <div class="st reveal d4"><div class="ic">🔍</div><div class="h">终测评估</div><div class="p">29份终测问卷<br>NPS·满意度·P0问题</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">分析 bot</div></div>
+    <div class="jt reveal d4">›</div>
+    <div class="st reveal d5"><div class="ic">✅</div><div class="h">上线裁决</div><div class="p">评级·遗留问题<br>挂责任人闭环</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">人验收拍板</div></div>
+  </div>
+  <div class="case-strip">
+    <div class="cm reveal d4"><div class="cv">9.21<span style="font-size:26px">分</span></div><div class="cl">整体满意度</div><div class="cs">标准 7.5 · 达标</div></div>
+    <div class="cm reveal d5"><div class="cv">72.4%</div><div class="cl">NPS</div><div class="cs">标准 70% · 达标</div></div>
+    <div class="cm reveal d5"><div class="cv">100%</div><div class="cl">上市认可率</div><div class="cs">直接上市69% + 小修31%</div></div>
+    <div class="cm reveal d6"><div class="cv">98.6%</div><div class="cl">配网一次成功</div><div class="cs">143/145 轮次</div></div>
+  </div>
+  <div class="ins reveal d6">💡 公测的核心产出不是日报，是<em>「能不能上」的裁决</em>——P0 遗留 2 条全部挂上责任人（OTA / 算法），问题不落地不散场</div>
+  <div class="ft"><span>04</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 5 · 业务流② 新品跟踪 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">FLOW 2 · 新品跟踪</div>
+  <h2 class="reveal d1" style="color:#fff">案例：980H 4G记录仪 · 开售后每日盯盘</h2>
+  <div class="flow">
+    <div class="st reveal d2"><div class="ic">🛒</div><div class="h">渠道盯梢</div><div class="p">400在线·有赞·京东<br>抖音等 6 渠道反馈</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">客服渠道原始数据</div></div>
+    <div class="jt reveal d2">›</div>
+    <div class="st reveal d3"><div class="ic">⏰</div><div class="h">定时产出</div><div class="p">工作日 17:40<br>日报自动生成推送</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">分析 bot · cron 驱动</div></div>
+    <div class="jt reveal d3">›</div>
+    <div class="st reveal d4"><div class="ic">🩺</div><div class="h">缺陷分诊</div><div class="p">疑似缺陷单独呈列<br>无再现即平稳</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">bot + 人复核</div></div>
+    <div class="jt reveal d4">›</div>
+    <div class="st reveal d5"><div class="ic">📈</div><div class="h">走势累积</div><div class="p">Day1→Day18 累计口径<br>收官出结项报告</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">全链路留档</div></div>
+  </div>
+  <div class="case-strip">
+    <div class="cm reveal d4"><div class="cv">18<span style="font-size:26px">天</span></div><div class="cl">连续日报无人值守</div><div class="cs">11.19 起 · 收官 12.25</div></div>
+    <div class="cm reveal d5"><div class="cv">72<span style="font-size:26px">条</span></div><div class="cl">累计反馈自动归因</div><div class="cs">咨询类为主 · 6渠道</div></div>
+    <div class="cm reveal d5"><div class="cv">7<span style="font-size:26px">条</span></div><div class="cl">疑似缺陷全程呈列</div><div class="cs">零新增即平稳 · 可追溯</div></div>
+    <div class="cm reveal d6"><div class="cv">17:40</div><div class="cl">每日到点推送</div><div class="cs">不看盘也漏不掉风险</div></div>
+  </div>
+  <div class="ins reveal d6">💡 新品跟踪的本质是<em>「每天 1 分钟知道有没有雷」</em>——咨询消化在商详/FAQ，缺陷苗头当天浮出水面</div>
+  <div class="ft"><span>05</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 6 · 业务流③ 专项研究 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">FLOW 3 · 专项研究</div>
+  <h2 class="reveal d1" style="color:#fff">案例：球机品类洞察 · 从原始评价到产品定义</h2>
+  <div class="flow">
+    <div class="st reveal d2"><div class="ic">📥</div><div class="h">大规模采集</div><div class="p">京东 245 款<br>2.3万条评价入库</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">WorkBuddy</div></div>
+    <div class="jt reveal d2">›</div>
+    <div class="st reveal d3"><div class="ic">🧭</div><div class="h">框架对齐</div><div class="p">研究框架先过审<br>再动手跑全量</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">人拍板方向</div></div>
+    <div class="jt reveal d3">›</div>
+    <div class="st reveal d4"><div class="ic">🧩</div><div class="h">多维产出</div><div class="p">8品牌深读·场景地图<br>竞品矩阵·总册</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">分析 bot</div></div>
+    <div class="jt reveal d4">›</div>
+    <div class="st reveal d5"><div class="ic">🎯</div><div class="h">供数定义</div><div class="p">场景·价位·卖点格局<br>直接喂给产品定义</div><div class="rl" style="margin-top:10px;font-size:17px;color:#9DC7B2">业务消化</div></div>
+  </div>
+  <div class="mrow reveal d5"><div class="v">942 → 11,171</div><div class="t">语义打标 10 规则全量重跑（情感门控+星级门控）<div class="s">收到「原声与标签错位」反馈后，备 bot 全量重跑而非打补丁</div></div></div>
+  <div class="mrow reveal d6"><div class="v">13 处</div><div class="t">交叉核验抓出原声挂错，逐条修复后上线<div class="s">双 bot 互校 + 94 条原声三重校验全绿才部署——单 bot 自检拦不住的错，互校拦下了</div></div></div>
+  <div class="ins reveal d6">💡 专项研究靠的是<em>「规模 + 质量门」</em>——没有语义门控，2.3 万条就是 2.3 万条噪音</div>
+  <div class="ft"><span>06</span><span>AI 数据分析实战</span></div>
+</section>
+
+<!-- ===== SLIDE 7 · 结语 ===== -->
+<section class="slide dark pad">
+  <div class="kicker reveal d1">TAKEAWAY</div>
+  <div class="quote">
+    <div class="q reveal d2">AI 不是替我工作，<br>是把「重复劳动」变成<em>「判断工作」</em>。</div>
+    <div class="a reveal d3">— 我的经验：先让 AI 接手一件最耗时的重复事，跑稳后再扩</div>
+  </div>
+  <div class="strip reveal d4" style="justify-content:center">
+    <div class="n"><div class="v">🚀</div><div class="l">已在 20+ 项目落地</div></div>
+    <div class="n"><div class="v">📋</div><div class="l">全部成果看板可查</div></div>
+    <div class="n"><div class="v">💬</div><div class="l">欢迎随时找我聊落地</div></div>
+  </div>
+  <div class="ft"><a href="https://yanlingyin001.github.io/reports/project-dashboard.html" target="_blank">项目看板：点此直达 ↗</a><span>07 · 谢谢</span></div>
+</section>
+
+</div></div>
+<div class="deck-controls"></div>
+<script>
+(function(){
+  var stage=document.querySelector('.deck-stage'),slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((innerHeight-1080*s)/2)+'px) scale('+s+')';}
+  addEventListener('resize',fit);fit();
+  function go(n){if(n<0||n>=slides.length)return;slides[i].classList.remove('active');i=n;slides[i].classList.add('active');}
+  go(0);
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].indexOf(e.key)>=0)go(i+1);
+    else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0)go(i-1);
+  });
+  addEventListener('click',function(e){if(e.clientX>innerWidth*0.7)go(i+1);else if(e.clientX<innerWidth*0.3)go(i-1);});
+  var sx=null;addEventListener('touchstart',function(e){sx=e.touches[0].clientX});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(dx<-40)go(i+1);else if(dx>40)go(i-1);sx=null;});
+})();
+</script>
+</body>
+</html>
