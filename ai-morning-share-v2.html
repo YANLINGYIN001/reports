@@ -79,6 +79,9 @@ h2{font-size:56px;font-weight:900;margin:0 0 10px;color:var(--g0)}
 .pc.done{background:#F6FAF7}
 .pc.done .pp{color:#9AA9A0}
 .dash-tip{margin-top:20px;text-align:center;font-size:23px;font-weight:700;color:var(--g0)}
+.dash-link{display:block;text-decoration:none}
+.dash-link .dash{transition:box-shadow .2s,border-color .2s}
+.dash-link:hover .dash{border-color:var(--g2);box-shadow:0 24px 70px rgba(0,176,80,.30)}
 .dash-tip a{color:var(--g2);text-decoration:none;border-bottom:3px solid var(--g3)}
 
 /* bot cards (slide 3) */
@@ -156,7 +159,8 @@ h2{font-size:56px;font-weight:900;margin:0 0 10px;color:var(--g0)}
 <section class="slide light pad" style="padding:64px 110px">
   <div class="kicker reveal d1">THE DASHBOARD · 先看全貌</div>
   <h2 class="reveal d1">所有项目，一屏看板</h2>
-  <div class="dash reveal d2">
+  <a class="dash-link reveal d2" href="https://yanlingyin001.github.io/reports/project-dashboard.html" target="_blank">
+  <div class="dash">
     <div class="dash-bar">
       <span class="dot" style="background:#E74C3C"></span><span class="dot" style="background:#F39C12"></span><span class="dot" style="background:#2BBD6E"></span>
       <span class="ttl">🦞 安防车品 · 项目看板</span>
@@ -192,7 +196,8 @@ h2{font-size:56px;font-weight:900;margin:0 0 10px;color:var(--g0)}
       </div>
     </div>
   </div>
-  <div class="dash-tip reveal d6">👁 每个项目：状态 · 节点 · 交付物 · 数据源全挂着 —— <a href="https://yanlingyin001.github.io/reports/project-dashboard.html" target="_blank">线上看板点此直达 ↗</a></div>
+  </a>
+  <div class="dash-tip reveal d6">👁 整块看板可点击，直接跳转线上版 ↗</div>
   <div class="ft"><span>02</span><span>AI 数据分析实战</span></div>
 </section>
 
