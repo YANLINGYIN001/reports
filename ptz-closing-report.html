@@ -41,6 +41,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .brow .bt{flex:1;background:#eef3f0;border-radius:3px;height:18px;position:relative}
 .brow .bf{height:18px;background:linear-gradient(90deg,#00B050,#2BBD6E);border-radius:3px;color:#fff;font-size:11px;line-height:18px;padding:0 6px;min-width:28px}
 .tag{display:inline-block;background:#eef8f1;color:#00874a;border-radius:4px;padding:1px 7px;font-size:11px;margin:1px 2px}
+.dl{list-style:none;margin:6px 0}
+.dl li{padding:7px 0;border-bottom:1px dashed #eee;font-size:13.5px}
+.dl li:last-child{border-bottom:none}
+.dl b{color:#333}
+.dl .lk{font-size:12.5px;color:#2980B9;word-break:break-all}
 footer{text-align:center;color:#999;font-size:11px;padding:16px 0 30px}
 </style>
 </head>
@@ -97,36 +102,22 @@ footer{text-align:center;color:#999;font-size:11px;padding:16px 0 30px}
 
 <div class="card">
 <h2>三、交付物清单</h2>
-<div class="sum">📌 共 13 份交付物全部外网可访问（GitHub Pages 永久链接），按「总册（原始记录库）→ 核心报告（结论层）→ 品牌深读（单品牌供给层）→ 邮件套图（传播层）」四层组织。</div>
-<h3>3.1 核心报告（2 份）</h3>
-<table>
-<tr><th>交付物</th><th>规模与要点</th><th style="width:330px">链接</th></tr>
-<tr><td>场景地图 v7（终版）</td><td>八大户外场景 · 94+23 条真实原声（逐条核验）· 双栏好/差评点 · 原声高亮</td><td class="small"><a href="https://yanlingyin001.github.io/reports/ptz-scene-map-v7.html">ptz-scene-map-v7.html</a>（v6 保留回溯）</td></tr>
-<tr><td>竞品矩阵 v2.0（终版）</td><td>182 款 9 品牌 · 8 章紧凑版（全景/类型/价格/节奏/需求/格局/机会）</td><td class="small"><a href="https://yanlingyin001.github.io/reports/ptz-matrix-v2.html">ptz-matrix-v2.html</a></td></tr>
-</table>
-<h3>3.2 数据底座（1 份）</h3>
-<table>
-<tr><th>交付物</th><th>规模</th><th style="width:330px">链接</th></tr>
-<tr><td>竞品总册 v10</td><td>245 款 / 23,532 条评价 / 15 品牌 / 886 图（含页面好评率、评论数）</td><td class="small"><a href="https://yanlingyin001.github.io/reports/jd-ptz-competitor-report-20261208-v10.html">jd-ptz-competitor-report-20261208-v10.html</a></td></tr>
-</table>
-<h3>3.3 品牌深读（8 份）</h3>
-<table>
-<tr><th>品牌</th><th class="n">款数</th><th>深读定位</th></tr>
-<tr><td>TP-LINK</td><td class="n">84</td><td>铺货型霸主：67 款球机覆盖 87-1,099 元全价段，9 模具族头图归类</td></tr>
-<tr><td>海康威视</td><td class="n">10</td><td>工程型：家用线精简，专业渠道为主</td></tr>
-<tr><td>萤石</td><td class="n">21</td><td>产品线型：魔丸系列细分 4G/太阳能中高端（中位 456 元）</td></tr>
-<tr><td>乐橙</td><td class="n">17</td><td>口碑型标杆：差评率 6.4% 全场最低</td></tr>
-<tr><td>小米</td><td class="n">7</td><td>爆款型：7 款但单款评价量 182 条/款</td></tr>
-<tr><td>神眸</td><td class="n">18</td><td>低价冲量型反面教材：差评率 68.2% 全场最高</td></tr>
-<tr><td>鸿蒙智选</td><td class="n">9</td><td>新锐型：生态位入场，差评率 34.5% 居中</td></tr>
-<tr><td>乔安</td><td class="n">13</td><td>跟风铺货型：16 款分散 8 个类型，单类最多 2 款</td></tr>
-</table>
-<h3>3.4 邮件截图套图（2 套 33 张）</h3>
-<table>
-<tr><th>套图</th><th class="n">张数</th><th>规格</th></tr>
-<tr><td>场景地图 v7 拆分版</td><td class="n">21</td><td>2160px / 2x，高宽比全部 ≤0.80，超长场景卡按好/差评流边界二分 + 差评续片绿色标识条</td></tr>
-<tr><td>竞品矩阵 v2.0 模块版</td><td class="n">12</td><td>2160px / 2x，高宽比全部 ≤0.74，按 h2 边界分块、超长节按内部 h3 二次切分</td></tr>
-</table>
+<div class="sum">📌 共 13 份交付物全部外网可访问，按「数据底座 → 核心报告 → 品牌深读 → 邮件套图」层次排列。</div>
+<ul class="dl">
+<li><b>竞品总册 v10（数据底座 · 245 款 / 23,532 条评价 / 15 品牌 / 886 图）</b><br><span class="lk">https://yanlingyin001.github.io/reports/jd-ptz-competitor-report-20261208-v10.html</span></li>
+<li><b>场景地图 v7（核心报告 · 八大户外场景 · 94+23 条真实原声）</b><br><span class="lk">https://yanlingyin001.github.io/reports/ptz-scene-map-v7.html</span></li>
+<li><b>竞品矩阵 v2.0（核心报告 · 182 款 9 品牌 · 8 章紧凑版）</b><br><span class="lk">https://yanlingyin001.github.io/reports/ptz-matrix-v2.html</span></li>
+<li><b>TP-LINK 产品线深读（84 款 · 铺货型霸主）</b><br><span class="lk">https://yanlingyin001.github.io/reports/tp-deep-dive-v5.html</span></li>
+<li><b>海康威视产品线深读（10 款 · 工程型）</b><br><span class="lk">https://yanlingyin001.github.io/reports/hikvision-deepread-20261120.html</span></li>
+<li><b>萤石产品线深读（21 款 · 魔丸系列中高端）</b><br><span class="lk">https://yanlingyin001.github.io/reports/ezviz-product-line-analysis.html</span></li>
+<li><b>乐橙产品线深读（17 款 · 口碑型标杆）</b><br><span class="lk">https://yanlingyin001.github.io/reports/imou-product-line-analysis.html</span></li>
+<li><b>小米室外摄像机深读（7 款 · 爆款型）</b><br><span class="lk">https://yanlingyin001.github.io/reports/xiaomi-product-line-analysis.html</span></li>
+<li><b>神眸产品线深读（18 款 · 低价冲量型）</b><br><span class="lk">https://yanlingyin001.github.io/reports/shenmou-product-line-analysis.html</span></li>
+<li><b>鸿蒙智选产品线深读（9 款 · 新锐型）</b><br><span class="lk">https://yanlingyin001.github.io/reports/hongmeng-product-line-analysis.html</span></li>
+<li><b>乔安产品线深读（13 款 · 跟风铺货型）</b><br><span class="lk">https://yanlingyin001.github.io/reports/jooan-product-line-analysis.html</span></li>
+<li><b>场景地图 v7 邮件截图套图（21 张 · 拆分版）</b><br><span class="lk">outputs/ptz-dome/email-shots-v7b/（存档，已私发）</span></li>
+<li><b>竞品矩阵 v2.0 邮件截图套图（12 张 · 模块版）</b><br><span class="lk">outputs/ptz-dome/matrix-v2-modules/（存档，已私发）</span></li>
+</ul>
 </div>
 
 <div class="card">
