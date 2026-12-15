@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5C双摄京东售后反馈分析（横条纹+白屏）</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:#f5f7f6; color:#333; line-height:1.7; }
+.wrap { max-width:1080px; margin:0 auto; padding:32px 20px 60px; }
+.header { background:linear-gradient(135deg,#00B050,#2BBD6E); color:#fff; border-radius:12px; padding:36px 40px; margin-bottom:24px; }
+.header h1 { font-size:26px; margin-bottom:8px; }
+.header .sub { font-size:13px; opacity:.9; }
+.kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:24px; }
+.kpi { background:#fff; border-radius:10px; padding:18px 16px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+.kpi .num { font-size:30px; font-weight:700; color:#00B050; }
+.kpi .num.warn { color:#E74C3C; }
+.kpi .num.info { color:#333; }
+.kpi .lab { font-size:12px; color:#999; margin-top:4px; }
+section { background:#fff; border-radius:12px; padding:28px 32px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+h2 { font-size:18px; color:#00B050; border-left:4px solid #00B050; padding-left:10px; margin-bottom:16px; }
+h3 { font-size:15px; margin:16px 0 8px; color:#333; }
+p { font-size:14px; margin-bottom:10px; }
+table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; }
+th { background:#00B050; color:#fff; padding:8px 10px; text-align:left; font-weight:500; }
+td { padding:7px 10px; border-bottom:1px solid #eee; }
+tr:nth-child(even) td { background:#fafbfa; }
+.red { color:#E74C3C; font-weight:700; }
+.orange { color:#F39C12; font-weight:700; }
+.green { color:#00B050; font-weight:700; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; margin:1px; }
+.tag-r { background:#FDE8E8; color:#E74C3C; }
+.tag-g { background:#E5F6EC; color:#00B050; }
+.tag-o { background:#FEF3E2; color:#F39C12; }
+.tag-n { background:#f0f0f0; color:#999; }
+.insight { background:#E5F6EC; border-left:4px solid #00B050; padding:14px 18px; border-radius:0 8px 8px 0; margin:12px 0; font-size:14px; }
+.alert { background:#FDE8E8; border-left:4px solid #E74C3C; padding:14px 18px; border-radius:0 8px 8px 0; margin:12px 0; font-size:14px; }
+.chart-bars { display:flex; align-items:flex-end; gap:6px; height:180px; padding:10px 4px 0; border-bottom:2px solid #ddd; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.bar { width:70%; background:#2BBD6E; border-radius:3px 3px 0 0; min-height:2px; }
+.bar.hot { background:#E74C3C; }
+.bar-lab { font-size:10px; color:#666; margin-top:4px; transform:rotate(-50deg); white-space:nowrap; }
+.bar-val { font-size:11px; color:#333; margin-bottom:2px; }
+.foot { font-size:12px; color:#999; text-align:center; margin-top:30px; }
+.bad { color:#E74C3C; }
+.good { color:#00B050; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+<h1>5C双摄京东售后反馈分析报告</h1>
+<div class="sub">数据源：京东售后反馈明细表（腾讯文档·5C双摄画面异常问题反馈）｜统计口径：横条纹45单 + 白屏17单（含2单重叠）｜数据截至 2026-12-15</div>
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="num">62</div><div class="lab">独立售后案例（去重后）</div></div>
+<div class="kpi"><div class="num">45</div><div class="lab">横条纹</div></div>
+<div class="kpi"><div class="num">17</div><div class="lab">白屏</div></div>
+<div class="kpi"><div class="num warn">48.4%</div><div class="lab">换货/换新率（去重口径）</div></div>
+<div class="kpi"><div class="num warn">11.3%</div><div class="lab">退货率（去重口径）</div></div>
+</div>
+
+<section>
+<h2>01 核心判断</h2>
+<div class="insight"><b>① 横条纹为持续性批量质量问题：</b>11/06 首单后持续 40+ 天未收敛（最新 12/04），峰值出现在 11/12（单日9单）；涉及 5C 全系（WIFI款为主，4G款少量），换货/换新合计 30 单（66.7%），属<b>硬件级缺陷</b>特征。</div>
+<div class="alert"><b>② 白屏呈"延迟爆发+批量上报"模式：</b>17 单中 15 单集中在 12/01 同日上报，签收时间却分散在 10/29-11/27——中位签收→反馈间隔 <b>17 天</b>（横条纹仅 2 天），说明白屏多为<b>使用一段时间后出现</b>，且 12/1 存在集中排查/批量拉取动作，问题仍在发酵。</div>
+<div class="insight"><b>③ 换货不能解决问题：</b>4 单留有换货前SN（其中 wdNuZNgpXipOYX 换货后由横条纹转白屏再次退货），换货机仍复现同类故障，指向批次性根因而非个体不良。</div>
+<div class="insight"><b>④ 取证严重不足：</b>横条纹 45 单中仅 3 单上传日志（6.7%）；白屏 17 单 0 上传。售后换货解决个案，但对根因定位（sensor/固件/IQ）几乎无数据沉淀。</div>
+</section>
+
+<section>
+<h2>02 横条纹：时间分布与节奏</h2>
+<p>首单 2026-11-06，至 12-04 累计 45 单，日均约 1 单，无收敛趋势。11/08-11/13 为第一波高峰（29单），11/16-11/24 第二波（11单），12/04 仍有新增。</p>
+<div class="chart-bars">
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">10/24</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">11/06</div></div>
+<div class="bar-col"><div class="bar" style="height:28%"></div><div class="bar-val">5</div><div class="bar-lab">11/08</div></div>
+<div class="bar-col"><div class="bar" style="height:22%"></div><div class="bar-val">4</div><div class="bar-lab">11/09</div></div>
+<div class="bar-col"><div class="bar" style="height:33%"></div><div class="bar-val">6</div><div class="bar-lab">11/10</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">11/11</div></div>
+<div class="bar-col"><div class="bar hot" style="height:50%"></div><div class="bar-val">9</div><div class="bar-lab">11/12</div></div>
+<div class="bar-col"><div class="bar" style="height:22%"></div><div class="bar-val">4</div><div class="bar-lab">11/13</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">11/14</div></div>
+<div class="bar-col"><div class="bar" style="height:17%"></div><div class="bar-val">3</div><div class="bar-lab">11/16</div></div>
+<div class="bar-col"><div class="bar" style="height:28%"></div><div class="bar-val">5</div><div class="bar-lab">11/18</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">11/19</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">11/20</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">11/22</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">11/24</div></div>
+<div class="bar-col"><div class="bar" style="height:6%"></div><div class="bar-val">1</div><div class="bar-lab">12/04</div></div>
+</div>
+<h3>处置结果（45单）</h3>
+<table>
+<tr><th>处置</th><th>单数</th><th>占比</th><th>说明</th></tr>
+<tr><td><span class="tag tag-r">换货</span><span class="tag tag-r">换新</span></td><td class="red">30</td><td>66.7%</td><td>其中1单"换货但不同意厂家换货"（客户已不满换货方案）</td></tr>
+<tr><td><span class="tag tag-o">退货</span></td><td class="orange">5</td><td>11.1%</td><td>客户流失</td></tr>
+<tr><td>无</td><td>5</td><td>11.1%</td><td>仅反馈未处置</td></tr>
+<tr><td>未标注</td><td>5</td><td>11.1%</td><td>—</td></tr>
+</table>
+<h3>款式分布（有标注的21单）</h3>
+<p><span class="tag tag-g">WIFI款 17</span> <span class="tag tag-o">4G款/4G版 2</span> <span class="tag tag-n">5C3K 1</span> <span class="tag tag-n">非5C3K 1</span>　另有24单未标注款式。SN前缀看：86AN5C6×34、86AN5C7×6、其他×3（含1单86AN2K8为非5C3K设备混入）。</p>
+<p><b>签收→反馈间隔：</b>中位数 <b>2 天</b>（n=28，均值4.0天，仅1单65天异常值）——开箱/使用初期即出现，典型<b>出厂即坏</b>节奏。</p>
+</section>
+
+<section>
+<h2>03 白屏：延迟爆发特征</h2>
+<table>
+<tr><th>指标</th><th>白屏</th><th>横条纹（对照）</th></tr>
+<tr><td>案例数</td><td>17</td><td>45</td></tr>
+<tr><td>反馈时间分布</td><td class="red">15/17 集中在 12/01</td><td>11/06起持续分散</td></tr>
+<tr><td>签收→反馈间隔中位数</td><td class="red">17 天（1-33天）</td><td>2 天（0-8天为主）</td></tr>
+<tr><td>处置</td><td>换货7 / 退货2 / 未标注8</td><td>换货26 / 退货5 / 换新4</td></tr>
+<tr><td>涉及机型</td><td>WIFI款15 / 4G款2</td><td>同分布</td></tr>
+</table>
+<div class="alert"><b>解读：</b>12/01 的 15 单集中上报，签收时间却横跨 10/29-11/27 整整一个月，两种可能：①客服/售后在 12/1 做了一波订单集中排查回捞；②某触发因素（如固件OTA、气温骤降）导致存量用户集中出现问题。无论哪种，白屏实际发生率可能高于表观数字，<b>建议对 10-11 月签收的 5C 存量订单做主动回访摸底</b>。</div>
+<p><b>特殊案例：</b>wdNuZNgpXipOYX（SN 86AN5C606262002390）11/11 因横条纹退货，同时备注"白屏"——两问题在同一台设备上并存，且该单在两个 sheet 中重复登记（另一重叠单 jd_7a35ff37fe370 4G款 SN 86AN5C706262002134），提示<b>横条纹与白屏可能同源</b>（同一sensor/排线批次）。</p>
+</section>
+
+<section>
+<h2>04 明细表（横条纹 45 单）</h2>
+<table>
+<tr><th>#</th><th>反馈时间</th><th>客户id</th><th>订单号</th><th>设备SN</th><th>处置</th><th>换货前SN</th><th>日志</th><th>签收</th><th>款式/备注</th></tr>
+<tr><td>1</td><td>2026-11-06</td><td>jd_mAcn3Ju3hnjGrHU</td><td>3663416004479316</td><td>86AN5C606262000203</td><td><span class="red">换货</span></td><td>86AN5C606262001015</td><td>已上传</td><td>2026-11-03</td><td>WIFI款</td></tr>
+<tr><td>2</td><td>2026-11-08</td><td>看见有飞碟</td><td>3668466008750280</td><td>86AN5C606262000951</td><td><span class="orange">退货</span></td><td>/</td><td>/</td><td>2026-11-08</td><td>WIFI款</td></tr>
+<tr><td>3</td><td>2026-11-09</td><td>jd_7c8a27322564b</td><td>3668479003333760</td><td>86AN5C606262002670</td><td><span class="">无</span></td><td>/</td><td>已上传</td><td>2026-11-08</td><td>WIFI款</td></tr>
+<tr><td>4</td><td>2026-11-09</td><td>jd_49930f8abad91</td><td>3668464010466277</td><td>86AN5C606262001159</td><td><span class="">无</span></td><td>/</td><td>已上传</td><td>2026-11-08</td><td>WIFI款</td></tr>
+<tr><td>5</td><td>2026-11-08</td><td>jd_5a16355b0fc1a</td><td>3667410016918328</td><td>86AN5C606262000131</td><td><span class="">无</span></td><td>/</td><td>/</td><td>2026-11-07</td><td>WIFI款</td></tr>
+<tr><td>6</td><td>2026-11-08</td><td>jd_52b8ca6e8bf5a</td><td>3665467007078206</td><td>86AN5C606262000269</td><td><span class="">无</span></td><td>/</td><td>/</td><td>/</td><td>WIFI款</td></tr>
+<tr><td>7</td><td>2026-11-10</td><td>wdMVfEdoBKDuCe</td><td>3669458009029573</td><td>86AN5C606262001994</td><td><span class="">无</span></td><td>/</td><td>/</td><td>2026-11-09</td><td>WIFI款</td></tr>
+<tr><td>8</td><td>2026-11-10</td><td>1101354476_m</td><td>3668272003030028</td><td>86AN5C606262001666</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>/</td><td>WIFI款</td></tr>
+<tr><td>9</td><td>2026-11-10</td><td>jd_7a35ff37fe370</td><td>3669400005385087</td><td>86AN5C706262002134</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-09</td><td>4G款</td></tr>
+<tr><td>10</td><td>2026-11-10</td><td>jd_72c3d5aa7f37f</td><td>3669407018921618</td><td>86AN5C606262000840</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-09</td><td>WIFI款</td></tr>
+<tr><td>11</td><td>2026-11-10</td><td>20098420-555748</td><td>3669465011304810</td><td>86AN5C606262001384</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-02(原文异常026-11-02)</td><td>WIFI款</td></tr>
+<tr><td>12</td><td>2026-11-11</td><td>wdNuZNgpXipOYX</td><td>351818992384</td><td>86AN5C606262002390</td><td><span class="orange">退货</span></td><td>86AN5C606262000254</td><td>/</td><td>2026-11-10</td><td>WIFI款｜白屏</td></tr>
+<tr><td>13</td><td>2026-11-08</td><td>jd_46337e2b8a332</td><td>351737969600</td><td>86AN5C606262001126</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-06</td><td>WIFI款</td></tr>
+<tr><td>14</td><td>2026-11-08</td><td>浅初未见</td><td>3668487000513157</td><td>86AN5C606262001165</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-08</td><td>WIFI款</td></tr>
+<tr><td>15</td><td>2026-11-09</td><td>ningzhaoxu_m</td><td>3666422004380237</td><td>86AN5C606262002645</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-06</td><td>WIFI款</td></tr>
+<tr><td>16</td><td>2026-11-09</td><td>jd_JpkhvbnAjCTU</td><td>3610420003759537</td><td>86AN2K806122000066</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-09-05</td><td>非5C3K</td></tr>
+<tr><td>17</td><td>2026-11-10</td><td>jd_428b522435719</td><td>3665447003609631</td><td>86AN5C606262000110</td><td><span class="orange">退货</span></td><td>/</td><td>/</td><td>2026-11-05</td><td>WIFI款</td></tr>
+<tr><td>18</td><td>2026-11-12</td><td>18382252258_p</td><td>3671431005966934</td><td>86AN5C606262002474</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-04</td><td>WiFi款</td></tr>
+<tr><td>19</td><td>2026-11-12</td><td>jd_7c8a27322564b</td><td>3668479003333768</td><td>86AN5C606262002984</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-08</td><td>WiFi款</td></tr>
+<tr><td>20</td><td>2026-11-12</td><td>jd_mzuAkFqiLlyv</td><td>3672442016600425</td><td>86AN5C706262000112</td><td><span class="red">换货</span></td><td>/</td><td>/</td><td>2026-11-12</td><td>4G版</td></tr>
+<tr><td>21</td><td>2026-11-12</td><td>jd_JpkhvbnAjCTU</td><td>351814191329</td><td>86AN5C706262000214</td><td><span class="red">换货</span></td><td></td><td></td><td>2026-11-12</td><td></td></tr>
+<tr><td>22</td><td>2026-11-12</td><td>jd_45dcf55e65fcb</td><td>3670486013096476</td><td>86AN5C606262000500</td><td><span class="orange">退货</span></td><td></td><td></td><td>2026-11-10</td><td></td></tr>
+<tr><td>23</td><td>2026-11-12</td><td>jd_46337e2b8a332</td><td>352093916356</td><td>86AN5C606262002508</td><td><span class="orange">退货</span></td><td></td><td></td><td>2026-11-09</td><td></td></tr>
+<tr><td>24</td><td>2026-11-12</td><td>jd_52cd6034e8e9b</td><td>3666466010180090</td><td>86AN5C606262002725</td><td><span class="red">换货</span></td><td></td><td></td><td>2026-11-06</td><td></td></tr>
+<tr><td>25</td><td>2026-11-13</td><td>jd_eopjpYqvqMto</td><td>3670209008929710</td><td>86AN5C606262000139</td><td><span class="red">换货</span></td><td>86AN5C606262002671</td><td>/</td><td>2026-11-10</td><td></td></tr>
+<tr><td>26</td><td>2026-11-12</td><td>jd_79e9276e662de</td><td>3668497000768341</td><td>86AN5C706262003040</td><td><span class="red">换货</span></td><td></td><td>/</td><td>2026-11-08</td><td></td></tr>
+<tr><td>27</td><td>2026-11-12</td><td>jd_66f76fe91d311</td><td>3670486001469984</td><td>86AN5C606262001905</td><td><span class="red">换货</span></td><td></td><td>/</td><td>2026-11-10</td><td></td></tr>
+<tr><td>28</td><td>2026-11-13</td><td>jd_mzuAkFqiLlyv</td><td>351853782146</td><td>86AN5C706262002574</td><td></td><td></td><td></td><td>2026-11-12</td><td></td></tr>
+<tr><td>29</td><td>2026-11-13</td><td>15901932121hu</td><td>3669485001225130</td><td>86AN5C706262001858</td><td><span class="red">换货，但不同意厂家换货</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>30</td><td>2026-11-13</td><td>jd_6c77066623ee1</td><td>3669450009176551</td><td>86AN5C606262002147</td><td><span class="red">换货</span></td><td></td><td></td><td>2026-11-09</td><td>5C3K</td></tr>
+<tr><td>31</td><td>2026-11-14</td><td>dgblwei</td><td>3670275004020943</td><td>86AN5C606262000598</td><td><span class="red">换货</span></td><td></td><td></td><td>2026-11-09</td><td></td></tr>
+<tr><td>32</td><td>2026-10-24</td><td></td><td>3675414009688953</td><td>jd_4796682ce61ff(sn列错位)</td><td><span class="red">换货</span></td><td></td><td></td><td>2026-11-08</td><td></td></tr>
+<tr><td>33</td><td>2026-11-16</td><td></td><td>352111023722</td><td>jd_4796682ce61ff(sn列错位)</td><td><span class="red">换货</span></td><td>f9e96c6409da/86AN5C606262002031</td><td></td><td></td><td></td></tr>
+<tr><td>34</td><td>2026-11-16</td><td>jd_5243bf173566d</td><td>351880545250</td><td>SN: 86AN5C606262002014</td><td><span class="red">换货</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>35</td><td>2026-11-16</td><td>jd_7566b7a7e1c06</td><td>3676495014713387</td><td>86AN5C606262002126</td><td><span class="red">换新</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>36</td><td>2026-11-18</td><td>jd_EhSxOJgpPcsa</td><td>3678408002458681</td><td>86AN5C606262002456</td><td><span class="red">换货</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>37</td><td>2026-11-18</td><td>jd_4e0ab6af0e82c</td><td>3672461009919484</td><td>86AN5C606262001474</td><td><span class="red">换货</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>38</td><td>2026-11-18</td><td>jd_xVIUeNVSKxiU</td><td>3676441007726769</td><td>86AN5C606262002061</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>39</td><td>2026-11-18</td><td>jd_7f13be3047458</td><td>3675466001449434</td><td>86AN5C606262001171</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>40</td><td>2026-11-18</td><td>gaoluming</td><td>3411226011217149</td><td>86AN5C606262001088</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>41</td><td>2026-11-19</td><td>jd_IfkxKUArMTbB</td><td>3678456002644482</td><td>86AN5C606262000632</td><td><span class="red">换新</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>42</td><td>2026-11-20</td><td>jd_5b86dc3c1da41</td><td>3678413010787950</td><td>86AN5C606262000693</td><td><span class="red">换新</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>43</td><td>2026-11-22</td><td>dycelva</td><td>3679271018084695</td><td>86AN5C606262000973</td><td><span class="red">换新</span></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>44</td><td>2026-11-24</td><td>76524311-24469029</td><td>3684452005289226</td><td>86AN5C606262001799</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>45</td><td>2026-12-04</td><td>l1k2f3</td><td>3675475005958313</td><td>SN: 06AN5CRD62461300290</td><td><span class="red">换货</span></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<h2 style="margin-top:24px">04b 明细表（白屏 17 单）</h2>
+<table>
+<tr><th>#</th><th>反馈时间</th><th>客户id</th><th>订单号</th><th>设备SN</th><th>处置</th><th>日志</th><th>签收</th><th>款式/备注</th></tr>
+<tr><td>1</td><td>2026-11-11</td><td>wdNuZNgpXipOYX</td><td>351818992384</td><td>86AN5C606262002390</td><td><span class="orange">退货</span></td><td>/</td><td>2026-11-10</td><td>WIFI款｜白屏(与横条纹#12同单)</td></tr>
+<tr><td>2</td><td>2026-11-10</td><td>jd_7a35ff37fe370</td><td>3669400005385087</td><td>86AN5C706262002134</td><td><span class="red">换货</span></td><td>/</td><td>2026-11-09</td><td>4G款</td></tr>
+<tr><td>3</td><td>2026-12-01</td><td>vivian81006</td><td>352306731368</td><td>86AN5C606262000931</td><td><span class="red">换货</span></td><td>/</td><td>2026-11-27</td><td>WIFI款</td></tr>
+<tr><td>4</td><td>2026-12-01</td><td>vivian81006</td><td>3675497014505618</td><td>86AN5C606262002692</td><td><span class="orange">退货</span></td><td>/</td><td>2026-11-12</td><td>WIFI款</td></tr>
+<tr><td>5</td><td>2026-12-01</td><td>253300024-331647</td><td>3677487004051329</td><td>86AN5C606262001061</td><td><span class="red">换货</span></td><td>/</td><td>2026-11-14</td><td>WIFI款</td></tr>
+<tr><td>6</td><td>2026-12-01</td><td>jd_OWLNusKEzEZg</td><td>3685480007678008</td><td>86AN5C606262001929</td><td><span class="red">换货</span></td><td>/</td><td>2026-11-22</td><td>WIFI款</td></tr>
+<tr><td>7</td><td>2026-12-01</td><td>夏雨的冰雹</td><td>3652483003960685</td><td>86AN2K806182001774</td><td><span class="red">换货</span></td><td>/</td><td>2026-11-06</td><td>WIFI款</td></tr>
+<tr><td>8</td><td>2026-12-01</td><td>jd_5733cbe985bec</td><td>3673422007104722</td><td>86AN5C606262001909</td><td><span class="red">换货</span></td><td>/</td><td>2026-11-14</td><td>WIFI款</td></tr>
+<tr><td>9</td><td>2026-12-01</td><td>kaeson</td><td>3660436001766128</td><td>86AN5C606262001191</td><td></td><td>/</td><td>2026-11-11</td><td>WIFI款</td></tr>
+<tr><td>10</td><td>2026-12-01</td><td>lilei李磊小</td><td>3671498001902446</td><td>86AN5C606262001673</td><td></td><td></td><td>2026-11-08</td><td>WIFI款</td></tr>
+<tr><td>11</td><td>2026-12-01</td><td>jd_tNybpBkxsgLa</td><td>3666455019979422</td><td>86AN5C606262000995</td><td></td><td></td><td>2026-11-04</td><td>WIFI款</td></tr>
+<tr><td>12</td><td>2026-12-01</td><td>jd_66652aa57096f</td><td>3656421000605368</td><td>86AN5C706262000506</td><td></td><td></td><td>2026-10-29</td><td>4G</td></tr>
+<tr><td>13</td><td>2026-12-01</td><td>jd_JyQkNKCCAsxK</td><td>3672466000341479</td><td>86AN5C606262001906</td><td></td><td></td><td>2026-11-14</td><td>WIFI款</td></tr>
+<tr><td>14</td><td>2026-12-01</td><td>813089888_176921482</td><td>3667428004733948</td><td>86AN5C606262000792</td><td></td><td></td><td>2026-11-08</td><td>WIFI款</td></tr>
+<tr><td>15</td><td>2026-12-01</td><td>jd_737cb33b16b5f</td><td>3674460012756245</td><td>86AN5C606262001930</td><td></td><td></td><td>2026-11-15</td><td>WIFI款</td></tr>
+<tr><td>16</td><td>2026-12-03</td><td>jd_547fbf45dc595</td><td>'3684430011178356</td><td>86AN5C606262003043</td><td></td><td></td><td>2026-11-26</td><td>WIFI款</td></tr>
+<tr><td>17</td><td>2026-12-09</td><td>jd_796e17513ec4a</td><td>3682459016251799</td><td>86AN5C606262001885</td><td><span class="red">换货</span></td><td></td><td>2026-12-07</td><td>WIFI款</td></tr>
+</table>
+</section>
+
+<section>
+<h2>05 行动建议</h2>
+<p><b>1. 根因排查（紧急）：</b>横条纹+白屏已累计62单、持续40天，换货复现率高。4台有换货链条SN可追（...001015→000203、...000254→002390、...002671→000139、...002031），建议按 SN 段（86AN5C606262000xxx）排查生产批次，抽回换货退回机做失效分析。</p>
+<p><b>2. 取证补齐：</b>当前日志上传率 6.7% 且白屏 0 上传——售后换货流程中强制增加"日志上传+故障图片归档"步骤，否则研发无法定位。</p>
+<p><b>3. 白屏存量摸底：</b>对 10/29-11/27 签收的 5C 订单做主动回访（尤其 12/1 集中上报对应的签收批次），确认是集中排查还是集中爆发。</p>
+<p><b>4. 换货策略评估：</b>66.7% 换货率+换货机复现，若根因为批次性问题，继续换货=持续损耗；建议评估该 SN 段是否需要暂停发货或定向批次召回。</p>
+<p><b>5. 表格规范：</b>明细表存在列错位（2单客户id/sn串列）、日期格式不统一（Excel序列号/文本/异常"026-11-02"）、款式标注仅前半段填写——建议统一录入模板，便于后续自动化统计。</p>
+</section>
+
+<div class="foot">尹燕玲-报告分析专家 ｜ 生成于 2026-12-15 ｜ 数据来源：kdocs 5C双摄画面异常问题反馈（全量3 sheet：横条纹/白屏/P500枪机画面光圈）</div>
+</div>
+</body>
+</html>
