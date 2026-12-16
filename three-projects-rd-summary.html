@@ -42,6 +42,8 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 .pri.r{background:#E74C3C}
 .ft{text-align:center;color:#999;font-size:13px;padding:8px 0 4px}
 .tag{display:inline-block;background:#e8f5ec;color:#00704a;border-radius:4px;padding:1px 8px;font-size:12px;margin-right:6px}
+.grouplab{font-weight:700;font-size:14.5px;color:#00704a;margin:18px 0 6px;padding-left:10px;border-left:4px solid #00B050}
+.grouplab.sw{color:#9c5a1a;border-left-color:#E67E22}
 </style>
 </head>
 <body>
@@ -110,7 +112,8 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 <li><b>关键竞品事实：</b>黑光全彩 37 款差评率 12.4%（低全彩 25pp），中位价 339 元未溢价——竞品把黑光当配置点而非溢价点；4G+WiFi 双模 12 款差评率仅 12.0%，是联网口碑分水岭；红外款中位价 569 元最贵但差评率 48.5% 最高——高价红外是「贵且差评」的伪高端。</li>
 </ul>
 
-<h3>④ 对产研的建议（按优先级）</h3>
+<h3>④ 对产研的建议</h3>
+<div class="grouplab">A. 产品定义（硬件配置与价位）</div>
 <table>
 <tr><th>#</th><th>机会</th><th>数据支撑</th><th>建议动作</th></tr>
 <tr><td>1</td><td><span class="pri">首选</span>黑光全彩扩到主力位</td><td>37 款差评率 12.4%，低全彩 25pp；中位价 339 元未溢价</td><td>补黑光配置到 300-400 价位主力款，低成本差异化</td></tr>
@@ -119,18 +122,38 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 <tr><td>4</td><td><span class="pri o">卡位</span>星光小众卡位</td><td>10 款差评率 7.7% 全场最低；鸿蒙已先手 4 款</td><td>跟进窗口 2026Q4-2027Q1，避开 2027 拥挤期</td></tr>
 <tr><td>5</td><td><span class="pri r">规避</span>避开红外伪高端</td><td>红外款中位价 569 元最高但差评率 48.5% 最高</td><td>夜视宣传统一黑光/星光口径</td></tr>
 </table>
-<ul class="tick">
-<li><b>体验侧四个抓手：</b>①存储可靠性与回放体验是最大口碑杠杆（差评 TOP1）；②车位场景做车牌识别+低照度实测口径透明化（画质差评 +51pp vs 全池）；③农村场景简化配网+子女代管+断网本地续录兜底；④防盗场景做事件前 N 秒预录+云端备份不丢关键录像。</li>
-</ul>
+
+<div class="grouplab">B. 软件需求（APP 与功能体验）</div>
+<table>
+<tr><th>需求</th><th>数据支撑</th><th>建议动作</th></tr>
+<tr><td>存储/回放体验优化</td><td class="red">全场景差评 TOP1（765 条，17.4%）</td><td>回放打开速度、录像检索效率、存储容量规则透明化（「128G 只能存 3.5 天」类差评源于容量预期不透明）</td></tr>
+<tr><td>侦测/推送及时性</td><td>侦测推送及时是好评第三大来源（看家场景占好评 30%，↑19pp vs 全池）</td><td>人形/车辆侦测灵敏度与误报控制双管齐下——推得快是加分项，误报多会被直接差评</td></tr>
+<tr><td>云存付费模式</td><td>云存付费墙差评 142 条（回放被锁在会员后）</td><td>免费档可用性与付费档价值感重新划分：不买云存时本地卡路径必须完整可用</td></tr>
+<tr><td>防盗事件能力</td><td>看家场景「装了仍被偷」差评占 17%，防盗失职是信任崩塌点</td><td>事件前 N 秒预录 + 云端备份不丢关键录像</td></tr>
+</table>
+
+<div class="grouplab sw">C. 稳定性保障（研发侧重点）</div>
+<table>
+<tr><th>方向</th><th>数据支撑</th><th>要保障什么</th></tr>
+<tr><td>断连/离线兜底</td><td>农村场景断连差评 ↑15pp vs 全池；「监控离线连回放都看不了」</td><td>弱信号环境连接稳定 + 断网期间本地续录不丢录像</td></tr>
+<tr><td>录像存储可靠性</td><td>「内存卡用了不到 10 天就坏了」「关键时刻查不到录像」</td><td>存储介质寿命与写入可靠性、坏卡预警</td></tr>
+<tr><td>云台转动响应</td><td>鱼塘场景原声：「滑动控制镜头转动慢半拍甚至好几秒，追动静基本靠猜」</td><td>APP 控制链路延迟，转动指令到画面响应的实时性</td></tr>
+<tr><td>连续运转可靠性</td><td>工地场景要求工业级（高低温/连续运转），差评率 29.8%</td><td>高低温环境长时间运行不频闪、不死机</td></tr>
+</table>
 
 <h3>⑤ 待办（产研侧）</h3>
 <ul class="tick">
-<li>确认 300-400 价位主力款补黑光全彩配置的方案与成本</li>
-<li>评估太阳能4G+黑光全彩三合一卡 499 价位的产品定义</li>
-<li>新 4G 款双模冗余方案评估（对标差评率 12.0% 口碑分水岭）</li>
-<li>存储/回放体验专项：录像可靠性、回放打开速度、容量规则透明化</li>
-<li>车位/防盗场景能力：车牌识别效果、事件前预录、云端备份方案</li>
-<li>农村弱信号场景：配网简化、断网本地续录兜底方案</li>
+<li><span class="tag">产品定义</span>确认 300-400 价位主力款补黑光全彩配置的方案与成本</li>
+<li><span class="tag">产品定义</span>评估太阳能4G+黑光全彩三合一卡 499 价位的产品定义</li>
+<li><span class="tag">产品定义</span>新 4G 款双模冗余方案评估（对标差评率 12.0% 口碑分水岭）</li>
+<li><span class="tag">软件</span>存储/回放体验专项：回放打开速度、检索效率、容量规则透明化</li>
+<li><span class="tag">软件</span>云存付费墙重划（142 条差评）：免费档本地卡路径完整可用</li>
+<li><span class="tag">软件</span>防盗场景能力：事件前 N 秒预录、云端备份方案</li>
+<li><span class="tag">软件</span>侦测推送灵敏度与误报控制策略</li>
+<li><span class="tag">稳定性</span>断网本地续录兜底 + 弱信号连接稳定（农村场景）</li>
+<li><span class="tag">稳定性</span>云台转动响应延迟优化（APP 控制链路实时性）</li>
+<li><span class="tag">稳定性</span>存储介质寿命与写入可靠性、坏卡预警</li>
+<li><span class="tag">稳定性</span>高低温连续运转可靠性（工地场景）</li>
 </ul>
 </div>
 
@@ -168,26 +191,34 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 <li>「微信链接接受分享」在回访中被用户主动提出：生成链接发微信、免下载直接接受——对标的是微信生态里 H5 轻量使用的用户习惯。</li>
 </ul>
 
-<h3>④ 对产研的建议（按优先级）</h3>
+<h3>④ 对产研的建议</h3>
+<div class="grouplab">A. 软件需求（APP 与功能体验）</div>
 <table>
 <tr><th>优先级</th><th>改进项</th><th>群体</th><th>方案要点</th></tr>
 <tr><td><span class="pri">P1</span></td><td>分享备注 / 账号识别</td><td>家庭</td><td>输入手机号后实时显示对方注册状态与昵称/头像，确认「是这个号」再发起；已分享列表支持加备注名</td></tr>
 <tr><td><span class="pri">P2</span></td><td>老人端操作简化</td><td>家庭</td><td>「远程帮家人绑定/接受分享」：子女端发起，老人手机点一次确认（或短信链接直接接受）</td></tr>
-<tr><td><span class="pri">P2</span></td><td>多人同看性能优化</td><td>家庭</td><td>同设备多观众场景优化流分发，保障 3 人以上同看流畅——回访中唯一直接导致取消的功能问题</td></tr>
 <tr><td><span class="pri o">P3</span></td><td>分享时说明云录规则</td><td>家庭</td><td>分享流程内提示「被分享人仅可查看分享之后的云录像」，FAQ 同步说明</td></tr>
 <tr><td><span class="pri o">P3</span></td><td>换人转移分享</td><td>小B</td><td>支持「转移分享」：直接替换分享对象，设备、权限、设置原样保留</td></tr>
 <tr><td><span class="pri o">P3</span></td><td>分享有效期设置</td><td>小B</td><td>发起分享时可选有效期（固定日期/天数），到期自动解除——寄养、项目类临时场景</td></tr>
 <tr><td><span class="pri o">P3</span></td><td>微信链接接受分享</td><td>通用</td><td>生成分享链接发微信，点击免下载直接接受（H5 降级观看），降低对方使用门槛</td></tr>
 </table>
+
+<div class="grouplab sw">B. 稳定性保障（研发侧重点）</div>
+<table>
+<tr><th>方向</th><th>数据支撑</th><th>要保障什么</th></tr>
+<tr><td>多人同看性能</td><td>回访中唯一直接导致取消的功能问题（2 例）；家庭同看 3 人以上卡顿</td><td>同设备多观众场景流分发性能，保障 3 人以上同看流畅</td></tr>
+<tr><td>分享日志准确性</td><td>回访 44 人中七成「取消」日志非用户主动操作（没取消过 21 人 + 设备重绑/退货连带 7 人）</td><td>取消日志与真实操作状态对齐——设备重绑/退货不应记为用户主动取消，否则指标失真放大三倍</td></tr>
+</table>
 <div class="sum warn">🚫 不建议投入：「人走了」式取消（5 例）是正常生命周期；隐私、吵架类取消属用户个人情境，功能无法也无需干预。</div>
 
 <h3>⑤ 待办（产研侧）</h3>
 <ul class="tick">
-<li>账号识别（输入手机号实时显示注册状态/昵称/头像）排期评估</li>
-<li>「远程帮家人接受分享」交互方案设计</li>
-<li>多人同看（3人+）流分发性能优化立项评估</li>
-<li>分享有效期 + 换人转移两个小B 场景功能的优先级排序</li>
-<li>微信链接接受分享（H5 降级观看）可行性评估</li>
+<li><span class="tag">软件</span>账号识别（输入手机号实时显示注册状态/昵称/头像）排期评估</li>
+<li><span class="tag">软件</span>「远程帮家人接受分享」交互方案设计</li>
+<li><span class="tag">软件</span>分享有效期 + 换人转移两个小B 场景功能的优先级排序</li>
+<li><span class="tag">软件</span>微信链接接受分享（H5 降级观看）可行性评估</li>
+<li><span class="tag">稳定性</span>多人同看（3人+）流分发性能优化立项评估</li>
+<li><span class="tag">稳定性</span>分享取消日志口径对齐（设备重绑/退货连带记录不应计为用户主动取消）</li>
 </ul>
 </div>
 
@@ -226,23 +257,39 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 </ul>
 
 <h3>④ 对产研的建议</h3>
+<div class="grouplab">A. 产品定义（硬件配置与价位）</div>
 <table>
 <tr><th>方向</th><th>建议</th></tr>
-<tr><td><span class="pri">必做</span>P0 功能</td><td>按铃弹画面 + 逗留亮屏 + 双向对讲；性能底线 4 秒内出画面、电量网络常显</td></tr>
 <tr><td><span class="pri">定案</span>形态</td><td>5 英寸及以上 + 横屏 16:9 + 可充锂电池 + 玄关免打孔摆放</td></tr>
 <tr><td><span class="pri">转化</span>定价</td><td>主力 100-199 元，锚点 149 元；200 元是红线；分级款/入门款撬动 52 人不确定转化池</td></tr>
 <tr><td><span class="pri o">首发</span>人群</td><td>4G 版门铃用户（正意向 77.4%）+ 二人世界/老幼同住家庭——意向最高、场景最明确</td></tr>
-<tr><td><span class="pri o">沟通</span>话术</td><td>主话术「门铃响，不用掏手机」；正面回应 4 秒、老幼、玄关常显三个差异点，少堆参数、多拍场景短视频</td></tr>
-<tr><td><span class="pri r">暂缓</span>P2 池</td><td>AI 识别、门牌联动、自定义回复进需求池观察；「替换室内基站」涉及架构决策，与产品侧对齐后再评估</td></tr>
+</table>
+
+<div class="grouplab">B. 软件需求（APP 与功能体验）</div>
+<table>
+<tr><th>需求</th><th>数据支撑</th><th>建议动作</th></tr>
+<tr><td>P0 功能三件套</td><td>按铃弹画面 53.3% + 逗留亮屏 46.7% + 双向对讲 41.8%</td><td>门铃事件与画面响应的联动链路：按铃即弹、逗留亮屏、对讲可用</td></tr>
+<tr><td>电量网络常显</td><td>79.1% 用户要求</td><td>室内机常显电量与网络状态——用户要的是「不用猜它还活着没」</td></tr>
+<tr><td>智能屏差异化定位</td><td>智能屏已进入 28.6% 样本家庭</td><td>卡住「门铃场景专属」：按铃即弹、玄关常显，与通用智能屏拉开定位</td></tr>
+</table>
+
+<div class="grouplab sw">C. 稳定性保障（研发侧重点）</div>
+<table>
+<tr><th>方向</th><th>数据支撑</th><th>要保障什么</th></tr>
+<tr><td>4 秒出画面全链路</td><td class="red">73.6% 要求 4 秒内出画面（体验生死线）</td><td>唤起链路→联网→首帧渲染全链路分解，每个环节有指标保障</td></tr>
+<tr><td>门铃-室内机联动可靠性</td><td>按铃弹画面是 P0 首位功能，双向对讲 41.8%</td><td>按铃必弹（不漏推）、对讲通话不中断——联动失败直接击穿核心价值</td></tr>
 </table>
 <div class="sum warn">⚠️ 硬约束：「5 英寸+大屏」与「100-149 元价格带」存在 BOM 成本矛盾——建议先与产品侧确认 5 寸屏 + 149 元的成本可行性，可行再出 MVP。</div>
+<div class="sum warn">⏸️ 暂缓项：AI 识别、门牌联动、自定义回复进需求池观察；「替换室内基站」涉及架构决策，与产品侧对齐后再评估。</div>
 
 <h3>⑤ 待办（产研侧）</h3>
 <ul class="tick">
-<li>5 英寸屏 + 149 元 BOM 成本可行性确认（出 MVP 的前置条件）</li>
-<li>4 秒出画面的性能指标分解（唤起链路/联网方式/首帧渲染）</li>
-<li>分级款定义：入门款与主力款的功能差异设计（撬动 52 人转化池）</li>
-<li>「替换室内基站」架构决策对齐后再评估 P2 需求池</li>
+<li><span class="tag">产品定义</span>5 英寸屏 + 149 元 BOM 成本可行性确认（出 MVP 的前置条件）</li>
+<li><span class="tag">产品定义</span>分级款定义：入门款与主力款的功能差异设计（撬动 52 人转化池）</li>
+<li><span class="tag">软件</span>P0 三件套功能定义与交互设计（按铃弹画面/逗留亮屏/双向对讲/电量网络常显）</li>
+<li><span class="tag">软件</span>智能屏共存下的差异化定位卡位方案</li>
+<li><span class="tag">稳定性</span>4 秒出画面性能指标分解（唤起链路/联网方式/首帧渲染）</li>
+<li><span class="tag">稳定性</span>「替换室内基站」架构决策对齐后再评估 P2 需求池</li>
 </ul>
 </div>
 
