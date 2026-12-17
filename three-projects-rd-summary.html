@@ -159,30 +159,19 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 </table>
 
 <h3>④ 对产研的建议</h3>
-<div class="grouplab">A. 产品定义（硬件配置与价位）</div>
 <table>
-<tr><th>#</th><th>机会</th><th>数据支撑</th><th>建议动作</th></tr>
-<tr><td>1</td><td><span class="pri">首选</span>黑光全彩扩到主力位</td><td>37 款差评率 12.4%，低全彩 25pp；中位价 339 元未溢价</td><td>补黑光配置到 300-400 价位主力款，低成本差异化</td></tr>
-<tr><td>2</td><td><span class="pri">次选</span>499 价位打太阳能4G黑光全彩</td><td>该组合全市场仅 4 款：乔安 4G太阳能AOV ¥268 · 乔安 4G太阳能360°黑光全彩2.0 ¥450 · 小湃 Z4D ¥319 · 小湃 Z8D 双摄 ¥499</td><td>黑光+太阳能+4G 三合一卡 499，供给空档+场景刚需双击</td></tr>
-<tr><td>3</td><td><span class="pri o">口碑</span>补 4G+WiFi 双模</td><td>双模差评率 12.0%（vs 4G 31.6%/WiFi 34.2%），全市场 12 款：乐橙 SA70F ¥552 / B7ED ¥447 / SA70F-4K ¥598 / V70L ¥599 · 海康 Y2 ¥287 / 吸顶双摄×2 ¥377 · 乔安 2 款 · 小湃 Z4D ¥319 / Z8D ¥499 · 神眸 PT3 ¥265</td><td>新 4G 款配双模冗余，直接对标口碑分水岭</td></tr>
-</table>
-
-<div class="grouplab">B. 软件需求（APP 与功能体验）</div>
-<table>
-<tr><th>需求</th><th>数据支撑</th><th>建议动作</th></tr>
-<tr><td>存储/回放体验优化</td><td class="red">全场景差评 TOP1（765 条，17.4%；细分：回放卡/打不开 194 · 卡不兼容/格式化 72 · 卡故障 36 · 漏录 13——本地存储体验类）</td><td>① 回放打开速度（回放卡/打不开 194 条，存储差评第一大类）<br>② 录像检索效率（按时间轴找录像的加载速度）<br>③ 存储容量规则透明化（用户按「128G 卡能存几天」做预期，但实际存储天数随码率/事件密度浮动——APP 内给出「当前设置下预计可存 X 天」的实时提示）</td></tr>
-<tr><td>侦测/推送及时性</td><td>侦测推送及时是好评第三大来源（看家场景占好评 30%，↑19pp vs 全池）</td><td>① 侦测算法优化：人形/车辆识别灵敏度与误报控制<br>② 服务端通知推送及时性：侦测到推送到达的端到端延迟<br>（推得快是加分项，误报多会被直接差评）</td></tr>
-<tr><td>云存付费体验</td><td class="red">云存要会员差评 82 条 + 容量规则不透明 58 条（774 条存储/回放差评中与云存商业模式直接相关的两类）</td><td>① 付费告知时机：「送一个月到期才告知」「不充值连回放都没有」——赠送到期前主动提示 + 免费档权益明示<br>② 会员价格感知：「一年会员费快赶上买台新的」——评估轻量档位 / 按月灵活付费<br>③ 云存与卡录规则说明：哪些录像只在云端、断网时各存哪边</td></tr>
-<tr><td>防盗事件能力</td><td>看家场景「装了仍被偷」差评占 17%，防盗失职是信任崩塌点</td><td>事件前 N 秒预录 + 云端备份不丢关键录像</td></tr>
-</table>
-
-<div class="grouplab sw">C. 稳定性保障（研发侧重点）</div>
-<table>
-<tr><th>方向</th><th>数据支撑</th><th>要保障什么</th></tr>
-<tr><td>断连/离线兜底</td><td>断连差评 329 条，典型场景：阴天太阳能板供电不足掉线（「阴天经常掉线，太阳能板太小」）、4G 卡信号接收差（「同一位置手机满格，设备频繁掉线」）、老家安装无法现场重启（「安在老家，又不能重启」）、恢复出厂绕过回放密码（安全隐患）</td><td>① 太阳能款低电量保连策略（临界电量降功耗保连接而非直接离线）；② 4G 模组接收灵敏度对齐手机水平；③ 远程诊断/自动重连机制（无需现场重启）；④ 恢复出厂后强制重新验证，堵住绕过密码漏洞</td></tr>
-<tr><td>录像存储可靠性</td><td>「内存卡用了不到 10 天就坏了」「关键时刻查不到录像」</td><td>存储介质寿命与写入可靠性、坏卡预警</td></tr>
-<tr><td>云台转动响应</td><td>鱼塘场景原声：「滑动控制镜头转动慢半拍甚至好几秒，追动静基本靠猜」</td><td>APP 控制链路延迟，转动指令到画面响应的实时性</td></tr>
-<tr><td>连续运转可靠性</td><td>工地场景要求工业级（高低温/连续运转），差评率 29.8%</td><td>高低温环境长时间运行不频闪、不死机</td></tr>
+<tr><th>方向</th><th>建议动作</th><th>数据支撑</th><th>责任方</th></tr>
+<tr><td>黑光全彩扩到主力位</td><td>补黑光配置到 300-400 价位主力款，低成本差异化</td><td>37 款差评率 12.4%，低全彩 25pp；中位价 339 元未溢价</td><td><span class="tag">硬件</span></td></tr>
+<tr><td>太阳能4G黑光全彩三合一</td><td>卡 499 价位：黑光+太阳能+4G 三合一，供给空档+场景刚需双击</td><td>该组合全市场仅 4 款：乔安 4G太阳能AOV ¥268 · 乔安 4G太阳能360°黑光全彩2.0 ¥450 · 小湃 Z4D ¥319 · 小湃 Z8D 双摄 ¥499</td><td><span class="tag">硬件</span></td></tr>
+<tr><td>4G+WiFi 双模</td><td>新 4G 款配双模冗余，直接对标口碑分水岭</td><td>双模差评率 12.0%（vs 4G 31.6%/WiFi 34.2%），全市场 12 款：乐橙 SA70F ¥552 / B7ED ¥447 / SA70F-4K ¥598 / V70L ¥599 · 海康 Y2 ¥287 / 吸顶双摄×2 ¥377 · 乔安 2 款 · 小湃 Z4D ¥319 / Z8D ¥499 · 神眸 PT3 ¥265</td><td><span class="tag">硬件</span></td></tr>
+<tr><td>存储/回放体验优化</td><td>① 回放打开速度（回放卡/打不开 194 条，存储差评第一大类）<br>② 录像检索效率（按时间轴找录像的加载速度）<br>③ 存储容量规则透明化（用户按「128G 卡能存几天」做预期，但实际存储天数随码率/事件密度浮动——APP 内给出「当前设置下预计可存 X 天」的实时提示）</td><td>全场景差评 TOP1（765 条，17.4%；细分：回放卡/打不开 194 · 卡不兼容/格式化 72 · 卡故障 36 · 漏录 13——本地存储体验类）</td><td><span class="tag">软件</span></td></tr>
+<tr><td>侦测/推送及时性</td><td>① 侦测算法优化：人形/车辆识别灵敏度与误报控制<br>② 服务端通知推送及时性：侦测到推送到达的端到端延迟<br>（推得快是加分项，误报多会被直接差评）</td><td>侦测推送及时是好评第三大来源（看家场景占好评 30%，↑19pp vs 全池）</td><td><span class="tag">软件</span></td></tr>
+<tr><td>云存付费体验</td><td>① 付费告知时机：「送一个月到期才告知」「不充值连回放都没有」——赠送到期前主动提示 + 免费档权益明示<br>② 会员价格感知：「一年会员费快赶上买台新的」——评估轻量档位 / 按月灵活付费<br>③ 云存与卡录规则说明：哪些录像只在云端、断网时各存哪边</td><td>云存要会员差评 82 条 + 容量规则不透明 58 条（774 条存储/回放差评中与云存商业模式直接相关的两类）</td><td><span class="tag">软件</span></td></tr>
+<tr><td>防盗事件能力</td><td>事件前 N 秒预录 + 云端备份不丢关键录像</td><td>看家场景「装了仍被偷」差评占 17%，防盗失职是信任崩塌点</td><td><span class="tag">软件</span></td></tr>
+<tr><td>断连/离线兜底</td><td>① 太阳能款低电量保连策略（临界电量降功耗保连接而非直接离线）<br>② 4G 模组接收灵敏度对齐手机水平<br>③ 远程诊断/自动重连机制（无需现场重启）</td><td>断连差评 329 条，典型场景：阴天太阳能板供电不足掉线、4G 卡信号接收差（同位置手机满格设备频繁掉线）、老家安装无法现场重启</td><td><span class="tag">研发</span></td></tr>
+<tr><td>录像存储可靠性</td><td>存储介质寿命与写入可靠性、坏卡预警</td><td>「内存卡用了不到 10 天就坏了」「关键时刻查不到录像」</td><td><span class="tag">研发</span></td></tr>
+<tr><td>云台转动响应</td><td>APP 控制链路延迟，转动指令到画面响应的实时性</td><td>鱼塘场景原声：「滑动控制镜头转动慢半拍甚至好几秒，追动静基本靠猜」</td><td><span class="tag">研发</span></td></tr>
+<tr><td>连续运转可靠性</td><td>高低温环境长时间运行不频闪、不死机</td><td>工地场景要求工业级（高低温/连续运转），差评率 29.8%</td><td><span class="tag">研发</span></td></tr>
 </table>
 
 <h3>⑤ 待办（产研侧）</h3>
@@ -194,7 +183,7 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 <li><span class="tag">软件</span>云存付费体验专项（云存要会员 82 + 容量规则不透明 58 条）：赠送到期前主动提示、免费档权益明示、轻量档位/按月付费评估</li>
 <li><span class="tag">软件</span>防盗场景能力：事件前 N 秒预录、云端备份方案</li>
 <li><span class="tag">软件</span>侦测算法优化（灵敏度/误报控制）+ 服务端推送及时性（端到端延迟指标）</li>
-<li><span class="tag">稳定性</span>断连专项（329 条差评）：太阳能低电量保连策略、4G 模组接收灵敏度、远程自动重连、恢复出厂安全验证</li>
+<li><span class="tag">稳定性</span>断连专项（329 条差评）：太阳能低电量保连策略、4G 模组接收灵敏度、远程自动重连</li>
 <li><span class="tag">稳定性</span>云台转动响应延迟优化（APP 控制链路实时性）</li>
 <li><span class="tag">稳定性</span>存储介质寿命与写入可靠性、坏卡预警</li>
 <li><span class="tag">稳定性</span>高低温连续运转可靠性（工地场景）</li>
@@ -232,66 +221,20 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 </table>
 <div class="quote">关键认知：58 个渠道账号（占 3.5%）贡献了 87.7% 分享、90.0% 取消——评估分享功能前，总指标须先剔除渠道层；「快速试探」高频群体多为设备重绑/退货连带记录，不代表体验失败。</div>
 
-<h3>③ 竞品怎么做的</h3>
-<div class="sum warn">本项目为自家用户回访型调研，未采集竞品分享功能数据；以下为回访中用户提及的替代使用方式，如实呈现。</div>
-<ul class="tick">
-<li>「微信链接接受分享」在回访中被用户主动提出：生成链接发微信、免下载直接接受——对标的是微信生态里 H5 轻量使用的用户习惯。</li>
-</ul>
-
-<div class="grouplab">类型结构（27 类主标签 = 供电×联网×夜视×摄数，前 4 类占供给 52%）</div>
+<h3>③ 对产研的建议</h3>
 <table>
-<tr><th colspan="6">🌙 夜视效果</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>全彩</td><td>135</td><td>72%</td><td>9,452</td><td>3,548</td><td class="red">37.5%</td></tr>
-<tr><td>黑光全彩</td><td>37</td><td>20%</td><td>1,288</td><td>160</td><td class="green">12.4%</td></tr>
-<tr><td>星光</td><td>10</td><td>5%</td><td>428</td><td>33</td><td class="green">7.7%</td></tr>
-<tr><td>红外</td><td>5</td><td>3%</td><td>231</td><td>112</td><td class="red">48.5%</td></tr>
-</table>
-<table>
-<tr><th colspan="6">📷 摄数</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>单摄</td><td>118</td><td>63%</td><td>6,220</td><td>1,883</td><td class="orange">30.3%</td></tr>
-<tr><td>双摄</td><td>60</td><td>32%</td><td>4,347</td><td>1,764</td><td class="red">40.6%</td></tr>
-<tr><td>三摄</td><td>8</td><td>4%</td><td>714</td><td>190</td><td class="green">26.6%</td></tr>
-<tr><td>四摄</td><td>1</td><td>1%</td><td>118</td><td>16</td><td class="green">13.6%</td></tr>
-</table>
-<table>
-<tr><th colspan="6">🔌 供电方式</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>电源线</td><td>79</td><td>42%</td><td>6,153</td><td>2,304</td><td class="red">37.4%</td></tr>
-<tr><td>电池</td><td>57</td><td>30%</td><td>2,729</td><td>835</td><td class="orange">30.6%</td></tr>
-<tr><td>太阳能</td><td>45</td><td>24%</td><td>2,517</td><td>714</td><td class="green">28.4%</td></tr>
-<tr><td>PoE</td><td>6</td><td>3%</td><td>0</td><td>0</td><td>—</td></tr>
-</table>
-<table>
-<tr><th colspan="6">📶 联网方式</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>4G</td><td>93</td><td>50%</td><td>4,656</td><td>1,487</td><td class="orange">31.9%</td></tr>
-<tr><td>WiFi</td><td>76</td><td>41%</td><td>6,191</td><td>2,300</td><td class="red">37.2%</td></tr>
-<tr><td>4G+WiFi 双模</td><td>12</td><td>6%</td><td>552</td><td>66</td><td class="green">12.0%</td></tr>
-<tr><td>网线(PoE)</td><td>6</td><td>3%</td><td>0</td><td>0</td><td>—</td></tr>
-</table>
-
-<h3>④ 对产研的建议</h3>
-<div class="grouplab">A. 软件需求（APP 与功能体验）</div>
-<table>
-<tr><th>优先级</th><th>改进项</th><th>群体</th><th>方案要点</th></tr>
-<tr><td><span class="pri">P2</span></td><td>老人端操作简化</td><td>家庭</td><td>「远程帮家人绑定/接受分享」：子女端发起，老人手机点一次确认——在现有短信链接接受的基础上，把「远程代发」入口做进分享流程</td></tr>
-<tr><td><span class="pri o">P3</span></td><td>分享时说明云录规则</td><td>家庭</td><td>分享流程内提示「被分享人仅可查看分享之后的云录像」，FAQ 同步说明</td></tr>
-<tr><td><span class="pri o">P3</span></td><td>换人转移分享</td><td>小B</td><td>支持「转移分享」：直接替换分享对象，设备、权限、设置原样保留</td></tr>
-<tr><td><span class="pri o">P3</span></td><td>分享有效期设置</td><td>小B</td><td>发起分享时可选有效期（固定日期/天数），到期自动解除——寄养、项目类临时场景</td></tr>
-<tr><td><span class="pri o">P3</span></td><td>微信链接接受分享</td><td>通用</td><td>生成分享链接发微信，点击免下载直接接受（H5 降级观看），降低对方使用门槛</td></tr>
-</table>
-
-<div class="grouplab sw">B. 稳定性保障（研发侧重点）</div>
-<table>
-<tr><th>方向</th><th>数据支撑</th><th>要保障什么</th></tr>
-<tr><td>多人同看性能</td><td>回访中唯一直接导致取消的功能问题（2 例）；家庭同看 3 人以上卡顿</td><td>同设备多观众场景流分发性能，保障 3 人以上同看流畅</td></tr>
-<tr><td>分享日志准确性</td><td>回访 44 人中七成「取消」日志非用户主动操作（没取消过 21 人 + 设备重绑/退货连带 7 人）；58 个渠道账号（3.5%）贡献 90.0% 取消</td><td>a. 后续若持续关注取消分享率指标：服务端数据剔除异常渠道账号，或分开展示；b. 取消分享记录可区分三类——用户主动取消 / 设备解绑被动取消 / 被分享者未接受</td></tr>
+<tr><th>方向</th><th>建议动作</th><th>数据支撑</th><th>责任方</th></tr>
+<tr><td>老人端操作简化 <span class="pri">P2</span></td><td>「远程帮家人绑定/接受分享」：子女端发起，老人手机点一次确认——在现有短信链接接受的基础上，把「远程代发」入口做进分享流程</td><td>家庭看护 38 人（86%）主场景，老人不会操作接受分享是体验卡点</td><td><span class="tag">软件</span></td></tr>
+<tr><td>分享时说明云录规则 <span class="pri o">P3</span></td><td>分享流程内提示「被分享人仅可查看分享之后的云录像」，FAQ 同步说明</td><td>云录隐私保护设计被误解为缺陷，回访中用户解释后认可</td><td><span class="tag">软件</span></td></tr>
+<tr><td>换人转移分享 <span class="pri o">P3</span></td><td>支持「转移分享」：直接替换分享对象，设备、权限、设置原样保留</td><td>小B 场景（6 人）人员流动时的核心诉求</td><td><span class="tag">软件</span></td></tr>
+<tr><td>分享有效期设置 <span class="pri o">P3</span></td><td>发起分享时可选有效期（固定日期/天数），到期自动解除——寄养、项目类临时场景</td><td>小B 场景临时授权需求</td><td><span class="tag">软件</span></td></tr>
+<tr><td>微信链接接受分享 <span class="pri o">P3</span></td><td>生成分享链接发微信，点击免下载直接接受（H5 降级观看），降低对方使用门槛</td><td>回访中被用户主动提出</td><td><span class="tag">软件</span></td></tr>
+<tr><td>多人同看性能</td><td>同设备多观众场景流分发性能，保障 3 人以上同看流畅</td><td>回访中唯一直接导致取消的功能问题（2 例）；家庭同看 3 人以上卡顿</td><td><span class="tag">研发</span></td></tr>
+<tr><td>分享日志准确性</td><td>a. 后续若持续关注取消分享率指标：服务端数据剔除异常渠道账号，或分开展示<br>b. 取消分享记录可区分三类——用户主动取消 / 设备解绑被动取消 / 被分享者未接受</td><td>回访 44 人中七成「取消」日志非用户主动操作（没取消过 21 人 + 设备重绑/退货连带 7 人）；58 个渠道账号（3.5%）贡献 90.0% 取消</td><td><span class="tag">研发</span></td></tr>
 </table>
 <div class="sum warn">🚫 不建议投入：「人走了」式取消（5 例）是正常生命周期；隐私、吵架类取消属用户个人情境，功能无法也无需干预。</div>
 
-<h3>⑤ 待办（产研侧）</h3>
+<h3>④ 待办（产研侧）</h3>
 <ul class="tick">
 <li><span class="tag">软件</span>「远程帮家人接受分享」交互方案设计</li>
 <li><span class="tag">软件</span>分享有效期 + 换人转移两个小B 场景功能的优先级排序</li>
@@ -328,83 +271,28 @@ ul.tick li:before{content:'▸';position:absolute;left:6px;color:#00B050;font-we
 <tr><th>维度</th><th>发现</th></tr>
 <tr><td>谁在买（购买意向×家庭结构）</td><td>二人世界 77.8% &gt; 有老人同住 68.6% &gt; 有未成年子女 59.5% &gt;&gt; 单身独居 38.5%——有伴侣/有老幼同住的家庭购买意向显著更高</td></tr>
 <tr><td>谁在用（主要使用者，多选）</td><td>自己 82.4% · 家中老人 49.5% · 家中小孩 33.5%——<b>近半数家庭会交给老人小孩使用</b>，玄关常显 + 老幼免学即用是核心场景；样本家庭 42.3% 涉及老幼看护</td></tr>
-<tr><td>设备交叉</td><td>360 家庭智能屏（问卷口径：自家在售智能屏产品）渗透 28.6%（在用 52/182）；未用/停用 130 人中未购首因是手机/平板替代（48+35 人）与价格偏贵（48 人）并列——叮咚机与智能屏有共存空间但需差异定位</td></tr>
 <tr><td>联网版本</td><td>4G 版用户正意向 77.4% &gt; WiFi 62.8%；5Pro 4G 版 81.2% 全场第一——<b>4G 用户对联网稳定性的付费意愿已验证</b></td></tr>
 <tr><td>替代压力</td><td>对叮咚机价值最大的质疑是「手机就能看」：83 人（未用智能屏的 130 人中，48 人已有手机/平板替代 + 35 人习惯用手机看门铃画面）认为不需要单独买屏——沟通需正面回应 4 秒出画面、老幼免学、玄关常显三个差异点</td></tr>
 </table>
 
-<h3>③ 竞品怎么做的</h3>
-<div class="sum warn">本调研以自家 360 可视门铃存量用户为样本，未采集竞品带屏室内机数据；用户视角的替代方案如实呈现如下。</div>
-<ul class="tick">
-<li><b>「手机够用」是最大替代来源（83 人提及）</b>：现状竞品不是硬件，而是手机 APP 看画面的习惯——沟通层要正面回应。</li>
-<li><b>智能屏已进入 28.6% 的样本家庭</b>：带屏设备的形态之争已经发生，叮咚机必须卡住「门铃场景专属」的定位（按铃即弹、玄关常显）。</li>
-</ul>
-
-<div class="grouplab">类型结构（27 类主标签 = 供电×联网×夜视×摄数，前 4 类占供给 52%）</div>
+<h3>③ 对产研的建议</h3>
 <table>
-<tr><th colspan="6">🌙 夜视效果</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>全彩</td><td>135</td><td>72%</td><td>9,452</td><td>3,548</td><td class="red">37.5%</td></tr>
-<tr><td>黑光全彩</td><td>37</td><td>20%</td><td>1,288</td><td>160</td><td class="green">12.4%</td></tr>
-<tr><td>星光</td><td>10</td><td>5%</td><td>428</td><td>33</td><td class="green">7.7%</td></tr>
-<tr><td>红外</td><td>5</td><td>3%</td><td>231</td><td>112</td><td class="red">48.5%</td></tr>
-</table>
-<table>
-<tr><th colspan="6">📷 摄数</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>单摄</td><td>118</td><td>63%</td><td>6,220</td><td>1,883</td><td class="orange">30.3%</td></tr>
-<tr><td>双摄</td><td>60</td><td>32%</td><td>4,347</td><td>1,764</td><td class="red">40.6%</td></tr>
-<tr><td>三摄</td><td>8</td><td>4%</td><td>714</td><td>190</td><td class="green">26.6%</td></tr>
-<tr><td>四摄</td><td>1</td><td>1%</td><td>118</td><td>16</td><td class="green">13.6%</td></tr>
-</table>
-<table>
-<tr><th colspan="6">🔌 供电方式</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>电源线</td><td>79</td><td>42%</td><td>6,153</td><td>2,304</td><td class="red">37.4%</td></tr>
-<tr><td>电池</td><td>57</td><td>30%</td><td>2,729</td><td>835</td><td class="orange">30.6%</td></tr>
-<tr><td>太阳能</td><td>45</td><td>24%</td><td>2,517</td><td>714</td><td class="green">28.4%</td></tr>
-<tr><td>PoE</td><td>6</td><td>3%</td><td>0</td><td>0</td><td>—</td></tr>
-</table>
-<table>
-<tr><th colspan="6">📶 联网方式</th></tr>
-<tr><th>类别</th><th>款数</th><th>款数占比</th><th>评价 n</th><th>差评</th><th>差评率</th></tr>
-<tr><td>4G</td><td>93</td><td>50%</td><td>4,656</td><td>1,487</td><td class="orange">31.9%</td></tr>
-<tr><td>WiFi</td><td>76</td><td>41%</td><td>6,191</td><td>2,300</td><td class="red">37.2%</td></tr>
-<tr><td>4G+WiFi 双模</td><td>12</td><td>6%</td><td>552</td><td>66</td><td class="green">12.0%</td></tr>
-<tr><td>网线(PoE)</td><td>6</td><td>3%</td><td>0</td><td>0</td><td>—</td></tr>
-</table>
-
-<h3>④ 对产研的建议</h3>
-<div class="grouplab">A. 产品定义（硬件配置与价位）</div>
-<table>
-<tr><th>方向</th><th>建议</th></tr>
-<tr><td><span class="pri">定案</span>形态</td><td>5 英寸及以上 + 横屏 16:9 + 可充锂电池 + 玄关免打孔摆放</td></tr>
-<tr><td><span class="pri">转化</span>定价</td><td>主力 100-199 元，锚点 149 元；200 元是红线；购买意向中「不确定」的 52 人（28.6%）是最大可转化人群——其价格预期低于正意向人群，用分级款/入门款下探价格来撬动</td></tr>
-<tr><td><span class="pri o">首发</span>人群</td><td>4G 版门铃用户（正意向 77.4%）+ 二人世界/老幼同住家庭——意向最高、场景最明确</td></tr>
-</table>
-
-<div class="grouplab">B. 软件需求（APP 与功能体验）</div>
-<table>
-<tr><th>需求</th><th>数据支撑</th><th>建议动作</th></tr>
-<tr><td>P0 功能三件套</td><td>按铃弹画面 53.3% + 逗留亮屏 46.7% + 双向对讲 41.8%</td><td>门铃事件与画面响应的联动链路：按铃即弹、逗留亮屏、对讲可用</td></tr>
-<tr><td>电量网络常显</td><td>79.1% 用户要求</td><td>室内机常显电量与网络状态——用户要的是「不用猜它还活着没」</td></tr>
-<tr><td>智能屏差异化定位</td><td>智能屏已进入 28.6% 样本家庭</td><td>卡住「门铃场景专属」：按铃即弹、玄关常显，与通用智能屏拉开定位</td></tr>
-</table>
-
-<div class="grouplab sw">C. 稳定性保障（研发侧重点）</div>
-<table>
-<tr><th>方向</th><th>数据支撑</th><th>要保障什么</th></tr>
-<tr><td>4 秒出画面全链路</td><td class="red">73.6% 要求 4 秒内出画面（体验生死线）</td><td>唤起链路→联网→首帧渲染全链路分解，每个环节有指标保障</td></tr>
-<tr><td>门铃-室内机联动可靠性</td><td>按铃弹画面是 P0 首位功能，双向对讲 41.8%</td><td>按铃必弹（不漏推）、对讲通话不中断——联动失败直接击穿核心价值</td></tr>
+<tr><th>方向</th><th>建议动作</th><th>数据支撑</th><th>责任方</th></tr>
+<tr><td>形态定案</td><td>5 英寸及以上 + 横屏 16:9 + 可充锂电池 + 玄关免打孔摆放</td><td>5 英寸以上 49.5% + 横屏 47.3% + 可充锂电 58.8% + 玄关摆放 65.9%（免打孔）</td><td><span class="tag">硬件</span></td></tr>
+<tr><td>定价策略</td><td>主力 100-199 元，锚点 149 元；200 元是红线；购买意向中「不确定」的 52 人（28.6%）是最大可转化人群——其价格预期低于正意向人群，用分级款/入门款下探价格来撬动</td><td>100-199 元 47.8% 共识；200 元以上仅 7.7% 接受</td><td><span class="tag">硬件</span></td></tr>
+<tr><td>首发人群</td><td>4G 版门铃用户 + 二人世界/老幼同住家庭——意向最高、场景最明确</td><td>4G 版正意向 77.4% &gt; WiFi 62.8%；二人世界 77.8% &gt; 有老人同住 68.6% &gt; 有未成年子女 59.5%</td><td><span class="tag">硬件</span></td></tr>
+<tr><td>P0 功能三件套</td><td>门铃事件与画面响应的联动链路：按铃即弹、逗留亮屏、对讲可用</td><td>按铃弹画面 53.3% + 逗留亮屏 46.7% + 双向对讲 41.8%</td><td><span class="tag">软件</span></td></tr>
+<tr><td>电量网络常显</td><td>室内机常显电量与网络状态——用户要的是「不用猜它还活着没」</td><td>79.1% 用户要求</td><td><span class="tag">软件</span></td></tr>
+<tr><td>4 秒出画面全链路</td><td>唤起链路→联网→首帧渲染全链路分解，每个环节有指标保障</td><td class="red">73.6% 要求 4 秒内出画面（体验生死线）</td><td><span class="tag">研发</span></td></tr>
+<tr><td>门铃-室内机联动可靠性</td><td>按铃必弹（不漏推）、对讲通话不中断——联动失败直接击穿核心价值</td><td>按铃弹画面是 P0 首位功能，双向对讲 41.8%</td><td><span class="tag">研发</span></td></tr>
 </table>
 <div class="sum warn">⏸️ 暂缓项：AI 识别、门牌联动、自定义回复进需求池观察。</div>
 
-<h3>⑤ 待办（产研侧）</h3>
+<h3>④ 待办（产研侧）</h3>
 <ul class="tick">
 <li><span class="tag">产品定义</span>5 英寸屏 + 149 元 BOM 成本可行性确认（出 MVP 的前置条件）</li>
 <li><span class="tag">产品定义</span>分级款定义：入门款与主力款的功能差异设计（撬动 52 人转化池）</li>
 <li><span class="tag">软件</span>P0 三件套功能定义与交互设计（按铃弹画面/逗留亮屏/双向对讲/电量网络常显）</li>
-<li><span class="tag">软件</span>智能屏共存下的差异化定位卡位方案</li>
 <li><span class="tag">稳定性</span>4 秒出画面性能指标分解（唤起链路/联网方式/首帧渲染）</li>
 </ul>
 </div>
