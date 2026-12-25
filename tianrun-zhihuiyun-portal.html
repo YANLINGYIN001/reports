@@ -37,8 +37,6 @@ h1{font-size:21px;margin-bottom:4px;}
 .card h2{font-size:15.5px;margin-bottom:12px;}
 .card h2 small{font-weight:400;color:var(--lg);font-size:11.5px;margin-left:8px;}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-#chartTag,#chartLine,#chartDom{height:420px;}
-#chartLine,#chartDom{height:380px;}
 table{width:100%;border-collapse:collapse;font-size:12.8px;}
 th{background:#EDF3F0;text-align:left;padding:8px 9px;font-size:12px;color:#4a5a52;border-bottom:2px solid var(--g2);white-space:nowrap;}
 td{padding:7px 9px;border-bottom:1px solid #EEF1EF;vertical-align:top;}
@@ -86,7 +84,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
   <div class="logo"><b>国内用户体验总站</b><span>记录仪 + 安防 · 用户反馈洞察</span></div>
   <nav>
     <div class="ng">日常问题反馈</div>
-    <a data-p="ov" class="on">📊 洞察总览</a>
+    <a data-p="fb" class="on">📊 反馈洞察看板</a>
     <a data-p="tag">🏷️ 标签排行</a>
     <a data-p="line">📦 品类与产品</a>
     <a data-p="dt">📋 明细钻取</a>
@@ -94,30 +92,23 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
     <a data-p="proj">🚀 新品公测</a>
     <a data-p="track">📈 新品跟踪</a>
     <a data-p="spec">🎯 专项研究</a>
-    <a data-p="trend">📈 趋势分析</a>
   </nav>
   <div class="ft">数据口径：标签归并后<br>同用户同问题去重计次</div>
 </aside>
 <div class="main">
-  <h1>日常问题反馈 · 洞察总览</h1>
+  <h1>日常问题反馈 · 洞察看板</h1>
   <div class="sub">1057 条用户反馈 · 281 种标签（拆分计次）· 天润客服热线 745 条 + 智汇云APP 312 条 · 当前批次：存量汇总（2026-12-15 口径）</div>
 
-  <div class="page on" id="pg-ov">
-    <div class="sum">一句话总览：设备离线是第一问题（拆分 178 次 / 去重 161 人次），设备稳定性问题群占一级标签 17.4%；云服务与账号绑定是第二、三大问题群。安防细类：摄像头 759 条、可视门铃 298 条。</div>
-    <div class="kpis">
-      <div class="kpi"><div class="v" id="k-n"></div><div class="l">反馈总条数</div><div class="s">天润 745 · 智汇云 312</div></div>
-      <div class="kpi"><div class="v" id="k-tag"></div><div class="l">标签种数（归并后）</div><div class="s">拆分计次口径</div></div>
-      <div class="kpi"><div class="v" id="k-ded"></div><div class="l">去重问题人次</div><div class="s">同用户同问题只计 1 次</div></div>
-      <div class="kpi"><div class="v" id="k-top"></div><div class="l">TOP1：设备离线</div><div class="s">摄像头 759 · 门铃 298</div></div>
+  <div class="page on" id="pg-fb">
+    <div class="tips">数据口径：时间轴主线 · 智汇云APP意见反馈（近1月 2026-11-24 ~ 12-24，9,286 条逐日数据，2026-12-24 打标版）· 预警阈值：环比 ≥10% 且量 ≥3 条 · 猫眼已并入可视门铃 · 天润渠道数据后期合入（本期未含）<br>
+    <b style="color:#0B7A3E">联动玩法：</b>① 底部趋势图切换 天/周/月，点柱子聚焦该时段 → ② 时段聚焦卡内点问题/品类柱子逐层下钻 → ③ 顶部面包屑可随时回退或清空</div>
+    <div class="fb-crumb" id="fb-crumb"></div>
+    <div class="kpis" id="fb-kpis"></div>
+    <div class="card"><h2>时段聚焦视图</h2>
+      <div id="fb-focus"></div>
     </div>
-    <div class="card"><h2>时间维度<small>按天 / 周 / 月切换</small></h2>
-      <div class="tbar"><button class="on" disabled>按天</button><button disabled>按周</button><button disabled>按月</button>
-      <span class="mut" style="margin-left:10px;font-size:12px">存量批次无逐日日期，时间轴将在每日数据接入后激活</span></div>
-    </div>
-    <div class="card"><h2>一级标签分布（三级拆分计次）<small>点击柱子跳标签排行</small></h2><div id="chartL1" style="height:430px"></div></div>
-    <div class="grid2">
-      <div class="card"><h2>标签 TOP20（拆分计次）<small>点击柱子跳明细</small><div id="chartTag" style="height:520px"></div></div>
-      <div class="card"><h2>产品线分布<small>条数</small><div id="chartLine" style="height:250px"></div><h2 style="margin-top:6px">问题域分布 TOP12<div id="chartDom" style="height:250px"></div></div>
+    <div class="card"><h2>反馈总量趋势 <small id="fb-trend-note">按天 · 点击柱子聚焦该时段</small></h2>
+      <div id="chart-fb-total" style="height:300px"></div>
     </div>
   </div>
 
@@ -201,97 +192,23 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
     <div class="pcards" id="pc-spec"></div>
   </div>
 
-  <div class="page" id="pg-trend">
-    <div class="tips">数据口径：按日聚合 · 异常预警阈值 10% · 时间范围 2026-11-24 ~ 12-24（31天）<br>
-    <span style="color:#e67e22">⚠ 当前数据源：智汇云意见反馈近1月（9,286 条，2026-12-24 打标版）；天润渠道数据待 bot 导出后合入；12-24 为当日 17:04 前的部分数据，日环比以 12-23 为准更稳</span></div>
-    <div class="grid4" id="trend-kpis"></div>
-    <div class="card"><h2>🚨 异常预警<small id="alert-cnt"></small></h2><div id="trend-alerts"></div></div>
-    <div class="card"><h2>1.1 反馈总量变化 <small>总量 + 分渠道 · 点击图例切换</small></h2>
-      <div id="chart-t-total" style="height:300px"></div></div>
-    <div class="grid2">
-      <div class="card"><h2>分渠道变化</h2><div id="chart-t-ch" style="height:280px"></div></div>
-      <div class="card"><h2>环比统计</h2><div id="t-huanbi"></div></div>
-    </div>
-    <div class="card"><h2>1.2 问题类型变化 <small>
-      <label style="margin-right:8px"><input type="radio" name="tlv" value="1" checked> 一级</label>
-      <label style="margin-right:8px"><input type="radio" name="tlv" value="2"> 二级</label>
-      <label><input type="radio" name="tlv" value="3"> 三级</label>
-      <span id="ttag-note" style="font-weight:400;color:#666"></span></small></h2>
-      <div id="chart-t-type" style="height:340px"></div></div>
-    <div class="grid2">
-      <div class="card"><h2>TOP3 问题 · 品类分布 <small>门铃 vs 摄像机</small></h2><div id="chart-t-top3cat" style="height:280px"></div></div>
-      <div class="card"><h2>TOP3 问题 · 型号分布 <small>TOP10</small></h2><div id="chart-t-top3m" style="height:280px"></div></div>
-    </div>
-    <div class="card"><h2>1.3 品类变化：可视门铃 vs 摄像机</h2><div id="chart-t-cat" style="height:300px"></div></div>
-    <div class="grid2">
-      <div class="card"><h2>可视门铃 · 分型号变化 <small>TOP5</small></h2><div id="chart-t-dm" style="height:280px"></div></div>
-      <div class="card"><h2>可视门铃 · 分问题类型变化 <small>一级 TOP5</small></h2><div id="chart-t-dt" style="height:280px"></div></div>
-    </div>
-    <div class="card"><h2>摄像机 · 室内 vs 室外</h2><div id="chart-t-io" style="height:280px"></div></div>
-    <div class="grid2">
-      <div class="card"><h2>摄像机 · 分型号变化 <small>TOP5</small></h2><div id="chart-t-cm" style="height:280px"></div></div>
-      <div class="card"><h2>摄像机 · 分问题类型变化 <small>一级 TOP5</small></h2><div id="chart-t-ct" style="height:280px"></div></div>
-    </div>
-  </div>
-
   <footer>数据来源：天润客服热线 + 智汇云APP 反馈（打标明细汇总 2026-12-15 口径，标签体系 v3.2 归并）· 条数=反馈记录数，人次=同用户同问题去重</footer>
 </div>
 </div>
 <script>
 const M=DATA.meta, REC=DATA.records, TAGS=DATA.tags;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-document.getElementById('k-n').textContent=M.n;
-document.getElementById('k-tag').textContent=M.ntag;
-document.getElementById('k-ded').textContent=M.ndedup;
-document.getElementById('k-top').textContent=TAGS[0].n;
 
 /* nav */
 document.querySelectorAll('.side nav a').forEach(a=>a.onclick=()=>{
   document.querySelectorAll('.side nav a').forEach(x=>x.classList.remove('on'));
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
   a.classList.add('on');document.getElementById('pg-'+a.dataset.p).classList.add('on');
-  if(a.dataset.p==='ov')setTimeout(drawCharts,50);
   if(a.dataset.p==='line')setTimeout(drawHeat,50);
 });
 
-/* overview charts */
-let charts={};
-function drawCharts(){
-  if(charts.tag)return;
-  const top=TAGS.slice(0,20);
-  charts.tag=echarts.init(document.getElementById('chartTag'));
-  charts.tag.setOption({grid:{left:110,right:40,top:10,bottom:30},
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
-    xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
-    yAxis:{type:'category',inverse:true,data:top.map(x=>x.t),axisLabel:{fontSize:11}},
-    series:[{type:'bar',data:top.map(x=>x.n),barWidth:14,itemStyle:{color:'#2BBD6E',borderRadius:[0,3,3,0]},
-      label:{show:true,position:'right',fontSize:11,color:'#333'}}]});
-  charts.tag.on('click',p=>{gotoTag(p.name);});
-  charts.l1=echarts.init(document.getElementById('chartL1'));
-  charts.l1.setOption({grid:{left:135,right:70,top:10,bottom:30},
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
-    xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
-    yAxis:{type:'category',inverse:true,data:M.l1.map(x=>x.a),axisLabel:{fontSize:11.5,interval:0,margin:10}},
-    series:[{type:'bar',data:M.l1.map(x=>x.n),barWidth:18,
-      itemStyle:{color:'#00B050',borderRadius:[0,3,3,0]},
-      label:{show:true,position:'right',fontSize:11,color:'#333',formatter:p=>M.l1[p.dataIndex].n+'（'+(M.l1[p.dataIndex].n/1070*100).toFixed(1)+'%）'}}]});
-  charts.l1.on('click',p=>{gotoTag('');document.querySelector('#f-tag-q').value='';});
-  charts.line=echarts.init(document.getElementById('chartLine'));
-  charts.line.setOption({grid:{left:100,right:40,top:10,bottom:24},
-    xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
-    yAxis:{type:'category',inverse:true,data:M.lines.map(x=>x.l),axisLabel:{fontSize:11}},
-    series:[{type:'bar',stack:'s',name:'天润',data:M.lines.map(x=>x.tr),itemStyle:{color:'#00B050'},barWidth:14,label:{show:false}},
-            {type:'bar',stack:'s',name:'智汇云',data:M.lines.map(x=>x.zy),itemStyle:{color:'#F39C12'},barWidth:14,
-             label:{show:true,position:'right',fontSize:11,color:'#333',formatter:p=>M.lines[p.dataIndex].n}}]});
-  charts.dom=echarts.init(document.getElementById('chartDom'));
-  const doms=M.doms.slice(0,12);
-  charts.dom.setOption({grid:{left:100,right:40,top:10,bottom:24},
-    xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
-    yAxis:{type:'category',inverse:true,data:doms.map(x=>x.d),axisLabel:{fontSize:11}},
-    series:[{type:'bar',data:doms.map(x=>x.n),barWidth:14,itemStyle:{color:'#00B050',borderRadius:[0,3,3,0]},
-      label:{show:true,position:'right',fontSize:11,color:'#333'}}]});
-  window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
-}
+const charts={};
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>{try{c.resize()}catch(e){}}));;
 
 /* tag page */
 let tagFilter={ch:'',q:'',l1:'',l2:''}, selTag=null;
@@ -498,195 +415,405 @@ const PROJ={
     }
   }
 })();
-renderTagTable();renderDt();drawCharts();
+renderTagTable();renderDt();
 </script>
 <script>
-// ===== 趋势分析引擎 v1（2026-12-24）=====
-// 数据输入：TREND = {days:['12-10',...], recs:[{d:'12-10',ch,l1,l2,tags,cat,model,inout}]}
-// 演示模式：无真实逐日数据时，用确定性种子切分存量1057条生成演示序列
-const TREND_ALERT_PCT = 0.10;   // 预警阈值：环比 |Δ|>10%
-const TREND_ALERT_MIN = 3;      // 最小量阈值
+// v6 四层联动看板引擎（2026-12-25）
+// 数据：TREND_REAL = {days:['2026-11-24',...], recs:[{d,ch,l1,l2,tags,cat,model,inout,prod,desc}]}
+// 状态机 fbS：gran(day/week/month) + period(all/day/week/month) + focus(cat/type/model)
+// 猫眼已并入可视门铃（构建侧 sub_of/inout_of 归并 + 前端 catOf 兜底）
 
-function trendBuild(){
-  const days=[];for(let i=13;i>=0;i--){const t=new Date(Date.now()-i*864e5);days.push((t.getMonth()+1)+'-'+t.getDate());}
-  let recs;
-  if(typeof TREND_REAL!=='undefined'&&TREND_REAL&&TREND_REAL.recs&&TREND_REAL.recs.length){
-    recs=TREND_REAL.recs; return {days: TREND_REAL.days, recs, demo:false};
-  }
-  // 演示：确定性伪随机切分（种子=索引），带周期性与一处尖峰
-  recs=REC.map((r,i)=>{
-    let h=(i*2654435761)>>>0;h^=h>>>13;h=(h*1274126177)>>>0;h^=h>>>16;
-    let di=((h%14)+14)%14;
-    // 尾部两天做"设备离线"尖峰演示
-    if(i%9===0&&di<2)di=12+((h%2)+2)%2;
-    return Object.assign({},r,{d:days[di]});
+const AL_PCT = 0.10;    // 预警阈值：环比 ≥10%
+const AL_MIN = 3;       // 最小量阈值
+
+const FB = (function(){
+  const days = TREND_REAL.days, recs = TREND_REAL.recs;
+  const dayIdx = {}; days.forEach((d,i)=>dayIdx[d]=i);
+  const sum = a => a.reduce((x,y)=>x+y,0);
+  const pct = (a,b) => b>0 ? (a-b)/b*100 : null;
+
+  // ---- 周期划分（ISO 周：周一为始）----
+  const weekOf = {}; const weekList = []; const weekDays = {};
+  days.forEach(d=>{
+    const [y,m,dd]=d.split('-').map(Number);
+    const dt=new Date(Date.UTC(y,m-1,dd));
+    const dow=(dt.getUTCDay()+6)%7; // 0=周一
+    const mon=new Date(dt.getTime()-dow*864e5);
+    const wk=mon.getUTCFullYear()+'-W'+String(mon.getUTCMonth()+1).padStart(2,'0')+String(mon.getUTCDate()).padStart(2,'0');
+    weekOf[d]=wk;
+    if(!weekDays[wk]){weekDays[wk]=[];weekList.push(wk);}
+    weekDays[wk].push(d);
   });
-  return {days,recs,demo:true};
-}
+  // ---- 月划分 ----
+  const monthOf = {}; const monthList = []; const monthDays = {};
+  days.forEach(d=>{
+    const m=d.slice(0,7);
+    monthOf[d]=m;
+    if(!monthDays[m]){monthDays[m]=[];monthList.push(m);}
+    monthDays[m].push(d);
+  });
+  const monthName = m => m.replace('-','年')+'月';
+  // 周显示名：起始~结束
+  const weekName = w => { const dd=weekDays[w]; return dd.length>1 ? dd[0].slice(5)+'~'+dd[dd.length-1].slice(5) : dd[0].slice(5); };
+  const fmtD = d => d.slice(5).replace('-','/');
 
-function seq(recs,days,keyFn,filterFn){
-  const m={};days.forEach(d=>m[d]=0);
-  for(const r of recs){if(filterFn&&!filterFn(r))continue;
-    const di=days.indexOf(r.d);if(di<0)continue;
-    m[days[di]]++;}
-  return days.map(d=>m[d]);
-}
-function seqGroup(recs,days,keyFn,filterFn){ // 返回 {name:[...]} 多序列
-  const g={};for(const r of recs){if(filterFn&&!filterFn(r))continue;const k=keyFn(r);if(!k)continue;
-    (k instanceof Array?k:[k]).forEach(x=>{if(!g[x])g[x]=days.map(()=>0);});}
-  for(const r of recs){if(filterFn&&!filterFn(r))continue;const k=keyFn(r);if(!k)continue;
-    const di=days.indexOf(r.d);if(di<0)continue;
-    (k instanceof Array?k:[k]).forEach(x=>{if(g[x])g[x][di]++;});}
-  return g;
-}
-// 环比
-function pct(a,b){return b>0?(a-b)/b*100:null;}
-// 预警引擎：对每个序列，日环比 |pct|>10% 且 max(a,b)>=3
-function alertScan(days,series /*{name:vals}*/){
-  const out=[];
-  days.forEach((d,i)=>{
-    if(i===0)return;
-    for(const name in series){
-      const v=series[name];const a=v[i],b=v[i-1];
-      const p=pct(a,b);
-      if(p===null)continue;
-      if(Math.abs(p)>TREND_ALERT_PCT*100&&Math.max(a,b)>=TREND_ALERT_MIN){
-        out.push({d,name,a,b,p,dir:p>0?'上涨':'下降'});
-      }
+  // ---- 猫眼并入可视门铃 ----
+  function catOf(r){
+    if(r.cat==='记录仪') return '记录仪';
+    if(r.inout==='门铃') return '可视门铃';
+    if(/猫眼/.test(String(r.model||'')+String(r.prod||''))) return '可视门铃';
+    return '摄像机';
+  }
+  // 按粒度聚合：返回 {keys:[], sums:{}, seqs:{key:[vals]}}
+  function agg(rlist, gran, keyFn){
+    let keys, keyOf;
+    if(gran==='day'){ keys=days.slice(); keyOf=d=>d; }
+    else if(gran==='week'){ keys=weekList.slice(); keyOf=d=>weekOf[d]; }
+    else { keys=monthList.slice(); keyOf=d=>monthOf[d]; }
+    const seqs={}, sums={};
+    for(const r of rlist){
+      const k=keyFn(r); if(!k) continue;
+      (k instanceof Array?k:[k]).forEach(x=>{
+        if(!seqs[x]){seqs[x]=keys.map(()=>0);sums[x]=0;}
+      });
     }
-  });
-  return out;
+    for(const r of rlist){
+      const k=keyFn(r); if(!k) continue;
+      const ki=keys.indexOf(keyOf(r.d)); if(ki<0) continue;
+      (k instanceof Array?k:[k]).forEach(x=>{ if(seqs[x]){seqs[x][ki]++;sums[x]++;} });
+    }
+    return {keys, seqs, sums};
+  }
+  const keysOf = gran => gran==='day'?days.slice():gran==='week'?weekList.slice():monthList.slice();
+  const keyName = (gran,k) => gran==='day'?fmtD(k):gran==='week'?weekName(k):monthName(k);
+  const periodDays = p => p.kind==='all'?days.slice():p.kind==='day'?[p.d]:p.kind==='week'?weekDays[p.w]:monthDays[p.m];
+  const periodLabel = p => p.kind==='all'?'全部时段（'+days.length+' 天）':p.kind==='day'?'单日 '+fmtD(p.d):p.kind==='week'?'一周 '+weekName(p.w):'整月 '+monthName(p.m);
+  const periodKeyOf = gran => p => p.kind==='all'?null:p.kind==='day'?(gran==='day'?p.d:null):p.kind==='week'?(gran==='day'||gran==='week'?p.w:null):(gran==='month'?p.m:null);
+
+  return {days,recs,dayIdx,sum,pct,weekOf,weekList,weekDays,monthOf,monthList,monthDays,
+          weekName,monthName,fmtD,catOf,agg,keysOf,keyName,periodDays,periodLabel,periodKeyOf};
+})();
+
+/* ---- 状态 ---- */
+const fbS = { gran:'day', period:{kind:'all'}, focus:null };
+let fbCharts = {};
+
+function fbReset(){ fbS.period={kind:'all'}; fbS.focus=null; fbRender(); }
+
+function fbRender(){
+  fbRenderCrumb(); fbRenderKpis(); fbRenderTrend(); fbRenderFocus();
+  window.addEventListener('resize', ()=>Object.values(fbCharts).forEach(c=>{try{c.resize()}catch(e){}}));
 }
 
-</script>
-<script>
-function renderTrend(){
-  const T=trendBuild();
-  const days=T.days, recs=T.recs;
-  window.charts=window.charts||{};
-  const sum=a=>a.reduce((x,y)=>x+y,0);
-  // KPI
-  const tot=seq(recs,days,()=>1), trS=seq(recs,days,()=>1,r=>r.ch==='天润'), zyS=seq(recs,days,()=>1,r=>r.ch==='智汇云');
-  const last=tot[tot.length-1], prev=tot[tot.length-2];
-  const pd=pct(last,prev);
-  document.getElementById('trend-kpis').innerHTML=
-    '<div class="kpi"><div class="kv">'+sum(tot)+'</div><div class="kl">近14日总反馈</div></div>'+
-    '<div class="kpi"><div class="kv">'+last+'</div><div class="kl">最新单日</div></div>'+
-    '<div class="kpi'+(pd!==null&&pd<0?' neg':'')+'"><div class="kv">'+(pd===null?'—':(pd>0?'<span class="up">▲ +':'<span class="down">▼ ')+pd.toFixed(1)+'%</span>')+'</div><div class="kl">总量日环比</div></div>'+
-    '<div class="kpi"><div class="kv" id="t-kpi-al">-</div><div class="kl">预警条数</div></div>';
-  // 1.1
-  const chG=seqGroup(recs,days,r=>r.ch);
-  charts.tt=echarts.init(document.getElementById('chart-t-total'));
-  charts.tt.setOption(lineOpt(days,[{name:'总量',data:tot},{name:'天润',data:trS},{name:'智汇云',data:zyS}]));
-  charts.tc=echarts.init(document.getElementById('chart-t-ch'));
-  charts.tc.setOption(lineOpt(days,[{name:'天润',data:chG['天润']||[]},{name:'智汇云',data:chG['智汇云']||[]}]));
-  const rows=[['总量',tot]];
-  for(const ch of Object.keys(chG)){rows.push([ch,chG[ch]]);}
-  document.getElementById('t-huanbi').innerHTML='<table><thead><tr><th>对象</th><th>最新日</th><th>前日</th><th>日环比</th><th>近7日</th><th>前7日</th><th>周环比</th></tr></thead><tbody>'+
-    rows.map(([n,v])=>{
-      const a=v[v.length-1],b=v[v.length-2];
-      const w1=sum(v.slice(-7)),w2=sum(v.slice(-14,-7));
-      const d1=pct(a,b),w=pct(w1,w2);
-      const f=x=>x===null?'—':(x>0?'<span class="up">▲ +':'<span class="down">▼ ')+x.toFixed(1)+'%</span>';
-      return '<tr><td>'+n+'</td><td><b>'+a+'</b></td><td>'+b+'</td><td>'+f(d1)+'</td><td>'+w1+'</td><td>'+w2+'</td><td>'+f(w)+'</td></tr>';
-    }).join('')+'</tbody></table>';
-  // 1.2
-  window.tLv=1;
-  const typeKey=r=>tLv===1?((r.l1||'').split('；').filter(Boolean)):tLv===2?((r.l2||'').split('；').filter(Boolean)):r.tags;
-  function renderType(){
-    const g=seqGroup(recs,days,typeKey);
-    const sorted=Object.entries(g).sort((a,b)=>sum(b[1])-sum(a[1])).slice(0,8);
-    charts.tty=echarts.init(document.getElementById('chart-t-type'));
-    charts.tty.setOption(lineOpt(days,sorted.map(([n,v])=>({name:n,data:v})),true));
-    const top3=sorted.slice(0,3).map(x=>x[0]);
-    const catG={},mG={};
-    for(const r of recs){const ks=typeKey(r);if(!ks||!ks.some(k=>top3.includes(k)))continue;
-      const c=r.cat==='安防'?(r.inout==='门铃'?'可视门铃':'摄像机'):'记录仪';
-      catG[c]=(catG[c]||0)+1;
-      const m=r.model;if(m)mG[m]=(mG[m]||0)+1;}
-    charts.t3c=echarts.init(document.getElementById('chart-t-top3cat'));
-    charts.t3c.setOption(barOptH(Object.entries(catG).sort((a,b)=>b[1]-a[1])));
-    charts.t3m=echarts.init(document.getElementById('chart-t-top3m'));
-    charts.t3m.setOption(barOptH(Object.entries(mG).sort((a,b)=>b[1]-a[1]).slice(0,10)));
-    document.getElementById('ttag-note').textContent='TOP3：'+top3.join(' / ');
+/* ---- 面包屑 ---- */
+function fbRenderCrumb(){
+  const box=document.getElementById('fb-crumb');
+  const parts=[];
+  parts.push('<span class="crumb-item'+(fbS.period.kind==='all'?' on':'')+'" onclick="fbS.period={kind:\'all\'};fbS.focus=null;fbRender()">全部时段</span>');
+  if(fbS.period.kind!=='all')
+    parts.push('<span class="crumb-sep">›</span><span class="crumb-item on" onclick="fbS.period={kind:\''+fbS.period.kind+'\',d:\''+(fbS.period.d||'')+'\',w:\''+(fbS.period.w||'')+'\',m:\''+(fbS.period.m||'')+'\'};fbS.focus=null;fbRender()">'+FB.periodLabel(fbS.period)+'</span>');
+  const f=fbS.focus;
+  if(f){
+    let label = f.t==='cat'?f.v : f.t==='model'?(f.cat+' · '+f.v) : ('['+(f.lv===1?'一级':f.lv===2?'二级':'三级')+'] '+f.v);
+    parts.push('<span class="crumb-sep">›</span><span class="crumb-item on">'+esc(label)+'</span>');
   }
-  document.querySelectorAll('input[name=tlv]').forEach(r=>r.onchange=e=>{tLv=+e.target.value;renderType();});
-  renderType();
-  // 1.3
-  const catOf=r=>r.cat==='安防'?(r.inout==='门铃'?'可视门铃':'摄像机'):r.cat;
-  const cG=seqGroup(recs,days,catOf);
-  charts.tcat=echarts.init(document.getElementById('chart-t-cat'));
-  charts.tcat.setOption(lineOpt(days,[{name:'可视门铃',data:cG['可视门铃']||[]},{name:'摄像机',data:cG['摄像机']||[]}]));
-  const db=r=>catOf(r)==='可视门铃';
-  const dmG=seqGroup(recs,days,r=>db(r)?r.model:null);
-  const dtop=Object.entries(dmG).sort((a,b)=>sum(b[1])-sum(a[1])).slice(0,5);
-  charts.tdm=echarts.init(document.getElementById('chart-t-dm'));
-  charts.tdm.setOption(lineOpt(days,dtop.map(([n,v])=>({name:n,data:v})),true));
-  const dtG=seqGroup(recs,days,r=>db(r)?((r.l1||'').split('；').filter(Boolean)):null);
-  const dttop=Object.entries(dtG).sort((a,b)=>sum(b[1])-sum(a[1])).slice(0,5);
-  charts.tdt=echarts.init(document.getElementById('chart-t-dt'));
-  charts.tdt.setOption(lineOpt(days,dttop.map(([n,v])=>({name:n,data:v})),true));
-  const cam=r=>catOf(r)==='摄像机';
-  const ioG=seqGroup(recs,days,r=>cam(r)?((r.inout==='室内'||r.inout==='室外')?r.inout:'未细分'):null);
-  charts.tio=echarts.init(document.getElementById('chart-t-io'));
-  charts.tio.setOption(lineOpt(days,[{name:'室内',data:ioG['室内']||[]},{name:'室外',data:ioG['室外']||[]},{name:'未细分',data:ioG['未细分']||[]}]));
-  const cmG=seqGroup(recs,days,r=>cam(r)?r.model:null);
-  const ctop=Object.entries(cmG).sort((a,b)=>sum(b[1])-sum(a[1])).slice(0,5);
-  charts.tcm=echarts.init(document.getElementById('chart-t-cm'));
-  charts.tcm.setOption(lineOpt(days,ctop.map(([n,v])=>({name:n,data:v})),true));
-  const ctG=seqGroup(recs,days,r=>cam(r)?((r.l1||'').split('；').filter(Boolean)):null);
-  const cttop=Object.entries(ctG).sort((a,b)=>sum(b[1])-sum(a[1])).slice(0,5);
-  charts.tct=echarts.init(document.getElementById('chart-t-ct'));
-  charts.tct.setOption(lineOpt(days,cttop.map(([n,v])=>({name:n,data:v})),true));
-  // 预警
-  const allSeries=Object.assign(
-    {总量:tot},
-    Object.fromEntries(Object.entries(chG).map(([k,v])=>['渠道·'+k,v])),
-    Object.fromEntries(Object.entries(cG).map(([k,v])=>['品类·'+k,v])),
-    Object.fromEntries(Object.entries(dmG).map(([k,v])=>['门铃型号·'+k,v])),
-    Object.fromEntries(Object.entries(cmG).map(([k,v])=>['摄像机型号·'+k,v]))
-  );
-  const alerts=alertScan(days,allSeries);
-  document.getElementById('t-kpi-al').textContent=alerts.length;
-  document.getElementById('trend-alerts').innerHTML=alerts.length?
-    alerts.slice(-40).reverse().map(a=>'<div class="aline '+(a.p>0?'up-bg':'down-bg')+'"><b>'+a.d+'</b> · '+esc(a.name)+' '+a.dir+'：'+a.b+' → '+a.a+'（<b>'+(a.p>0?'+':'')+a.p.toFixed(1)+'%</b>）</div>').join('')
-    :'<div style="color:#999;padding:8px 2px">近14日无触发预警（阈值 10%，最小量 3 条）</div>';
-  document.getElementById('alert-cnt').textContent='近14日 '+alerts.length+' 条（阈值10%）';
+  parts.push('<button class="crumb-clear" onclick="fbReset()">✕ 清空筛选</button>');
+  box.innerHTML=parts.join(' ');
 }
-function lineOpt(days,series,scroll,area){
-  const colors=['#00B050','#2BBD6E','#F39C12','#E74C3C','#3498db','#9b59b6','#7f8c8d','#e67e22'];
-  return {color:colors,tooltip:{trigger:'axis'},
-    legend:{type:scroll?'scroll':'plain',top:0,textStyle:{fontSize:11}},
-    grid:{left:40,right:20,top:scroll?48:32,bottom:26},
-    xAxis:{type:'category',data:days,axisLabel:{fontSize:10,interval:2}},
+
+/* ---- KPI ---- */
+function fbRenderKpis(){
+  const rlist = FB.recs.filter(r=>fbInPeriod(r));
+  const tot = rlist.length;
+  const cats = {'可视门铃':0,'摄像机':0,'记录仪':0};
+  rlist.forEach(r=>{cats[FB.catOf(r)]=(cats[FB.catOf(r)]||0)+1;});
+  const last = FB.days[FB.days.length-1];
+  const dLast = FB.recs.filter(r=>r.d===last).length;
+  const dPrev = FB.recs.filter(r=>r.d===FB.days[FB.days.length-2]).length;
+  const p = FB.pct(dLast,dPrev);
+  const rlistAll = FB.recs;
+  const l1c = {};
+  rlistAll.forEach(r=>{ if(fbInPeriod(r)){ (r.l1||'').split('；').forEach(x=>{if(x){l1c[x]=(l1c[x]||0)+1;}}); } });
+  const topL1 = Object.entries(l1c).sort((a,b)=>b[1]-a[1])[0];
+  const alerts = fbAlertsOf(fbS.gran).total;
+  const box=document.getElementById('fb-kpis');
+  box.innerHTML =
+    '<div class="kpi"><div class="v">'+tot.toLocaleString()+'</div><div class="l">'+FB.periodLabel(fbS.period)+' 反馈量</div><div class="s">猫眼已并入可视门铃</div></div>'+
+    '<div class="kpi"><div class="v">'+dLast+'</div><div class="l">最新单日（12/24）</div><div class="s">前一日 '+dPrev+' 条'+(p!==null?' · 环比 '+(p>0?'+':'')+p.toFixed(1)+'%':'')+'</div></div>'+
+    '<div class="kpi"><div class="v" style="color:#F39F12">'+alerts+'</div><div class="l">'+(fbS.gran==='day'?'日':fbS.gran==='week'?'周':'月')+'环比预警</div><div class="s">阈值 ≥10% 且量 ≥3 条</div></div>'+
+    '<div class="kpi"><div class="v" style="font-size:17px;padding-top:6px">'+(topL1?esc(topL1[0]):'—')+'</div><div class="l">时段内 TOP1 一级问题</div><div class="s">'+(topL1?topL1[1]+' 条':'')+'</div></div>';
+}
+
+function fbInPeriod(r){
+  return FB.periodDays(fbS.period).indexOf(r.d)>=0;
+}
+function fbInPeriodKeys(p){
+  return FB.periodDays(p);
+}
+
+/* ---- 趋势图（Layer A）---- */
+function fbAlertsOf(gran){
+  // 对当前粒度总量序列扫描预警
+  const a = FB.agg(FB.recs, gran, ()=>1);
+  const seq = a.seqs[1] || a.keys.map(()=>0);
+  const out=[];
+  a.keys.forEach((k,i)=>{
+    if(i===0)return;
+    const x=seq[i], y=seq[i-1];
+    if(y===0){ if(x>=AL_MIN) out.push({k, a:x, b:y, p:null, dir:'上涨'}); return; }
+    const p=(x-y)/y*100;
+    if(p>=AL_PCT*100 && Math.max(x,y)>=AL_MIN) out.push({k, a:x, b:y, p, dir:'上涨'});
+  });
+  return {total:out.length, list:out, seq, keys:a.keys};
+}
+function fbRenderTrend(){
+  const gran=fbS.gran;
+  const a = FB.agg(FB.recs, gran, ()=>1);
+  const seq = a.seqs[1] || a.keys.map(()=>0);
+  const al = fbAlertsOf(gran);
+  const alertKeys = new Set(al.list.map(x=>x.k));
+  const el=document.getElementById('chart-fb-total');
+  if(!fbCharts.total){ fbCharts.total=echarts.init(el); }
+  const colors=['#2BBD6E','#00B050'];
+  fbCharts.total.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},
+      formatter:ps=>{const p=ps[0];const k=p.name;
+        let extra='';
+        if(alertKeys.has(a.keys[p.dataIndex])) extra='<br><span style="color:#E74C3C;font-weight:600">⚠ 环比预警 +'+(al.list.find(x=>x.k===a.keys[p.dataIndex]).p||0).toFixed(1)+'%</span>';
+        return k+'：'+p.value+' 条'+extra;},},
+    grid:{left:50,right:24,top:26,bottom:gran==='day'?52:34},
+    xAxis:{type:'category',data:a.keys.map(k=>FB.keyName(gran,k)),
+      axisLabel:{fontSize:10,interval:gran==='day'?2:0,rotate:gran==='day'?0:0}},
     yAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
-    series:series.map(s=>({name:s.name,type:'line',data:s.data,smooth:true,symbolSize:5,
-      areaStyle:area?{opacity:0.1}:undefined}))};
+    series:[{type:'bar',data:a.keys.map((k,i)=>({
+        value:seq[i],
+        itemStyle:{color:alertKeys.has(k)?'#E74C3C':'#2BBD6E',borderRadius:[3,3,0,0]},
+        label:{show:gran!=='day',position:'top',fontSize:10,color:'#333'}
+      })),barMaxWidth:34,
+      markLine: gran==='day'?{silent:true,symbol:'none',lineStyle:{color:'#bbb',type:'dashed'},
+        data:[{yAxis:Math.round(FB.sum(seq)/seq.length*10)/10,label:{formatter:'均值 {c}',fontSize:9,color:'#999'}}]}:undefined}],
+    // 高亮当前聚焦时段
+    ...(fbS.period.kind!=='all'?{}:{})
+  },true);
+  fbCharts.total.off('click');
+  fbCharts.total.on('click',p=>{
+    const k=a.keys[p.dataIndex];
+    fbS.gran=gran; fbS.period={kind:gran==='day'?'day':gran==='week'?'week':'month'};
+    if(gran==='day')fbS.period.d=k; else if(gran==='week')fbS.period.w=k; else fbS.period.m=k;
+    fbS.focus=null;
+    fbRender();
+    document.getElementById('pg-fb').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  const notes={day:'按天',week:'按周',month:'按月'};
+  const gbtns={day:'日',week:'周',month:'月'};
+  document.getElementById('fb-trend-note').innerHTML =
+    ['day','week','month'].map(g=>'<span class="gbtn'+(gran===g?' on':'')+'" onclick="fbS.gran=\''+g+'\';fbS.period={kind:\'all\'};fbS.focus=null;fbRender()">'+gbtns[g]+'</span>').join(' ')
+    + ' · 当前：'+notes[gran]+' · <span style="color:#E74C3C">红柱=环比预警</span> · 点击柱子聚焦时段';
 }
-function barOptH(data){
-  return {tooltip:{},grid:{left:'42%',right:60,top:8,bottom:26},
+
+/* ---- 时段聚焦视图（Layer B）---- */
+function fbTypeKeyOf(lv){
+  return r=>lv===1?((r.l1||'').split('；').filter(Boolean)) : lv===2?((r.l2||'').split('；').filter(Boolean)) : (r.tags||[]);
+}
+function fbRenderFocus(){
+  const box=document.getElementById('fb-focus');
+  if(fbS.period.kind==='all'){
+    box.innerHTML='<div class="fb-empty">👆 点击下方趋势图的某一天 / 某一周 / 某一月柱子，进入该时段的问题 × 品类联动视图</div>';
+    return;
+  }
+  const pdays=new Set(FB.periodDays(fbS.period));
+  const rlist=FB.recs.filter(r=>pdays.has(r.d));
+  const parts=[];
+  parts.push('<div class="fb-focus-head">当前时段：<b>'+FB.periodLabel(fbS.period)+'</b> · 反馈 <b>'+rlist.length+'</b> 条'+(fbS.focus?'（已叠加筛选）':'')+'</div>');
+
+  const f=fbS.focus;
+  // ===== 无焦点：问题分布 + 品类分布（Layer B 主视图）=====
+  if(!f){
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">① 问题类型分布 <small>层级：'
+      +[1,2,3].map(l=>'<span class="gbtn'+(FB._lv===l?' on':'')+'" onclick="FB._lv='+l+';fbRender()">'+['一级','二级','三级'][l-1]+'</span>').join(' ')
+      +' · 点击柱子下钻该问题</small></div><div id="fb-chart-type" style="height:280px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">② 品类分布 <small>点击柱子下钻分型号</small></div><div id="fb-chart-cat" style="height:180px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">③ 品类 × 一级问题 交叉 <small>点击单元格钻取明细</small></div><div id="fb-chart-cross" style="height:260px"></div></div>');
+    box.innerHTML=parts.join('');
+    const lv=FB._lv||1;
+    // 问题分布
+    const keyFn=fbTypeKeyOf(lv);
+    const cnt={};
+    rlist.forEach(r=>{keyFn(r).forEach(k=>{cnt[k]=(cnt[k]||0)+1;});});
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,15);
+    FB._typeTopCache=top;
+    const c1=echarts.init(document.getElementById('fb-chart-type'));
+    c1.setOption(fbBarV(top,'问题类型（'+['一级','二级','三级'][lv-1]+'）· TOP15'));
+    c1.on('click',p=>{ fbS.focus={t:'type',lv:lv,v:p.name}; fbRender(); });
+    // 品类分布
+    const cc={};
+    rlist.forEach(r=>{const c=FB.catOf(r);cc[c]=(cc[c]||0)+1;});
+    const catArr=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
+    FB._catCache=catArr;
+    const c2=echarts.init(document.getElementById('fb-chart-cat'));
+    c2.setOption(fbBarV(catArr,'品类'));
+    c2.on('click',p=>{ fbS.focus={t:'cat',v:p.name}; fbRender(); });
+    // 交叉
+    const l1s=Object.entries((()=>{const o={};rlist.forEach(r=>{(r.l1||'').split('；').forEach(x=>{if(x)o[x]=(o[x]||0)+1;});});return o;})()).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+    const cats=catArr.map(x=>x[0]);
+    const mat=cats.map(c=>l1s.map(l=>rlist.filter(r=>FB.catOf(r)===c&&(r.l1||'').includes(l)).length));
+    const c3=echarts.init(document.getElementById('fb-chart-cross'));
+    c3.setOption({
+      tooltip:{position:'top',formatter:p=>cats[p.value[1]]+' × '+l1s[p.value[0]]+'：'+p.value[2]+' 条'},
+      grid:{left:90,top:40,bottom:56,right:30},
+      xAxis:{type:'category',data:l1s,axisLabel:{fontSize:10,interval:0,rotate:28}},
+      yAxis:{type:'category',data:cats,inverse:true,axisLabel:{fontSize:11}},
+      visualMap:{min:0,max:Math.max(10,...mat.flat()),calculable:false,orient:'horizontal',left:'center',bottom:0,
+        inRange:{color:['#F0F9F3','#8FD9AE','#2BBD6E','#008C40']},textStyle:{fontSize:10}},
+      series:[{type:'heatmap',data:(()=>{const arr=[];mat.forEach((row,ci)=>row.forEach((v,li)=>arr.push({value:[li,ci,v]})));return arr;})(),
+        label:{show:true,fontSize:10,color:'#333',formatter:p=>p.value[2]>0?p.value[2]:''},
+        itemStyle:{borderColor:'#fff',borderWidth:1}}]});
+    c3.on('click',p=>{ fbS.focus={t:'type',lv:1,v:l1s[p.value[0]]}; fbRender(); });
+    return;
+  }
+
+  // ===== 有焦点 =====
+  const inFocus = r => fbMatchFocus(r,f) && pdays.has(r.d);
+  const frlist = FB.recs.filter(inFocus);
+  parts.push('<div class="fb-focus-head" style="margin-top:6px">筛选命中：<b style="color:#E74C3C">'+frlist.length+'</b> 条</div>');
+
+  if(f.t==='cat'){
+    // 品类筛选：最新日分布 + 分型号分布；点型号 → 该型号时段趋势
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」最新日（12/24）问题分布 <small>一级 · 点击下钻</small></div><div id="fb-chart-fl" style="height:240px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」分型号反馈 <small>本时段 · 点击型号柱子看该型号趋势</small></div><div id="fb-chart-fm" style="height:280px"></div></div>');
+    box.innerHTML=parts.join('');
+    const lastDay=FB.days[FB.days.length-1];
+    const l1c={};
+    FB.recs.filter(r=>FB.catOf(r)===f.v&&r.d===lastDay).forEach(r=>{(r.l1||'').split('；').forEach(x=>{if(x)l1c[x]=(l1c[x]||0)+1;});});
+    const c1=echarts.init(document.getElementById('fb-chart-fl'));
+    c1.setOption(fbBarV(Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12),'一级问题'));
+    c1.on('click',p=>{ fbS.focus={t:'type',lv:1,v:p.name}; fbRender(); });
+    // 分型号（含猫眼型号归并后仍显示原名，归属可视门铃）
+    const mc={};
+    frlist.forEach(r=>{const m=r.model||'未注明型号';mc[m]=(mc[m]||0)+1;});
+    const c2=echarts.init(document.getElementById('fb-chart-fm'));
+    c2.setOption(fbBarV(Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,15),'型号 TOP15'));
+    c2.on('click',p=>{ fbS.focus={t:'model',cat:f.v,v:p.name}; fbRender(); });
+    return;
+  }
+  if(f.t==='model'){
+    // 型号筛选：该型号最新日问题分布 + 该型号按日/周/月分布
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」最新日（12/24）问题分布 <small>一级</small></div><div id="fb-chart-mfl" style="height:220px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」反馈趋势 <small>'
+      +['day','week','month'].map(g=>'<span class="gbtn'+((FB._mgran||'day')===g?' on':'')+'" onclick="FB._mgran=\''+g+'\';fbRender()">'+['按日','按周','按月'][['day','week','month'].indexOf(g)]+'</span>').join(' ')
+      +' · <span class="mut">虚线=当前聚焦时段</span></small></div><div id="fb-chart-mtr" style="height:240px"></div></div>');
+    box.innerHTML=parts.join('');
+    const lastDay=FB.days[FB.days.length-1];
+    const l1c={};
+    FB.recs.filter(r=>(r.model||'未注明型号')===f.v&&r.d===lastDay).forEach(r=>{(r.l1||'').split('；').forEach(x=>{if(x)l1c[x]=(l1c[x]||0)+1;});});
+    const c1=echarts.init(document.getElementById('fb-chart-mfl'));
+    c1.setOption(fbBarV(Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,10),'一级问题'));
+    const gran=FB._mgran||'day';
+    const a=FB.agg(FB.recs, gran, r=>(r.model||'未注明型号')===f.v?1:null);
+    const seq=a.seqs[1]||a.keys.map(()=>0);
+    const c2=echarts.init(document.getElementById('fb-chart-mtr'));
+    const markIdx=new Set(FB.periodDays(fbS.period).map(d=>gran==='day'?d:gran==='week'?FB.weekOf[d]:FB.monthOf[d]));
+    c2.setOption({
+      tooltip:{trigger:'axis'},
+      grid:{left:44,right:20,top:26,bottom:gran==='day'?50:32},
+      xAxis:{type:'category',data:a.keys.map(k=>FB.keyName(gran,k)),axisLabel:{fontSize:10,interval:gran==='day'?2:0}},
+      yAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
+      series:[{type:'line',data:seq,smooth:true,symbolSize:5,
+        itemStyle:{color:'#00B050'},areaStyle:{opacity:0.12},
+        markArea:gran==='day'?{silent:true,itemStyle:{color:'rgba(243,159,18,0.12)'},
+          data:[[{xAxis:FB.keyName(gran,FB.periodDays(fbS.period)[0])},{xAxis:FB.keyName(gran,FB.periodDays(fbS.period).slice(-1)[0])}]]}:undefined}]
+    },true);
+    return;
+  }
+  if(f.t==='type'){
+    // 问题筛选：该层级最新日分布（同层级兄弟）+ 该问题按日/周/月分布
+    const lvName=['一级','二级','三级'][f.lv-1];
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」（'+lvName+'）反馈趋势 <small>'
+      +['day','week','month'].map(g=>'<span class="gbtn'+((FB._tgran||'day')===g?' on':'')+'" onclick="FB._tgran=\''+g+'\';fbRender()">'+['按日','按周','按月'][['day','week','month'].indexOf(g)]+'</span>').join(' ')
+      +' · 红点=环比预警</small></div><div id="fb-chart-ttr" style="height:240px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">最新日（12/24）'+lvName+'问题分布 <small>全品类 · 点击柱子切换问题</small></div><div id="fb-chart-tfl" style="height:260px"></div></div>');
+    box.innerHTML=parts.join('');
+    const keyFn=fbTypeKeyOf(f.lv);
+    const gran=FB._tgran||'day';
+    const a=FB.agg(FB.recs, gran, keyFn);
+    const seq=a.seqs[f.v]||a.keys.map(()=>0);
+    // 预警点
+    const alertPoints=[];
+    a.keys.forEach((k,i)=>{ if(i===0)return; const x=seq[i],y=seq[i-1];
+      if(y>0&&(x-y)/y*100>=AL_PCT*100&&Math.max(x,y)>=AL_MIN) alertPoints.push(i);
+      else if(y===0&&x>=AL_MIN) alertPoints.push(i); });
+    const c1=echarts.init(document.getElementById('fb-chart-ttr'));
+    c1.setOption({
+      tooltip:{trigger:'axis'},
+      grid:{left:44,right:20,top:26,bottom:gran==='day'?50:32},
+      xAxis:{type:'category',data:a.keys.map(k=>FB.keyName(gran,k)),axisLabel:{fontSize:10,interval:gran==='day'?2:0}},
+      yAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
+      series:[{type:'line',name:esc(f.v),data:seq.map((v,i)=>({
+          value:v, symbolSize:alertPoints.includes(i)?9:5,
+          itemStyle:{color:alertPoints.includes(i)?'#E74C3C':'#00B050',borderColor:'#fff',borderWidth:1}
+        })),smooth:true,
+        markArea:fbS.period.kind!=='all'&&gran==='day'?{silent:true,itemStyle:{color:'rgba(243,159,18,0.12)'},
+          data:[[{xAxis:FB.keyName('day',FB.periodDays(fbS.period)[0])},{xAxis:FB.keyName('day',FB.periodDays(fbS.period).slice(-1)[0])}]]}:undefined}]
+    },true);
+    // 最新日同层级分布
+    const lastDay=FB.days[FB.days.length-1];
+    const cnt={};
+    FB.recs.filter(r=>r.d===lastDay).forEach(r=>{keyFn(r).forEach(k=>{cnt[k]=(cnt[k]||0)+1;});});
+    const c2=echarts.init(document.getElementById('fb-chart-tfl'));
+    c2.setOption(fbBarV(Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,15),lvName+'问题 TOP15'));
+    c2.on('click',p=>{ fbS.focus={t:'type',lv:f.lv,v:p.name}; fbRender(); });
+    return;
+  }
+}
+
+function fbMatchFocus(r,f){
+  if(f.t==='cat') return FB.catOf(r)===f.v;
+  if(f.t==='model') return (r.model||'未注明型号')===f.v;
+  if(f.t==='type'){
+    const ks=fbTypeKeyOf(f.lv)(r);
+    return ks.indexOf(f.v)>=0;
+  }
+  return true;
+}
+
+/* ---- 通用竖向柱状图 ---- */
+function fbBarV(arr,title){
+  return {
+    tooltip:{},
+    grid:{left:130,right:50,top:14,bottom:34},
     xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
-    yAxis:{type:'category',inverse:true,data:data.map(x=>x[0]),axisLabel:{fontSize:11}},
-    series:[{type:'bar',data:data.map(x=>x[1]),barWidth:16,
-      itemStyle:{color:'#00B050',borderRadius:[0,3,3,0]},
+    yAxis:{type:'category',inverse:true,data:arr.map(x=>x[0]),axisLabel:{fontSize:11,width:125,overflow:'truncate'}},
+    series:[{type:'bar',data:arr.map(x=>x[1]),barWidth:15,
+      itemStyle:{color:'#2BBD6E',borderRadius:[0,3,3,0]},
       label:{show:true,position:'right',fontSize:11,color:'#333'}}]};
 }
-document.querySelectorAll('.side nav a').forEach(a=>{
-  if(a.dataset.p==='trend') a.addEventListener('click',()=>setTimeout(()=>{renderTrend();Object.values(window.charts||{}).forEach(c=>{try{c.resize()}catch(e){}});},60));
-});
-window.addEventListener('resize',()=>Object.values(window.charts||{}).forEach(c=>{try{c.resize()}catch(e){}}));
+
+/* 初始化 */
+FB._lv=1;
+FB._tgran='day'; FB._mgran='day';
+fbRender();
 
 </script>
+
+
 <style>
-.aline{padding:5px 10px;border-radius:6px;margin:4px 0;font-size:12.5px;background:#fff}
-.up-bg{background:#fdecec;border-left:3px solid #E74C3C}
-.down-bg{background:#fef6e7;border-left:3px solid #F39C12}
-.up{color:#E74C3C}.down{color:#F39C12}
-.kpi.neg .kv{color:#E74C3C}
-#t-huanbi table{width:100%;border-collapse:collapse;font-size:12.5px}
-#t-huanbi th,#t-huanbi td{padding:6px 8px;border-bottom:1px solid #eef2ef;text-align:center}
-#t-huanbi th{background:#f4f8f5;font-weight:600}
-#pg-trend .tips{color:#666}
+/* ===== v6 反馈看板 ===== */
+.fb-crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px}
+.crumb-item{background:#E8F5EE;color:#0B7A3E;border-radius:12px;padding:4px 13px;cursor:pointer;font-weight:600}
+.crumb-item.on{background:#2BBD6E;color:#fff}
+.crumb-item:hover{opacity:.85}
+.crumb-sep{color:#9aa8a1}
+.crumb-clear{margin-left:auto;border:1px solid #D5DDD9;background:#fff;color:#666;border-radius:12px;padding:4px 12px;font-size:12px;cursor:pointer}
+.crumb-clear:hover{border-color:#E74C3C;color:#E74C3C}
+.gbtn{display:inline-block;border:1px solid #D5DDD9;background:#fff;border-radius:6px;padding:2px 12px;margin:0 2px;cursor:pointer;font-size:12px;color:#555}
+.gbtn.on{background:#2BBD6E;color:#fff;border-color:#2BBD6E;font-weight:600}
+.fb-sec{margin-bottom:6px}
+.fb-sec-t{font-size:13px;font-weight:600;margin:10px 0 6px;color:#333}
+.fb-sec-t small{font-weight:400;color:#999;font-size:11px;margin-left:8px}
+.fb-focus-head{font-size:13px;margin-bottom:4px;color:#444}
+.fb-empty{color:#999;font-size:13px;padding:26px 8px;text-align:center;background:#FAFBFA;border-radius:8px;border:1px dashed #D5DDD9}
+#pg-fb .tips{color:#666}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
 </style>
 </body>
 </html>
