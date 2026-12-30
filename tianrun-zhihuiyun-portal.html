@@ -137,7 +137,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
   </div>
 
   <div class="page" id="pg-line">
-    <div class="sum">品类与产品：品类筛选 + 最新日问题分布 + 型号分布；点击型号柱子查看该型号按日/按周/按月趋势。同类目不同空格写法已归一（如「6 Pro全景版」=「6Pro全景版」）。</div>
+    <div class="sum">品类与产品：品类筛选 + 最新日问题分布 + 型号分布；点击型号柱子查看该型号按日/按周/按月趋势。型号名以源头写法为准（空格差异视为不同型号）。</div>
     <div class="card">
       <h2>品类筛选</h2>
       <div class="filters">
@@ -145,10 +145,10 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
         <span class="cnt" id="lp-note"></span>
       </div>
     </div>
-    <div class="card"><h2>最新一日问题分布（12/24）<small>一级 · 当前品类</small></h2>
+    <div class="card"><h2>最新一日问题分布<small>一级 · 当前品类 · <span id="lp-dist-note"></span></small></h2>
       <div id="lp-chart-dist" style="height:320px"></div>
     </div>
-    <div class="card"><h2>型号分布<small>点击型号柱子 → 查看该型号按日/按周/按月趋势 · 型号名已去前缀</small></h2>
+    <div class="card"><h2>型号分布<small>点击型号柱子 → 查看该型号按日/按周/按月趋势 · 型号名已去前缀 · <span id="lp-model-note"></span></small></h2>
       <div id="lp-chart-model" style="height:460px"></div>
     </div>
     <div class="card" id="lp-tr-card" style="display:none">
@@ -420,15 +420,16 @@ const FB = (function(){
   // ---- v7: 型号名去前缀（显示名）----
   const CAM_PRE=['360智能摄像机','360云台摄像机','360电池摄像机','360炫视云台摄像机','360摄像机'];
   function stripM(m){
+    // v7.3.1 燕玲拍板：空格差异=不同型号（如「门铃6 Pro全景版」≠「门铃6Pro全景版」），不归一
     m=String(m==null?'':m).replace(/\s+/g,' ').trim();
     if(!m) return '未注明型号';
     if(m==='未注明型号') return m;
-    if(m.indexOf('智能猫眼')>=0) return m.replace(/360智能猫眼/g,'猫眼').replace(/360/g,'猫眼').replace(/\s+/g,'');
-    if(m.indexOf('可视门铃')>=0) return m.replace(/360可视门铃/g,'门铃').replace(/\s+/g,'');
+    if(m.indexOf('智能猫眼')>=0) return m.replace(/360智能猫眼/g,'猫眼').replace(/360/g,'猫眼').trim();
+    if(m.indexOf('可视门铃')>=0) return m.replace(/360可视门铃/g,'门铃').trim();
     const m2=m.replace(/^360\s*门铃/,'门铃');
-    if(m2!==m) return m2.replace(/\s+/g,'');
-    for(const p of CAM_PRE){ if(m.indexOf(p)===0){ const t=m.slice(p.length).trim()||m; return t.replace(/\s+/g,''); } }
-    return m.replace(/\s+/g,'');
+    if(m2!==m) return m2.trim();
+    for(const p of CAM_PRE){ if(m.indexOf(p)===0) return m.slice(p.length).trim()||m; }
+    return m;
   }
   // ---- 猫眼并入可视门铃 ----
   function catOf(r){
@@ -685,7 +686,7 @@ function fbRenderFocus(){
     FB._catCache=catArr;
     parts.push('<div class="fb-sec"><div class="fb-sec-t">① 问题类型分布 <small>层级：'
       +[1,2,3].map(l=>'<span class="gbtn'+(FB._lv===l?' on':'')+'" onclick="FB._lv='+l+';fbRender()">'+['一级','二级','三级'][l-1]+'</span>').join(' ')
-      +' · 点击柱子下钻该问题</small></div><div id="fb-chart-type" style="height:'+fbBarH(top.length,280)+'"></div></div>');
+      +' · 仅展示TOP15 · 点击柱子下钻该问题</small></div><div id="fb-chart-type" style="height:'+fbBarH(top.length,280)+'"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">② 品类分布 <small>点击柱子下钻分型号</small></div><div id="fb-chart-cat" style="height:'+fbBarH(catArr.length,180)+'"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">③ 品类 × 一级问题 交叉 <small>点击单元格钻取明细</small></div><div id="fb-chart-cross" style="height:260px"></div></div>');
     box.innerHTML=parts.join('');
@@ -729,7 +730,7 @@ function fbRenderFocus(){
     frl.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
     const mcTop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,15);
     // 该品类该问题的分型号 + 本时段反馈趋势（粒度跟随下探）
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.cat)+'」×「'+esc(f.l1)+'」命中 <b style="color:#E74C3C">'+frl.length+'</b> 条 · 分型号分布 <small>仅该品类 · 仅该问题</small></div><div id="fb-chart-ctm" style="height:'+fbBarH(mcTop.length,240)+'"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.cat)+'」×「'+esc(f.l1)+'」命中 <b style="color:#E74C3C">'+frl.length+'</b> 条 · 分型号分布 <small>仅该品类 · 仅该问题 · 仅展示TOP15</small></div><div id="fb-chart-ctm" style="height:'+fbBarH(mcTop.length,240)+'"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.cat)+'」×「'+esc(f.l1)+'」命中 <b style="color:#E74C3C">'+frl.length+'</b> 条 · 反馈趋势 <small>按'+fbDrillGranName()+' · 粒度跟随下探时段 · 仅该品类 · 仅该问题</small></div><div id="fb-chart-ctt" style="height:240px"></div></div>');
     box.innerHTML=parts.join('');
     const c1=echarts.init(document.getElementById('fb-chart-ctm'));
@@ -768,8 +769,8 @@ function fbRenderFocus(){
     const mc={};
     frlist.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
     const mcTop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,15);
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>一级 · 点击下钻品类×问题</small></div><div id="fb-chart-fl" style="height:'+fbBarH(l1Top.length,240)+'"></div></div>');
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」分型号反馈 <small>本时段 · 点击型号柱子看该型号趋势</small></div><div id="fb-chart-fm" style="height:'+fbBarH(mcTop.length,280)+'"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>一级 · 仅展示TOP12 · 点击下钻品类×问题</small></div><div id="fb-chart-fl" style="height:'+fbBarH(l1Top.length,240)+'"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」分型号反馈 <small>本时段 · 仅展示TOP15 · 点击型号柱子看该型号趋势</small></div><div id="fb-chart-fm" style="height:'+fbBarH(mcTop.length,280)+'"></div></div>');
     box.innerHTML=parts.join('');
     const c1=echarts.init(document.getElementById('fb-chart-fl'));
     c1.setOption(fbBarV(l1Top,'一级问题'));
@@ -782,7 +783,7 @@ function fbRenderFocus(){
   }
   if(f.t==='model'){
     // 型号筛选：该型号最新日问题分布 + 该型号按日/周/月分布
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>一级</small></div><div id="fb-chart-mfl" style="height:220px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>一级 · 仅展示TOP10</small></div><div id="fb-chart-mfl" style="height:220px"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」反馈趋势 <small>按'+fbDrillGranName()+' · <span class="mut">粒度已跟随下探时段（'+FB.periodLabel(fbS.period)+'）</span></small></div><div id="fb-chart-mtr" style="height:240px"></div></div>');
     box.innerHTML=parts.join('');
     const l1c={};
@@ -812,7 +813,7 @@ function fbRenderFocus(){
     const lvName=['一级','二级','三级'][f.lv-1];
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」（'+lvName+'）反馈趋势 <small>按'+fbDrillGranName()+' · 粒度跟随下探时段 · 红点=环比预警</small></div><div id="fb-chart-ttr" style="height:240px"></div></div>');
     const keyFn=fbTypeKeyOf(f.lv);
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">本时段'+lvName+'问题分布 <small>全品类 · 点击柱子切换问题</small></div><div id="fb-chart-tfl" style="height:260px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">本时段'+lvName+'问题分布 <small>全品类 · 仅展示TOP15 · 点击柱子切换问题</small></div><div id="fb-chart-tfl" style="height:260px"></div></div>');
     box.innerHTML=parts.join('');
     const gran=fbDrillGran();
     const rlT=FB.recs.filter(r=>!fbS.range||fbS.range.has(r.d));
@@ -1055,6 +1056,7 @@ const LP = (function(){
     const l1c={};
     dayRecs.forEach(r=>{(r.l1||'').split('；').forEach(x=>{if(x)l1c[x]=(l1c[x]||0)+1;});});
     const top=Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12);
+    document.getElementById('lp-dist-note').textContent='仅展示TOP12';
     if(!charts.lpDist) charts.lpDist=echarts.init(document.getElementById('lp-chart-dist'));
     charts.lpDist.setOption({
       tooltip:{formatter:p=>p.name+'：'+p.value+' 条（最新日 '+FB.fmtD(lastDay)+(st.cat?' · '+st.cat:'')+'）'},
@@ -1067,6 +1069,7 @@ const LP = (function(){
     const mc={};
     fr.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
     const mtop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,20);
+    document.getElementById('lp-model-note').textContent='仅展示TOP20';
     document.getElementById('lp-note').textContent='最新日（'+FB.fmtD(lastDay)+'）命中 '+dayRecs.length+' 条 · 全时段命中 '+fr.length+' 条 · 型号显示名已去前缀 · 趋势范围：'+fbSliceLabel();
     if(!charts.lpModel) charts.lpModel=echarts.init(document.getElementById('lp-chart-model'));
     charts.lpModel.setOption({
