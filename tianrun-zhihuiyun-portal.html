@@ -122,7 +122,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
   </div>
 
   <div class="page" id="pg-tag">
-    <div class="sum">问题分布：页面级一级/二级/三级联动筛选，展示最新一日问题分布；点击某问题柱子，查看该问题按日/按周/按月趋势。多问题标签以「；」拆分计次。未打标反馈（无一级标签）与「其他/无法归类」不在问题分布图中展示。</div>
+    <div class="sum">问题分布：页面级一级/二级/三级联动筛选，展示最近1周问题分布（vs 上一周环比，涨红跌绿，与反馈洞察看板口径一致）；点击某问题柱子，查看该问题按日/按周/按月趋势。多问题标签以「；」拆分计次。未打标反馈（无一级标签）与「其他/无法归类」不在问题分布图中展示。</div>
     <div class="card">
       <h2>问题筛选</h2>
       <div class="filters">
@@ -144,7 +144,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
   </div>
 
   <div class="page" id="pg-line">
-    <div class="sum">品类与产品：品类筛选 + 最新日问题分布 + 型号分布；点击型号柱子查看该型号按日/按周/按月趋势。型号名以源头写法为准（空格差异视为不同型号）。</div>
+    <div class="sum">品类与产品：品类筛选 + 最近1周问题分布 + 型号分布（vs 上一周环比，涨红跌绿，与反馈洞察看板口径一致）；点击型号柱子查看该型号按日/按周/按月趋势。型号名以源头写法为准（空格差异视为不同型号）。</div>
     <div class="card">
       <h2>品类筛选</h2>
       <div class="filters">
@@ -152,7 +152,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
         <span class="cnt" id="lp-note"></span>
       </div>
     </div>
-    <div class="card"><h2>最新一日问题分布<small>一级 · 当前品类 · <span id="lp-dist-note"></span></small></h2>
+    <div class="card"><h2>最近1周问题分布<small>一级 · 当前品类 · <span id="lp-dist-note"></span></small></h2>
       <div id="lp-chart-dist" style="height:320px"></div>
     </div>
     <div class="card"><h2>型号分布<small>点击型号柱子 → 查看该型号按日/按周/按月趋势 · 型号名已去前缀 · <span id="lp-model-note"></span></small></h2>
@@ -423,6 +423,9 @@ const FB = (function(){
   // 周显示名：起始~结束
   const weekName = w => { const dd=weekDays[w]; return dd.length>1 ? dd[0].slice(5)+'~'+dd[dd.length-1].slice(5) : dd[0].slice(5); };
   const fmtD = d => d.slice(5).replace('-','/');
+  // v7.4.1: 最近1周 / 上一周（与 KPI 卡口径一致，跨页统一）
+  const lastWeekDays = () => new Set(days.slice(Math.max(0,days.length-7)));
+  const prevWeekDays = () => new Set(days.slice(Math.max(0,days.length-14),Math.max(0,days.length-7)));
 
   // ---- v7: 型号名去前缀（显示名）----
   const CAM_PRE=['360智能摄像机','360云台摄像机','360电池摄像机','360炫视云台摄像机','360摄像机'];
@@ -472,7 +475,7 @@ const FB = (function(){
   const periodKeyOf = gran => p => p.kind==='all'?null:p.kind==='day'?(gran==='day'?p.d:null):p.kind==='week'?(gran==='day'||gran==='week'?p.w:null):(gran==='month'?p.m:null);
 
   return {days,recs,dayIdx,sum,pct,weekOf,weekList,weekDays,monthOf,monthList,monthDays,
-          weekName,monthName,fmtD,catOf,agg,keysOf,keyName,periodDays,periodLabel,periodKeyOf,stripM};
+          weekName,monthName,fmtD,catOf,agg,keysOf,keyName,periodDays,periodLabel,periodKeyOf,stripM,lastWeekDays,prevWeekDays};
 })();
 
 /* ---- 状态 ---- */
@@ -1020,24 +1023,28 @@ const QQ = (function(){
     if(!lb) return;
     lb.innerHTML=['一级','二级','三级'].map((n,i)=>'<span class="gbtn'+(st.lv===i+1?' on':'')+'" onclick="QQ.setLv('+(i+1)+')">'+n+'</span>').join(' ')
       +' <span style="color:#999;font-size:11.5px;margin-left:6px">点击柱子查看该问题按'+fbGranName()+'趋势</span>';
-    document.getElementById('qq-lv-note').textContent='当前层级：'+['一级','二级','三级'][st.lv-1]+' · 最新一日：'+FB.fmtD(lastDay)+' · 趋势范围：'+fbSliceLabel();
+    document.getElementById('qq-lv-note').textContent='当前层级：'+['一级','二级','三级'][st.lv-1]+' · 分布口径：最近1周 vs 上一周（环比） · 趋势范围：'+fbSliceLabel();
     const fr=filteredRecs();
-    const dayRecs=fr.filter(r=>r.d===lastDay);
+    // v7.4.1: 分布口径与看板一致=最近1周（原最新日），环比=vs上一周，涨红跌绿
+    const wkDays=FB.lastWeekDays(), pwDays=FB.prevWeekDays();
+    const wkRecs=fr.filter(r=>wkDays.has(r.d)), pwRecs=fr.filter(r=>pwDays.has(r.d));
     const keyFn=keyFnOf(st.lv);
-    const cnt={};
-    dayRecs.forEach(r=>{keyFn(r).forEach(k=>{cnt[k]=(cnt[k]||0)+1;});});
+    const cnt={}, pCnt={};
+    wkRecs.forEach(r=>{keyFn(r).forEach(k=>{cnt[k]=(cnt[k]||0)+1;});});
+    pwRecs.forEach(r=>{keyFn(r).forEach(k=>{pCnt[k]=(pCnt[k]||0)+1;});});
     const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,20);
-    document.getElementById('qq-cnt').textContent='筛选命中 '+fr.length+' / '+FB.recs.length+' 条 · 最新日（'+FB.fmtD(lastDay)+'）命中 '+dayRecs.length+' 条';
+    document.getElementById('qq-cnt').textContent='筛选命中 '+fr.length+' / '+FB.recs.length+' 条 · 最近1周（'+FB.fmtD(FB.days[Math.max(0,FB.days.length-7)])+' ~ '+FB.fmtD(lastDay)+'）命中 '+wkRecs.length+' 条';
     const el=document.getElementById('qq-chart-dist');
     if(!charts.qqDist) charts.qqDist=echarts.init(el);
     charts.qqDist.setOption({
-      tooltip:{formatter:p=>p.name+'：'+p.value+' 条（最新日 '+FB.fmtD(lastDay)+(st.l1||st.l2||st.l3?' · 叠加筛选':'')+'）'},
-      grid:{left:150,right:90,top:14,bottom:34},
+      tooltip:{formatter:p=>{const q=pCnt[p.name]||0;const d=q>0?(p.value-q)/q*100:null;return p.name+'：'+p.value+' 条 · 上周 '+q+' 条'+(d!==null?' · 环比 '+(d>=0?'+':'')+d.toFixed(1)+'%':'（新增）')+(st.l1||st.l2||st.l3?' · 叠加筛选':'');}},
+      grid:{left:150,right:110,top:14,bottom:34},
       xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
       yAxis:{type:'category',inverse:true,data:top.map(x=>x[0]),axisLabel:{fontSize:11,width:145,overflow:'truncate'}},
-      series:[{type:'bar',data:top.map(x=>x[1]),barMaxWidth:16,
-        itemStyle:{color:'#2BBD6E',borderRadius:[0,3,3,0]},
-        label:{show:true,position:'right',fontSize:11,color:'#333',formatter:p=>p.value+' · '+(dayRecs.length?(p.value/dayRecs.length*100).toFixed(1):0)+'%'}}]
+      series:[{type:'bar',data:top.map(x=>{const q=pCnt[x[0]]||0,d=q>0?(x[1]-q)/q*100:null;
+        return {value:x[1],itemStyle:{color:(d!==null&&d>=0)?'#E74C3C':'#2BBD6E',borderRadius:[0,3,3,0]}};}),barMaxWidth:16,
+        label:{show:true,position:'right',fontSize:11,color:'#333',formatter:p=>{const q=pCnt[p.name]||0;const d=q>0?(p.value-q)/q*100:null;
+          return p.value+' · '+(wkRecs.length?(p.value/wkRecs.length*100).toFixed(1):0)+'%'+(d!==null?' · 环比'+(d>=0?'+':'')+d.toFixed(0)+'%':' · 新增');}}}]
     },true);
     charts.qqDist.off('click');
     charts.qqDist.on('click',p=>{ st.sel=p.name; renderTrend(); });
@@ -1085,33 +1092,41 @@ const LP = (function(){
     s.onchange=e=>{st.cat=e.target.value;st.sel=null;render();};
     const lastDay=FB.days[FB.days.length-1];
     const fr=catRecs();
-    const dayRecs=fr.filter(r=>r.d===lastDay);
-    const l1c={};
-    dayRecs.forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
+    // v7.4.1: 与看板口径一致=最近1周 vs 上一周（环比涨红跌绿），原最新日口径废弃
+    const wkDays=FB.lastWeekDays(), pwDays=FB.prevWeekDays();
+    const wkRecs=fr.filter(r=>wkDays.has(r.d)), pwRecs=fr.filter(r=>pwDays.has(r.d));
+    const l1c={}, pL1c={};
+    wkRecs.forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
+    pwRecs.forEach(r=>{fbL1Keys(r).forEach(x=>{pL1c[x]=(pL1c[x]||0)+1;});});
     const top=Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12);
     document.getElementById('lp-dist-note').textContent='仅展示TOP12';
     if(!charts.lpDist) charts.lpDist=echarts.init(document.getElementById('lp-chart-dist'));
     charts.lpDist.setOption({
-      tooltip:{formatter:p=>p.name+'：'+p.value+' 条（最新日 '+FB.fmtD(lastDay)+(st.cat?' · '+st.cat:'')+'）'},
-      grid:{left:150,right:70,top:14,bottom:34},
+      tooltip:{formatter:p=>{const q=pL1c[p.name]||0;const d=q>0?(p.value-q)/q*100:null;return p.name+'：'+p.value+' 条 · 上周 '+q+' 条'+(d!==null?' · 环比 '+(d>=0?'+':'')+d.toFixed(1)+'%':'（新增）')+(st.cat?' · '+st.cat:'');}},
+      grid:{left:150,right:110,top:14,bottom:34},
       xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
       yAxis:{type:'category',inverse:true,data:top.map(x=>x[0]),axisLabel:{fontSize:11,width:145,overflow:'truncate'}},
-      series:[{type:'bar',data:top.map(x=>x[1]),barMaxWidth:16,itemStyle:{color:'#F39F12',borderRadius:[0,3,3,0]},
-        label:{show:true,position:'right',fontSize:11,color:'#333'}}]
+      series:[{type:'bar',data:top.map(x=>{const q=pL1c[x[0]]||0,d=q>0?(x[1]-q)/q*100:null;
+        return {value:x[1],itemStyle:{color:(d!==null&&d>=0)?'#E74C3C':'#2BBD6E',borderRadius:[0,3,3,0]}};}),barMaxWidth:16,
+        label:{show:true,position:'right',fontSize:11,color:'#333',formatter:p=>{const q=pL1c[p.name]||0;const d=q>0?(p.value-q)/q*100:null;
+          return p.value+' · '+(wkRecs.length?(p.value/wkRecs.length*100).toFixed(1):0)+'%'+(d!==null?' · 环比'+(d>=0?'+':'')+d.toFixed(0)+'%':' · 新增');}}}]
     },true);
-    const mc={};
-    fr.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
+    const mc={}, pmc={};
+    wkRecs.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
+    pwRecs.forEach(r=>{const m=FB.stripM(r.model);pmc[m]=(pmc[m]||0)+1;});
     const mtop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,20);
     document.getElementById('lp-model-note').textContent='仅展示TOP20';
-    document.getElementById('lp-note').textContent='最新日（'+FB.fmtD(lastDay)+'）命中 '+dayRecs.length+' 条 · 全时段命中 '+fr.length+' 条 · 型号显示名已去前缀 · 趋势范围：'+fbSliceLabel();
+    document.getElementById('lp-note').textContent='最近1周（'+FB.fmtD(FB.days[Math.max(0,FB.days.length-7)])+' ~ '+FB.fmtD(lastDay)+'）命中 '+wkRecs.length+' 条 · 上周 '+pwRecs.length+' 条 · 全时段命中 '+fr.length+' 条 · 型号显示名已去前缀 · 趋势范围：'+fbSliceLabel();
     if(!charts.lpModel) charts.lpModel=echarts.init(document.getElementById('lp-chart-model'));
     charts.lpModel.setOption({
-      tooltip:{formatter:p=>p.name+'：'+p.value+' 条（点击查看该型号趋势）'},
-      grid:{left:170,right:90,top:14,bottom:34},
+      tooltip:{formatter:p=>{const q=pmc[p.name]||0;const d=q>0?(p.value-q)/q*100:null;return p.name+'：'+p.value+' 条 · 上周 '+q+' 条'+(d!==null?' · 环比 '+(d>=0?'+':'')+d.toFixed(1)+'%':'（新增）')+'（点击查看该型号趋势）';}},
+      grid:{left:170,right:110,top:14,bottom:34},
       xAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
       yAxis:{type:'category',inverse:true,data:mtop.map(x=>x[0]),axisLabel:{fontSize:11,width:165,overflow:'truncate'}},
-      series:[{type:'bar',data:mtop.map(x=>x[1]),barMaxWidth:16,itemStyle:{color:'#2BBD6E',borderRadius:[0,3,3,0]},
-        label:{show:true,position:'right',fontSize:11,color:'#333',formatter:p=>p.value+' · '+(fr.length?(p.value/fr.length*100).toFixed(1):0)+'%'}}]
+      series:[{type:'bar',data:mtop.map(x=>{const q=pmc[x[0]]||0,d=q>0?(x[1]-q)/q*100:null;
+        return {value:x[1],itemStyle:{color:(d!==null&&d>=0)?'#E74C3C':'#2BBD6E',borderRadius:[0,3,3,0]}};}),barMaxWidth:16,
+        label:{show:true,position:'right',fontSize:11,color:'#333',formatter:p=>{const q=pmc[p.name]||0;const d=q>0?(p.value-q)/q*100:null;
+          return p.value+' · '+(wkRecs.length?(p.value/wkRecs.length*100).toFixed(1):0)+'%'+(d!==null?' · 环比'+(d>=0?'+':'')+d.toFixed(0)+'%':' · 新增');}}}]
     },true);
     charts.lpModel.off('click');
     charts.lpModel.on('click',p=>{ st.sel=p.name; renderTrend(); });
