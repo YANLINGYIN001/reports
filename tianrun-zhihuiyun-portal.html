@@ -28,11 +28,18 @@ h1{font-size:21px;margin-bottom:4px;}
 .page{display:none;}
 .page.on{display:block;}
 .sum{background:#E8F5EE;border-left:4px solid var(--g);padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:16px;line-height:1.7;}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px;}
 .kpi{background:var(--card);border-radius:10px;padding:16px 16px 13px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid var(--g2);}
 .kpi .v{font-size:30px;font-weight:700;color:var(--red);font-family:Arial;}
 .kpi .l{font-size:12.5px;color:var(--dg);margin-top:3px;font-weight:600;}
 .kpi .s{font-size:11px;color:var(--lg);margin-top:2px;}
+.kpi .rows{margin-top:6px;}
+.kpi .row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:1px dashed #eee;font-size:12px;}
+.kpi .row:last-child{border-bottom:none;}
+.kpi .row .nm{color:#333;font-weight:600;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.kpi .row .st{color:#666;font-size:11px;white-space:nowrap;}
+.kpi .row .st b{font-family:Arial;}
+.up{color:#E74C3C;} .dn{color:#008C40;}
 .card{background:var(--card);border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:18px;}
 .card h2{font-size:15.5px;margin-bottom:12px;}
 .card h2 small{font-weight:400;color:var(--lg);font-size:11.5px;margin-left:8px;}
@@ -498,25 +505,46 @@ function fbRenderCrumb(){
 
 /* ---- KPI ---- */
 function fbRenderKpis(){
-  const rlist = FB.recs.filter(r=>fbInPeriod(r));
-  const tot = rlist.length;
-  const cats = {'可视门铃':0,'摄像机':0,'记录仪':0};
-  rlist.forEach(r=>{cats[FB.catOf(r)]=(cats[FB.catOf(r)]||0)+1;});
-  const last = FB.days[FB.days.length-1];
-  const dLast = FB.recs.filter(r=>r.d===last).length;
-  const dPrev = FB.recs.filter(r=>r.d===FB.days[FB.days.length-2]).length;
-  const p = FB.pct(dLast,dPrev);
-  const rlistAll = FB.recs;
-  const l1c = {};
-  rlistAll.forEach(r=>{ if(fbInPeriod(r)){ fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;}); } });
-  const topL1 = Object.entries(l1c).sort((a,b)=>b[1]-a[1])[0];
-  const alerts = fbAlertsOf(fbS.gran).total;
+  // v7.4 燕玲 11:22 定版：KPI 卡片=最近1周反馈量(环比) / TOP3二级问题 / TOP3摄像机型号 / TOP1门铃型号 / TOP3记录仪型号
+  // 口径：固定「最近1周」（最新日往前7天）vs 上一周，不受钻取/时段影响
+  const days=FB.days, recs=FB.recs;
+  const lastD=days[days.length-1];
+  const i0=Math.max(0,days.length-7);
+  const wkDays=new Set(days.slice(i0));
+  const pwDays=new Set(days.slice(Math.max(0,i0-7),i0));
+  const cur=recs.filter(r=>wkDays.has(r.d));
+  const prev=recs.filter(r=>pwDays.has(r.d));
+  const wkPct=FB.pct(cur.length,prev.length);
+  // TOP 二级问题（拆分计次，含环比）
+  const c2={},p2={};
+  cur.forEach(r=>{(r.l2||'').split(/[;；]/).forEach(x=>{x=x.trim();if(x)c2[x]=(c2[x]||0)+1;});});
+  prev.forEach(r=>{(r.l2||'').split(/[;；]/).forEach(x=>{x=x.trim();if(x)p2[x]=(p2[x]||0)+1;});});
+  const top2=Object.entries(c2).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  // 品类型号
+  function topModels(cat,n){
+    const cc={},pc={};
+    cur.forEach(r=>{ if(FB.catOf(r)===cat){const m=FB.stripM(r.model);cc[m]=(cc[m]||0)+1;} });
+    prev.forEach(r=>{ if(FB.catOf(r)===cat){const m=FB.stripM(r.model);pc[m]=(pc[m]||0)+1;} });
+    const tot=Object.values(cc).reduce((a,b)=>a+b,0)||1;
+    return {tot:tot,list:Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>{
+      const p=pc[x[0]]||0, d=p>0?(x[1]-p)/p*100:(x[1]>0?null:null);
+      return {nm:x[0],v:x[1],pct:(x[1]/tot*100).toFixed(1),d:d,p:p};
+    })};
+  }
+  const cam=topModels('摄像机',3), bell=topModels('可视门铃',1), dvr=topModels('记录仪',3);
+  const cls=d=>d===null?'':d>=0?'up':'dn';
+  const sgn=d=>d===null?'新增':(d>=0?'+':'')+d.toFixed(0)+'%';
+  function rowsHtml(list){
+    if(!list.length) return '<div class="s" style="padding:8px 0">暂无该品类反馈数据</div>';
+    return '<div class="rows">'+list.map(x=>'<div class="row"><span class="nm" title="'+esc(x.nm)+'">'+esc(x.nm)+'</span><span class="st"><b>'+x.v+'</b> · '+x.pct+'% · <span class="'+cls(x.d)+'">'+sgn(x.d)+'</span></span></div>').join('')+'</div>';
+  }
   const box=document.getElementById('fb-kpis');
   box.innerHTML =
-    '<div class="kpi"><div class="v">'+tot.toLocaleString()+'</div><div class="l">'+FB.periodLabel(fbS.period)+' 反馈量</div><div class="s">猫眼已并入可视门铃</div></div>'+
-    '<div class="kpi"><div class="v">'+dLast+'</div><div class="l">最新单日（'+FB.fmtD(last)+'）</div><div class="s">前一日 '+dPrev+' 条'+(p!==null?' · 环比 '+(p>0?'+':'')+p.toFixed(1)+'%':'')+'</div></div>'+
-    '<div class="kpi"><div class="v" style="color:#F39F12">'+alerts+'</div><div class="l">'+(fbS.gran==='day'?'日':fbS.gran==='week'?'周':'月')+'环比预警</div><div class="s">阈值 ≥10% 且量 ≥3 条</div></div>'+
-    '<div class="kpi"><div class="v" style="font-size:17px;padding-top:6px">'+(topL1?esc(topL1[0]):'—')+'</div><div class="l">时段内 TOP1 一级问题</div><div class="s">'+(topL1?topL1[1]+' 条':'')+'</div></div>';
+    '<div class="kpi"><div class="v">'+cur.length.toLocaleString()+'</div><div class="l">最近1周反馈量（'+FB.fmtD(days[i0])+' ~ '+FB.fmtD(lastD)+'）</div><div class="s">上周 '+prev.length.toLocaleString()+' 条 · 环比 <span class="'+cls(wkPct)+'">'+(wkPct>0?'+':'')+wkPct.toFixed(1)+'%</span> · 不受钻取影响</div></div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 问题点（二级）</div><div class="s">按反馈量 · 拆分计次 · 占比=占本周反馈</div>'+rowsHtml(top2.map(x=>{const p=p2[x[0]]||0,d=p>0?(x[1]-p)/p*100:null;return {nm:x[0],v:x[1],pct:(x[1]/cur.length*100).toFixed(1),d:d};}))+'</div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 摄像机反馈型号</div><div class="s">本周 '+cam.tot+' 条</div>'+rowsHtml(cam.list)+'</div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP1 可视门铃反馈型号</div><div class="s">本周 '+bell.tot+' 条</div>'+rowsHtml(bell.list)+'</div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 记录仪反馈型号</div><div class="s">本周 '+dvr.tot+' 条</div>'+rowsHtml(dvr.list)+'</div>';
 }
 
 function fbInPeriod(r){
