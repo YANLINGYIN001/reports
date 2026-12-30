@@ -219,6 +219,8 @@ document.querySelectorAll('.side nav a').forEach(a=>a.onclick=()=>{
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
   a.classList.add('on');document.getElementById('pg-'+a.dataset.p).classList.add('on');
   if(a.dataset.p==='line')setTimeout(drawHeat,50);
+  // v7.4.2: 页面从 display:none 变可见后，echarts 容器宽从 0 恢复，需 resize 重画
+  setTimeout(()=>{ if(typeof charts!=='undefined') Object.values(charts).forEach(c=>{try{c.resize()}catch(e){}}); },80);
   document.getElementById('pg-line').addEventListener('transitionend',()=>{});
   // v7: 用 MutationObserver 兜底——pg-line 变为可见时自动补画热力图
   new MutationObserver(()=>{ if(document.getElementById('pg-line').classList.contains('on')&&!heatDrawn) setTimeout(drawHeat,60); }).observe(document.getElementById('pg-line'),{attributes:true,attributeFilter:['class']});
