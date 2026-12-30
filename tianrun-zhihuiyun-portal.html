@@ -115,7 +115,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
   </div>
 
   <div class="page" id="pg-tag">
-    <div class="sum">问题分布：页面级一级/二级/三级联动筛选，展示最新一日问题分布；点击某问题柱子，查看该问题按日/按周/按月趋势。多问题标签以「；」拆分计次。未打标反馈（无一级标签）不计入问题分布。</div>
+    <div class="sum">问题分布：页面级一级/二级/三级联动筛选，展示最新一日问题分布；点击某问题柱子，查看该问题按日/按周/按月趋势。多问题标签以「；」拆分计次。未打标反馈（无一级标签）与「其他/无法归类」不在问题分布图中展示。</div>
     <div class="card">
       <h2>问题筛选</h2>
       <div class="filters">
@@ -508,7 +508,7 @@ function fbRenderKpis(){
   const p = FB.pct(dLast,dPrev);
   const rlistAll = FB.recs;
   const l1c = {};
-  rlistAll.forEach(r=>{ if(fbInPeriod(r)){ (r.l1||'').split('；').forEach(x=>{if(x){l1c[x]=(l1c[x]||0)+1;}}); } });
+  rlistAll.forEach(r=>{ if(fbInPeriod(r)){ fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;}); } });
   const topL1 = Object.entries(l1c).sort((a,b)=>b[1]-a[1])[0];
   const alerts = fbAlertsOf(fbS.gran).total;
   const box=document.getElementById('fb-kpis');
@@ -650,8 +650,13 @@ function fbRenderTrend(){
 }
 
 /* ---- 时段聚焦视图（Layer B）---- */
+function fbL1Keys(r){ // v7.3.2: 一级「其他/无法归类」「其他」不在分布图展示（燕玲 11:19 拍板）；组合串按标签粒度拆开
+  const out=[];
+  (r.l1||'').split('；').forEach(seg=>{ seg.split(';').forEach(x=>{ x=x.trim(); if(x&&x!=='其他'&&x!=='其他/无法归类') out.push(x); }); });
+  return out;
+}
 function fbTypeKeyOf(lv){
-  return r=>lv===1?((r.l1||'').split('；').filter(Boolean)) : lv===2?((r.l2||'').split('；').filter(Boolean)) : (r.tags||[]);
+  return r=>lv===1?fbL1Keys(r) : lv===2?((r.l2||'').split('；').filter(Boolean)) : (r.tags||[]);
 }
 function fbRenderFocus(){
   const box=document.getElementById('fb-focus');
@@ -697,7 +702,7 @@ function fbRenderFocus(){
     c2.setOption(fbBarV(catArr,'品类',{pctBase:rlist.length,prev:fbPrevPeriodCounts(pdays,r=>[FB.catOf(r)])}));
     c2.on('click',p=>{ fbPushFocus({t:'cat',v:p.name}); });
     // 交叉
-    const l1s=Object.entries((()=>{const o={};rlist.forEach(r=>{(r.l1||'').split('；').forEach(x=>{if(x)o[x]=(o[x]||0)+1;});});return o;})()).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+    const l1s=Object.entries((()=>{const o={};rlist.forEach(r=>{fbL1Keys(r).forEach(x=>{o[x]=(o[x]||0)+1;});});return o;})()).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
     const cats=catArr.map(x=>x[0]);
     const mat=cats.map(c=>l1s.map(l=>rlist.filter(r=>FB.catOf(r)===c&&(r.l1||'').includes(l)).length));
     const c3=echarts.init(document.getElementById('fb-chart-cross'));
@@ -764,7 +769,7 @@ function fbRenderFocus(){
   if(f.t==='cat'){
     // 品类筛选：最新日分布 + 分型号分布；点型号 → 该型号时段趋势
     const l1c={};
-    rlist.filter(r=>FB.catOf(r)===f.v).forEach(r=>{(r.l1||'').split('；').forEach(x=>{x=x.trim();if(x)l1c[x]=(l1c[x]||0)+1;});});
+    rlist.filter(r=>FB.catOf(r)===f.v).forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
     const l1Top=Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12);
     const mc={};
     frlist.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
@@ -787,7 +792,7 @@ function fbRenderFocus(){
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」反馈趋势 <small>按'+fbDrillGranName()+' · <span class="mut">粒度已跟随下探时段（'+FB.periodLabel(fbS.period)+'）</span></small></div><div id="fb-chart-mtr" style="height:240px"></div></div>');
     box.innerHTML=parts.join('');
     const l1c={};
-    frlist.forEach(r=>{(r.l1||'').split('；').forEach(x=>{x=x.trim();if(x)l1c[x]=(l1c[x]||0)+1;});});
+    frlist.forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
     const c1=echarts.init(document.getElementById('fb-chart-mfl'));
     c1.setOption(fbBarV(Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,10),'一级问题'));
     const gran=fbDrillGran();
@@ -959,7 +964,7 @@ function fbSliceLabel(){return (fbIsDefaultRange()?'默认窗口：':'')+fbRange
 /* ---- 问题分布页（pg-tag）---- */
 const QQ = (function(){
   const st={l1:'',l2:'',l3:'',lv:1,sel:null,tgran:'day'};
-  const keyFnOf=lv=>r=>lv===1?((r.l1||'').split('；').filter(Boolean)):lv===2?((r.l2||'').split('；').filter(Boolean)):(r.tags||[]);
+  const keyFnOf=lv=>r=>lv===1?fbL1Keys(r):lv===2?((r.l2||'').split('；').filter(Boolean)):(r.tags||[]);
   const lastDay=FB.days[FB.days.length-1];
   const TL={};
   FB.recs.forEach(r=>{(r.tags||[]).forEach(t=>{if(!TL[t]){const l1=(r.l1||'').split(/[;；]/)[0].trim()||'',l2=(r.l2||'').split(/[;；]/)[0].trim()||'';TL[t]={l1:l1,l2:l2};}});});
@@ -974,7 +979,7 @@ const QQ = (function(){
   function buildSels(){
     const s1=document.getElementById('f-qq-l1'),s2=document.getElementById('f-qq-l2'),s3=document.getElementById('f-qq-l3');
     const c1={},c2={},c3={};
-    FB.recs.forEach(r=>{ (r.l1||'').split(/[;；]/).forEach(x=>{x=x.trim();if(x)c1[x]=1;}); (r.l2||'').split(/[;；]/).forEach(x=>{x=x.trim();if(x)c2[x]=1;}); (r.tags||[]).forEach(x=>{c3[x]=1;}); });
+    FB.recs.forEach(r=>{ fbL1Keys(r).forEach(x=>{c1[x]=1;}); (r.l2||'').split(/[;；]/).forEach(x=>{x=x.trim();if(x)c2[x]=1;}); (r.tags||[]).forEach(x=>{c3[x]=1;}); });
     s1.innerHTML='<option value="">全部一级</option>'+Object.keys(c1).sort().map(x=>'<option'+(x===st.l1?' selected':'')+'>'+esc(x)+'</option>').join('');
     s2.innerHTML='<option value="">全部二级</option>'+Object.keys(c2).sort().filter(x=>!st.l1||l1OfL2(x)===st.l1).map(x=>'<option'+(x===st.l2?' selected':'')+'>'+esc(x)+'</option>').join('');
     s3.innerHTML='<option value="">全部三级</option>'+Object.keys(c3).sort().filter(x=>{ if(st.l2)return (TL[x]&&TL[x].l2===st.l2); if(st.l1)return (TL[x]&&TL[x].l1===st.l1); return true; }).map(x=>'<option'+(x===st.l3?' selected':'')+'>'+esc(x)+'</option>').join('');
@@ -1054,7 +1059,7 @@ const LP = (function(){
     const fr=catRecs();
     const dayRecs=fr.filter(r=>r.d===lastDay);
     const l1c={};
-    dayRecs.forEach(r=>{(r.l1||'').split('；').forEach(x=>{if(x)l1c[x]=(l1c[x]||0)+1;});});
+    dayRecs.forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
     const top=Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12);
     document.getElementById('lp-dist-note').textContent='仅展示TOP12';
     if(!charts.lpDist) charts.lpDist=echarts.init(document.getElementById('lp-chart-dist'));
