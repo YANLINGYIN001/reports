@@ -725,15 +725,16 @@ function fbRenderFocus(){
     const mcTop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,15);
     // 该品类该问题的分型号 + 本时段反馈趋势（粒度跟随下探）
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.cat)+'」×「'+esc(f.l1)+'」命中 <b style="color:#E74C3C">'+frl.length+'</b> 条 · 分型号分布 <small>仅该品类 · 仅该问题</small></div><div id="fb-chart-ctm" style="height:'+fbBarH(mcTop.length,240)+'"></div></div>');
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.l1)+'」反馈趋势 <small>按'+fbDrillGranName()+' · 粒度跟随下探时段 · 仅「'+esc(f.cat)+'」</small></div><div id="fb-chart-ctt" style="height:240px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.cat)+'」×「'+esc(f.l1)+'」命中 <b style="color:#E74C3C">'+frl.length+'</b> 条 · 反馈趋势 <small>按'+fbDrillGranName()+' · 粒度跟随下探时段 · 仅该品类 · 仅该问题</small></div><div id="fb-chart-ctt" style="height:240px"></div></div>');
     box.innerHTML=parts.join('');
     const c1=echarts.init(document.getElementById('fb-chart-ctm'));
     c1.setOption(fbBarV(mcTop,'「'+esc(f.cat)+'」×「'+esc(f.l1)+'」分型号 TOP15',{pctBase:frl.length,prev:fbPrevPeriodCounts(pdays,r=>[FB.stripM(r.model)])}));
     c1.on('click',p=>{ fbPushFocus({t:'model',cat:f.cat,v:p.name}); });
     const gran=fbDrillGran();
     const rlC=FB.recs.filter(r=>FB.catOf(r)===f.cat&&(r.l1||'').split('；').map(x=>x.trim()).indexOf(f.l1)>=0);
-    const aC=fbSlice(FB.agg(rlC, gran, ()=>1), gran).seqs[1]||[];
-    const keysC=fbSlice(FB.agg(rlC, gran, ()=>1), gran).keys;
+    const saC=fbSlice(FB.agg(rlC, gran, ()=>1), gran);
+    const aC=saC.seqs[1]||saC.keys.map(()=>0);
+    const keysC=saC.keys.length?saC.keys:FB.keysOf(gran);
     const c2=echarts.init(document.getElementById('fb-chart-ctt'));
     c2.setOption({
       tooltip:{trigger:'axis'},
@@ -742,8 +743,15 @@ function fbRenderFocus(){
       yAxis:{type:'value',splitLine:{lineStyle:{color:'#eee'}}},
       series:[{type:'line',data:aC,smooth:true,symbolSize:5,
         itemStyle:{color:'#00B050'},areaStyle:{opacity:0.12},
-        markArea:gran==='day'&&fbS.period.kind==='day'?{silent:true,itemStyle:{color:'rgba(243,159,18,0.12)'},
-          data:[[{xAxis:FB.keyName('day',pdays[pdays.size-1]||FB.days[0])}]]}:undefined}]
+        markArea:(function(){
+          if(fbS.period.kind==='all') return undefined;
+          const g=gran, kArr=[...pdays];
+          if(!kArr.length) return undefined;
+          const k1=g==='day'?kArr[0]:g==='week'?FB.weekOf[kArr[0]]:FB.monthOf[kArr[0]];
+          const k2=g==='day'?kArr[kArr.length-1]:g==='week'?FB.weekOf[kArr[kArr.length-1]]:FB.monthOf[kArr[kArr.length-1]];
+          return {silent:true,itemStyle:{color:'rgba(243,159,18,0.12)'},
+            data:[[{xAxis:FB.keyName(g,k1)},{xAxis:FB.keyName(g,k2)}]]};
+        })()}]
     },true);
     return;
   }
