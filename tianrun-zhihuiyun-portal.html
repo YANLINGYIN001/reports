@@ -105,13 +105,14 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
 </aside>
 <div class="main">
   <h1>日常问题反馈 · 洞察看板</h1>
-  <div class="sub">1057 条存量 + 1874 条新增（12/28~30）· 281 种标签（拆分计次）· 当前批次：存量汇总（2026-12-15 口径）+ 日常新增（至 2026-12-30）+ 日常新增（至 2026-12-30，含12/25-27补录）· v7.6 渠道维度</div>
+  <div class="sub">1057 条存量 + 1874 条新增（12/28~30）· 281 种标签（拆分计次）· 当前批次：存量汇总（2026-12-15 口径）+ 日常新增（至 2026-12-30）+ 日常新增（至 2026-12-30，含12/25-27补录）· v7.7 全局粒度与层级</div>
 
   <div class="page on" id="pg-fb">
     <div class="tips">数据口径：时间轴主线 · 智汇云APP意见反馈（近1月 2026-11-24 ~ 12-24，9,286 条逐日数据，2026-12-24 打标版）· 预警阈值：环比 ≥10% 且量 ≥3 条 · 猫眼已并入可视门铃 · 渠道维度：newurm/400-售后→智汇云、天润独立（12/25 起合入天润增量）<br>
     默认时间窗：按日=最近1周 · 按周=最近1月 · 按月=最近半年（可在趋势图上方自选起止范围）<br>
 <b style="color:#0B7A3E">联动玩法：</b>① 趋势图上方可切 天/周/月 粒度并自选起止范围，点柱子聚焦该时段 → ② 时段聚焦卡内点问题/品类柱子逐层下钻（问题 → 品类/型号，可叠加） → ③ 钻取视图左上角「← 返回上一级」或顶部面包屑逐层回退；「✕ 清空钻取」只清钻取与时段、保留日期范围，日期范围的「恢复默认」在趋势图上方 · 钻取趋势与环比对照自动跟随下探粒度（周→上一周、月→上一月）</div>
     <div class="fb-crumb" id="fb-crumb"></div>
+    <div class="card" style="padding:10px 14px" id="fb-global-sel-wrap"><div id="fb-global-sel"></div></div>
     <div class="kpis" id="fb-kpis"></div>
     <div class="card"><h2>反馈总量趋势 <small id="fb-trend-note">按天 · 点击柱子聚焦该时段</small></h2>
       <div class="fb-rangewrap" id="fb-rangewrap"></div>
@@ -123,7 +124,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
   </div>
 
   <div class="page" id="pg-tag">
-    <div class="sum">问题分布：页面级一级/二级/三级联动筛选，展示最近1周问题分布（vs 上一周环比，涨红跌绿，与反馈洞察看板口径一致）；点击某问题柱子，查看该问题按日/按周/按月趋势。多问题标签以「；」拆分计次。未打标反馈（无一级标签）与「其他/无法归类」不在问题分布图中展示。</div>
+    <div class="sum">问题分布：页面级一级/二级/三级联动筛选，问题分布时间窗与层级跟随顶部全局设置（按日/周/月 × 一/二/三级，环比涨红跌绿）；点击某问题柱子，查看该问题按日/按周/按月趋势。多问题标签以「；」拆分计次。未打标反馈（无一级标签）与「其他/无法归类」不在问题分布图中展示。</div>
     <div class="card">
       <h2>问题筛选</h2>
       <div class="filters">
@@ -135,7 +136,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
         <span class="cnt" id="qq-cnt"></span>
       </div>
     </div>
-    <div class="card"><h2>最新一日问题分布<small id="qq-lv-note">当前层级：一级 · 点击柱子查看该问题趋势</small></h2>
+    <div class="card"><h2>问题分布<small id="qq-lv-note">当前层级：一级 · 点击柱子查看该问题趋势</small></h2>
       <div class="lvbtns" id="qq-lvbtns"></div>
       <div id="qq-chart-dist" style="height:340px"></div>
     </div>
@@ -146,7 +147,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
   </div>
 
   <div class="page" id="pg-line">
-    <div class="sum">品类与产品：品类筛选 + 最近1周问题分布 + 型号分布（vs 上一周环比，涨红跌绿，与反馈洞察看板口径一致）；点击型号柱子查看该型号按日/按周/按月趋势。型号名以源头写法为准（空格差异视为不同型号）。</div>
+    <div class="sum">品类与产品：品类筛选 + 问题分布 + 型号分布（时间窗与问题层级跟随顶部全局设置，环比涨红跌绿）；点击型号柱子查看该型号按日/按周/按月趋势。型号名以源头写法为准（空格差异视为不同型号）。</div>
     <div class="card">
       <h2>品类筛选</h2>
       <div class="filters">
@@ -155,7 +156,7 @@ footer{margin-top:26px;color:#9aa8a1;font-size:11px;text-align:center;}
         <span class="cnt" id="lp-note"></span>
       </div>
     </div>
-    <div class="card"><h2>最近1周问题分布<small>一级 · 当前品类 · <span id="lp-dist-note"></span></small></h2>
+    <div class="card"><h2>问题分布<small><span id="lp-lv-tag">层级跟随顶部全局设置</span> · 当前品类 · <span id="lp-dist-note"></span></small></h2>
       <div id="lp-chart-dist" style="height:320px"></div>
     </div>
     <div class="card"><h2>型号分布<small>点击型号柱子 → 查看该型号按日/按周/按月趋势 · 型号名已去前缀 · <span id="lp-model-note"></span></small></h2>
@@ -485,13 +486,41 @@ const FB = (function(){
 
 /* ---- 状态 ---- */
 const fbS = { gran:'day', period:{kind:'all'}, focus:null, range:null, rangeSel:null, focusTrail:[] };
+/* v7.7 全局时间粒度（day/week/month）与全局问题层级（1/2/3）：跨页统一口径 */
+fbS.tgran = 'day';
+fbS.qlv = 1;
+function fbCurPeriodDays(){
+  // 当前全局时间粒度的「最近一期」天数集合
+  if(fbS.tgran==='day'){ const i0=Math.max(0,FB.days.length-7); return new Set(FB.days.slice(i0)); }
+  if(fbS.tgran==='week'){ const w=FB.weekList[FB.weekList.length-1]; return new Set(FB.weekDays[w]); }
+  const m=FB.monthList[FB.monthList.length-1]; return new Set(FB.monthDays[m]);
+}
+function fbPrevPeriodDays(){
+  if(fbS.tgran==='day'){ const i0=Math.max(0,FB.days.length-7); return new Set(FB.days.slice(Math.max(0,i0-7),i0)); }
+  if(fbS.tgran==='week'){ const wi=FB.weekList.length-2; if(wi<0) return new Set(); return new Set(FB.weekDays[FB.weekList[wi]]); }
+  const mi=FB.monthList.length-2; if(mi<0) return new Set(); return new Set(FB.monthDays[FB.monthList[mi]]);
+}
+function fbTGranName(){ return fbS.tgran==='day'?'最近1周（按日）':fbS.tgran==='week'?'最近1周（按周）':'最近1月（按月）'; }
 let fbCharts = {};
 
 function fbReset(){ fbS.period={kind:'all'}; fbS.focus=null; fbS.focusTrail=[]; fbRender(); }   // v7.3: 只清钻取与时段，保留日期范围
 
+function fbRenderGlobalSel(){
+  // v7.7 全局切换器：时间粒度 + 问题层级（所有有时间/分类的地方统一生效）
+  const box=document.getElementById('fb-global-sel');
+  if(!box) return;
+  box.innerHTML =
+    '<span class="rlab">时间粒度：</span>'
+    +['day','week','month'].map(g=>'<span class="gbtn'+(fbS.tgran===g?' on':'')+'" onclick="fbSetTGran(\''+g+'\')">'+(g==='day'?'按日':g==='week'?'按周':'按月')+'</span>').join(' ')
+    +' <span class="rlab" style="margin-left:14px">问题层级：</span>'
+    +[1,2,3].map(l=>'<span class="gbtn'+(fbS.qlv===l?' on':'')+'" onclick="fbSetQLv('+l+')">'+['一级','二级','三级'][l-1]+'</span>').join(' ')
+    +' <span style="color:#bbb;font-size:11px;margin-left:10px">对 KPI 卡 / 问题分布页 / 品类页 / 聚焦问题分布统一生效 · 趋势图粒度在其图上方单独切换</span>';
+}
+function fbSetTGran(g){ fbS.tgran=g; fbRender(); if(typeof QQ!=='undefined') QQ.rebind(); if(typeof LP!=='undefined') LP.rebind(); }
+function fbSetQLv(l){ fbS.qlv=l; if(FB._lv!==l){FB._lv=l;} fbRender(); if(typeof QQ!=='undefined') QQ.setLv(l); if(typeof LP!=='undefined') LP.rebind(); }
 function fbRender(){
   fbS.range=fbRangeDays();
-  fbRenderRangeSel(); fbRenderCrumb(); fbRenderKpis(); fbRenderTrend(); fbRenderFocus();
+  fbRenderRangeSel(); fbRenderGlobalSel(); fbRenderCrumb(); fbRenderKpis(); fbRenderTrend(); fbRenderFocus();
   window.addEventListener('resize', ()=>Object.values(fbCharts).forEach(c=>{try{c.resize()}catch(e){}}));
 }
 
@@ -513,20 +542,21 @@ function fbRenderCrumb(){
 
 /* ---- KPI ---- */
 function fbRenderKpis(){
-  // v7.4 燕玲 11:22 定版：KPI 卡片=最近1周反馈量(环比) / TOP3二级问题 / TOP3摄像机型号 / TOP1门铃型号 / TOP3记录仪型号
-  // 口径：固定「最近1周」（最新日往前7天）vs 上一周，不受钻取/时段影响
+  // v7.7: KPI 口径跟随全局时间粒度（默认最近1周按日），可选 按周=最近一周 / 按月=最近一月
   const days=FB.days, recs=FB.recs;
   const lastD=days[days.length-1];
-  const i0=Math.max(0,days.length-7);
-  const wkDays=new Set(days.slice(i0));
-  const pwDays=new Set(days.slice(Math.max(0,i0-7),i0));
+  const wkDays=fbCurPeriodDays();
+  const pwDays=fbPrevPeriodDays();
   const cur=recs.filter(r=>wkDays.has(r.d));
   const prev=recs.filter(r=>pwDays.has(r.d));
+  const periodDesc = fbS.tgran==='day'?('最近1周 '+FB.fmtD(days[Math.max(0,days.length-7)])+' ~ '+FB.fmtD(lastD)) : fbS.tgran==='week'?('最近一周 '+FB.weekName(FB.weekList[FB.weekList.length-1])) : ('最近一月 '+FB.monthName(FB.monthList[FB.monthList.length-1]));
+  const prevDesc = fbS.tgran==='day'?'上一周':fbS.tgran==='week'?'上一周':'上一月';
   const wkPct=FB.pct(cur.length,prev.length);
   // TOP 二级问题（拆分计次，含环比）
+  const _kfn2 = fbTypeKeyOf(fbS.qlv);
   const c2={},p2={};
-  cur.forEach(r=>{(r.l2||'').split(/[;；]/).forEach(x=>{x=x.trim();if(x)c2[x]=(c2[x]||0)+1;});});
-  prev.forEach(r=>{(r.l2||'').split(/[;；]/).forEach(x=>{x=x.trim();if(x)p2[x]=(p2[x]||0)+1;});});
+  cur.forEach(r=>{_kfn2(r).forEach(x=>{c2[x]=(c2[x]||0)+1;});});
+  prev.forEach(r=>{_kfn2(r).forEach(x=>{p2[x]=(p2[x]||0)+1;});});
   const top2=Object.entries(c2).sort((a,b)=>b[1]-a[1]).slice(0,3);
   // 品类型号
   function topModels(cat,n){
@@ -553,12 +583,12 @@ function fbRenderKpis(){
   }
   const box=document.getElementById('fb-kpis');
   box.innerHTML =
-    '<div class="kpi"><div class="v">'+cur.length.toLocaleString()+'</div><div class="l">最近1周反馈量（'+FB.fmtD(days[i0])+' ~ '+FB.fmtD(lastD)+'）</div><div class="s">上周 '+prev.length.toLocaleString()+' 条 · 环比 <span class="'+cls(wkPct)+'">'+(wkPct>0?'+':'')+wkPct.toFixed(1)+'%</span> · 不受钻取影响</div></div>'+
-    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 问题点（二级）</div><div class="s">按反馈量 · 拆分计次 · 占比=占本周反馈</div>'+rowsHtml(top2.map(x=>{const p=p2[x[0]]||0,d=p>0?(x[1]-p)/p*100:null;return {nm:x[0],v:x[1],pct:(x[1]/cur.length*100).toFixed(1),d:d};}))+'</div>'+
-    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 摄像机反馈型号</div><div class="s">本周 '+cam.tot+' 条</div>'+rowsHtml(cam.list)+'</div>'+
-    '<div class="kpi"><div class="l" style="margin-top:2px">TOP1 可视门铃反馈型号</div><div class="s">本周 '+bell.tot+' 条</div>'+rowsHtml(bell.list)+'</div>'+
-    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 记录仪反馈型号</div><div class="s">本周 '+dvr.tot+' 条</div>'+rowsHtml(dvr.list)+'</div>'+
-    '<div class="kpi"><div class="l" style="margin-top:2px">反馈渠道构成</div><div class="s">最近1周 vs 上一周 · 涨红跌绿</div>'+rowsHtml(chList)+'</div>';
+    '<div class="kpi"><div class="v">'+cur.length.toLocaleString()+'</div><div class="l">'+periodDesc+'反馈量</div><div class="s">'+prevDesc+' '+prev.length.toLocaleString()+' 条 · 环比 <span class="'+cls(wkPct)+'">'+(wkPct>0?'+':'')+wkPct.toFixed(1)+'%</span> · 粒度：<span class="gbtn" style="cursor:default">'+(fbS.tgran==='day'?'按日':fbS.tgran==='week'?'按周':'按月')+'</span>（顶部可切换）</div></div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 问题点（'+['一级','二级','三级'][fbS.qlv-1]+'）</div><div class="s">按反馈量 · 拆分计次 · 层级：<span class="gbtn" style="cursor:default">'+['一级','二级','三级'][fbS.qlv-1]+'</span>（顶部可切换）</div>'+rowsHtml(top2.map(x=>{const p=p2[x[0]]||0,d=p>0?(x[1]-p)/p*100:null;return {nm:x[0],v:x[1],pct:(x[1]/cur.length*100).toFixed(1),d:d};}))+'</div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 摄像机反馈型号</div><div class="s">'+periodDesc+' '+cam.tot+' 条</div>'+rowsHtml(cam.list)+'</div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP1 可视门铃反馈型号</div><div class="s">'+periodDesc+' '+bell.tot+' 条</div>'+rowsHtml(bell.list)+'</div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">TOP3 记录仪反馈型号</div><div class="s">'+periodDesc+' '+dvr.tot+' 条</div>'+rowsHtml(dvr.list)+'</div>'+
+    '<div class="kpi"><div class="l" style="margin-top:2px">反馈渠道构成</div><div class="s">'+periodDesc+' vs '+prevDesc+' · 涨红跌绿</div>'+rowsHtml(chList)+'</div>';
 }
 
 function fbInPeriod(r){
@@ -720,7 +750,7 @@ function fbRenderFocus(){
   const f=fbS.focus;
   // ===== 无焦点：问题分布 + 品类分布（Layer B 主视图）=====
   if(!f){
-    const lv=FB._lv||1;
+    const lv=fbS.qlv||1;
     // 问题分布
     const keyFn=fbTypeKeyOf(lv);
     const cnt={};
@@ -733,7 +763,7 @@ function fbRenderFocus(){
     const catArr=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
     FB._catCache=catArr;
     parts.push('<div class="fb-sec"><div class="fb-sec-t">① 问题类型分布 <small>层级：'
-      +[1,2,3].map(l=>'<span class="gbtn'+(FB._lv===l?' on':'')+'" onclick="FB._lv='+l+';fbRender()">'+['一级','二级','三级'][l-1]+'</span>').join(' ')
+      +[1,2,3].map(l=>'<span class="gbtn'+(fbS.qlv===l?' on':'')+'" onclick="fbSetQLv('+l+')">'+['一级','二级','三级'][l-1]+'</span>').join(' ')
       +' · 仅展示TOP15 · 点击柱子下钻该问题</small></div><div id="fb-chart-type" style="height:'+fbBarH(top.length,280)+'"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">② 品类分布 <small>点击柱子下钻分型号</small></div><div id="fb-chart-cat" style="height:'+fbBarH(catArr.length,180)+'"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">③ 品类 × 一级问题 交叉 <small>点击单元格钻取明细</small></div><div id="fb-chart-cross" style="height:260px"></div></div>');
@@ -816,18 +846,18 @@ function fbRenderFocus(){
   }
   if(f.t==='cat'){
     // 品类筛选：最新日分布 + 分型号分布；点型号 → 该型号时段趋势
-    const l1c={};
-    rlist.filter(r=>FB.catOf(r)===f.v).forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
-    const l1Top=Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12);
     const mc={};
     frlist.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
     const mcTop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,15);
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>一级 · 仅展示TOP12 · 点击下钻品类×问题</small></div><div id="fb-chart-fl" style="height:'+fbBarH(l1Top.length,240)+'"></div></div>');
+    const _lvN=['一级','二级','三级'][fbS.qlv-1]; const _kfn=fbTypeKeyOf(fbS.qlv);
+    const l1cX={}; rlist.filter(r=>FB.catOf(r)===f.v).forEach(r=>{_kfn(r).forEach(x=>{l1cX[x]=(l1cX[x]||0)+1;});});
+    const l1Top=Object.entries(l1cX).sort((a,b)=>b[1]-a[1]).slice(0,12);
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>'+_lvN+' · 仅展示TOP12 · 点击下钻品类×问题</small></div><div id="fb-chart-fl" style="height:'+fbBarH(l1Top.length,240)+'"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」分型号反馈 <small>本时段 · 仅展示TOP15 · 点击型号柱子看该型号趋势</small></div><div id="fb-chart-fm" style="height:'+fbBarH(mcTop.length,280)+'"></div></div>');
     box.innerHTML=parts.join('');
     const c1=echarts.init(document.getElementById('fb-chart-fl'));
-    c1.setOption(fbBarV(l1Top,'一级问题'));
-    c1.on('click',p=>{ fbPushFocus({t:'cattype',cat:f.v,l1:p.name}); });
+    c1.setOption(fbBarV(l1Top,['一级','二级','三级'][fbS.qlv-1]+'问题'));
+    c1.on('click',p=>{ fbPushFocus({t:'cattype',cat:f.v,l1:p.name,lv:fbS.qlv}); });
     // 分型号（含猫眼型号归并后仍显示原名，归属可视门铃）
     const c2=echarts.init(document.getElementById('fb-chart-fm'));
     c2.setOption(fbBarV(mcTop,'型号 TOP15',{pctBase:frlist.length,prev:fbPrevPeriodCounts(pdays,r=>[FB.stripM(r.model)])}));
@@ -836,13 +866,14 @@ function fbRenderFocus(){
   }
   if(f.t==='model'){
     // 型号筛选：该型号最新日问题分布 + 该型号按日/周/月分布
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>一级 · 仅展示TOP10</small></div><div id="fb-chart-mfl" style="height:220px"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」本时段问题分布 <small>'+['一级','二级','三级'][fbS.qlv-1]+' · 仅展示TOP10</small></div><div id="fb-chart-mfl" style="height:220px"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」反馈趋势 <small>按'+fbDrillGranName()+' · <span class="mut">粒度已跟随下探时段（'+FB.periodLabel(fbS.period)+'）</span></small></div><div id="fb-chart-mtr" style="height:240px"></div></div>');
     box.innerHTML=parts.join('');
+    const _kfnM=fbTypeKeyOf(fbS.qlv);
     const l1c={};
-    frlist.forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
+    frlist.forEach(r=>{_kfnM(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
     const c1=echarts.init(document.getElementById('fb-chart-mfl'));
-    c1.setOption(fbBarV(Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,10),'一级问题'));
+    c1.setOption(fbBarV(Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,10),['一级','二级','三级'][fbS.qlv-1]+'问题'));
     const gran=fbDrillGran();
     const rlM=FB.recs.filter(r=>!fbS.range||fbS.range.has(r.d));
     const a=fbSlice(FB.agg(rlM, gran, r=>FB.stripM(r.model)===f.v?1:null), gran);   // v7.1: 限展示范围
@@ -866,19 +897,20 @@ function fbRenderFocus(){
     const mc={};
     frlist.forEach(r=>{const m=FB.stripM(r.model);mc[m]=(mc[m]||0)+1;});
     const mcTop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,15);
+    const _kfnC=fbTypeKeyOf(fbS.qlv);
     const l1c={};
-    frlist.forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
+    frlist.forEach(r=>{_kfnC(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
     const l1Top=Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12);
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」命中 <b style="color:#E74C3C">'+frl_len(frlist)+'</b> 条 · 分型号分布 <small>仅展示TOP15 · 点击柱子下钻型号</small></div><div id="fb-chart-chm" style="height:'+fbBarH(mcTop.length,240)+'"></div></div>');
-    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」一级问题分布 <small>仅展示TOP12</small></div><div id="fb-chart-chl" style="height:'+fbBarH(l1Top.length,220)+'"></div></div>');
+    parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」'+['一级','二级','三级'][fbS.qlv-1]+'问题分布 <small>仅展示TOP12</small></div><div id="fb-chart-chl" style="height:'+fbBarH(l1Top.length,220)+'"></div></div>');
     parts.push('<div class="fb-sec"><div class="fb-sec-t">「'+esc(f.v)+'」反馈趋势 <small>按'+fbDrillGranName()+' · 粒度跟随下探时段</small></div><div id="fb-chart-cht" style="height:240px"></div></div>');
     box.innerHTML=parts.join('');
     const c1=echarts.init(document.getElementById('fb-chart-chm'));
     c1.setOption(fbBarV(mcTop,'「'+esc(f.v)+'」分型号 TOP15',{pctBase:frlist.length,prev:fbPrevPeriodCounts(pdays,r=>[FB.stripM(r.model)])}));
     c1.on('click',p=>{ fbPushFocus({t:'model',cat:'',v:p.name}); });
     const c2=echarts.init(document.getElementById('fb-chart-chl'));
-    c2.setOption(fbBarV(l1Top,'「'+esc(f.v)+'」一级问题 TOP12',{pctBase:frlist.length,prev:fbPrevPeriodCounts(pdays,fbL1Keys)}));
-    c2.on('click',p=>{ fbPushFocus({t:'type',lv:1,v:p.name}); });
+    c2.setOption(fbBarV(l1Top,'「'+esc(f.v)+'」'+['一级','二级','三级'][fbS.qlv-1]+'问题 TOP12',{pctBase:frlist.length,prev:fbPrevPeriodCounts(pdays,_kfnC)}));
+    c2.on('click',p=>{ fbPushFocus({t:'type',lv:fbS.qlv,v:p.name}); });
     const gran=fbDrillGran();
     const rlC=FB.recs.filter(r=>(r.ch||'未知')===f.v);
     const saC=fbSlice(FB.agg(rlC, gran, ()=>1), gran);
@@ -1055,8 +1087,8 @@ function fbSliceLabel(){return (fbIsDefaultRange()?'默认窗口：':'')+fbRange
 
 /* ---- 问题分布页（pg-tag）---- */
 const QQ = (function(){
-  const st={l1:'',l2:'',l3:'',lv:1,sel:null,tgran:'day',ch:''};
-  const keyFnOf=lv=>r=>lv===1?fbL1Keys(r):lv===2?((r.l2||'').split('；').filter(Boolean)):(r.tags||[]);
+  const st={l1:'',l2:'',l3:'',lv:1,sel:null,tgran:'day',ch:''};  // lv 初始与 fbS.qlv 同步
+  const keyFnOf=lv=>r=>lv===1?fbL1Keys(r):lv===2?((r.l2||'').split(/[;；]/).map(x=>x.trim()).filter(Boolean)):(r.tags||[]);
   const lastDay=FB.days[FB.days.length-1];
   const TL={};
   FB.recs.forEach(r=>{(r.tags||[]).forEach(t=>{if(!TL[t]){const l1=(r.l1||'').split(/[;；]/)[0].trim()||'',l2=(r.l2||'').split(/[;；]/)[0].trim()||'';TL[t]={l1:l1,l2:l2};}});});
@@ -1091,17 +1123,17 @@ const QQ = (function(){
     if(!lb) return;
     lb.innerHTML=['一级','二级','三级'].map((n,i)=>'<span class="gbtn'+(st.lv===i+1?' on':'')+'" onclick="QQ.setLv('+(i+1)+')">'+n+'</span>').join(' ')
       +' <span style="color:#999;font-size:11.5px;margin-left:6px">点击柱子查看该问题按'+fbGranName()+'趋势</span>';
-    document.getElementById('qq-lv-note').textContent='当前层级：'+['一级','二级','三级'][st.lv-1]+' · 分布口径：最近1周 vs 上一周（环比） · 趋势范围：'+fbSliceLabel();
+    document.getElementById('qq-lv-note').textContent='当前层级：'+['一级','二级','三级'][st.lv-1]+' · 分布口径：'+fbTGranName()+' vs 上一期（环比） · 趋势范围：'+fbSliceLabel();
     const fr=filteredRecs();
-    // v7.4.1: 分布口径与看板一致=最近1周（原最新日），环比=vs上一周，涨红跌绿
-    const wkDays=FB.lastWeekDays(), pwDays=FB.prevWeekDays();
+    // v7.7: 分布口径跟随全局时间粒度（默认最近1周按日；按周=最近一周、按月=最近一月）
+    const wkDays=fbCurPeriodDays(), pwDays=fbPrevPeriodDays();
     const wkRecs=fr.filter(r=>wkDays.has(r.d)), pwRecs=fr.filter(r=>pwDays.has(r.d));
     const keyFn=keyFnOf(st.lv);
     const cnt={}, pCnt={};
     wkRecs.forEach(r=>{keyFn(r).forEach(k=>{cnt[k]=(cnt[k]||0)+1;});});
     pwRecs.forEach(r=>{keyFn(r).forEach(k=>{pCnt[k]=(pCnt[k]||0)+1;});});
     const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,20);
-    document.getElementById('qq-cnt').textContent='筛选命中 '+fr.length+' / '+FB.recs.length+' 条 · 最近1周（'+FB.fmtD(FB.days[Math.max(0,FB.days.length-7)])+' ~ '+FB.fmtD(lastDay)+'）命中 '+wkRecs.length+' 条';
+    document.getElementById('qq-cnt').textContent='筛选命中 '+fr.length+' / '+FB.recs.length+' 条 · '+fbTGranName()+'命中 '+wkRecs.length+' 条';
     const el=document.getElementById('qq-chart-dist');
     if(!charts.qqDist) charts.qqDist=echarts.init(el);
     charts.qqDist.setOption({
@@ -1140,7 +1172,7 @@ const QQ = (function(){
   }
   return {
     init(){ buildSels(); render(); },
-    setLv(l){ st.lv=l; st.sel=null; document.getElementById('qq-trend-card').style.display='none'; render(); },
+    setLv(l){ st.lv=l; st.sel=null; document.getElementById('qq-trend-card').style.display='none'; if(fbS.qlv!==l){fbS.qlv=l;} render(); },
     setGran(g){ st.tgran=g; if(st.sel)renderTrend(); },
     reset(){ st.l1='';st.l2='';st.l3='';st.sel=null;st.ch='';document.getElementById('qq-trend-card').style.display='none';buildSels();render(); },
     rebind(){ render(); }
@@ -1166,14 +1198,16 @@ const LP = (function(){
     }
     const lastDay=FB.days[FB.days.length-1];
     const fr=catRecs();
-    // v7.4.1: 与看板口径一致=最近1周 vs 上一周（环比涨红跌绿），原最新日口径废弃
-    const wkDays=FB.lastWeekDays(), pwDays=FB.prevWeekDays();
+    // v7.7: 层级跟随全局 qlv，时间窗跟随全局粒度
+    const wkDays=fbCurPeriodDays(), pwDays=fbPrevPeriodDays();
     const wkRecs=fr.filter(r=>wkDays.has(r.d)), pwRecs=fr.filter(r=>pwDays.has(r.d));
+    const _kfnL=fbTypeKeyOf(fbS.qlv);
     const l1c={}, pL1c={};
-    wkRecs.forEach(r=>{fbL1Keys(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
-    pwRecs.forEach(r=>{fbL1Keys(r).forEach(x=>{pL1c[x]=(pL1c[x]||0)+1;});});
+    wkRecs.forEach(r=>{_kfnL(r).forEach(x=>{l1c[x]=(l1c[x]||0)+1;});});
+    pwRecs.forEach(r=>{_kfnL(r).forEach(x=>{pL1c[x]=(pL1c[x]||0)+1;});});
     const top=Object.entries(l1c).sort((a,b)=>b[1]-a[1]).slice(0,12);
     document.getElementById('lp-dist-note').textContent='仅展示TOP12';
+    const _lvt=document.getElementById('lp-lv-tag'); if(_lvt) _lvt.textContent=['一级','二级','三级'][fbS.qlv-1]+' · '+fbTGranName();
     if(!charts.lpDist) charts.lpDist=echarts.init(document.getElementById('lp-chart-dist'));
     charts.lpDist.setOption({
       tooltip:{formatter:p=>{const q=pL1c[p.name]||0;const d=q>0?(p.value-q)/q*100:null;return p.name+'：'+p.value+' 条 · 上周 '+q+' 条'+(d!==null?' · 环比 '+(d>=0?'+':'')+d.toFixed(1)+'%':'（新增）')+(st.cat?' · '+st.cat:'');}},
@@ -1190,7 +1224,7 @@ const LP = (function(){
     pwRecs.forEach(r=>{const m=FB.stripM(r.model);pmc[m]=(pmc[m]||0)+1;});
     const mtop=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,20);
     document.getElementById('lp-model-note').textContent='仅展示TOP20';
-    document.getElementById('lp-note').textContent='最近1周（'+FB.fmtD(FB.days[Math.max(0,FB.days.length-7)])+' ~ '+FB.fmtD(lastDay)+'）命中 '+wkRecs.length+' 条 · 上周 '+pwRecs.length+' 条 · 全时段命中 '+fr.length+' 条 · 型号显示名已去前缀 · 趋势范围：'+fbSliceLabel();
+    document.getElementById('lp-note').textContent=fbTGranName()+'命中 '+wkRecs.length+' 条 · 上周 '+pwRecs.length+' 条 · 全时段命中 '+fr.length+' 条 · 型号显示名已去前缀 · 趋势范围：'+fbSliceLabel();
     if(!charts.lpModel) charts.lpModel=echarts.init(document.getElementById('lp-chart-model'));
     charts.lpModel.setOption({
       tooltip:{formatter:p=>{const q=pmc[p.name]||0;const d=q>0?(p.value-q)/q*100:null;return p.name+'：'+p.value+' 条 · 上周 '+q+' 条'+(d!==null?' · 环比 '+(d>=0?'+':'')+d.toFixed(1)+'%':'（新增）')+'（点击查看该型号趋势）';}},
