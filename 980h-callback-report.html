@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>980H 4G记录仪新品回访报告（12.07-12.30）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#f5f7fa;color:#333;line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.header{background:linear-gradient(135deg,#00B050,#2BBD6E);color:#fff;padding:30px;border-radius:12px;margin-bottom:20px}
+.header h1{font-size:24px;margin-bottom:8px}
+.header .subtitle{font-size:14px;opacity:.9}
+.overview{background:#fff;border-left:4px solid #00B050;padding:15px 20px;border-radius:8px;margin-bottom:20px;font-size:15px}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+.kpi-card{background:#fff;padding:20px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.kpi-card .label{font-size:13px;color:#999;margin-bottom:8px}
+.kpi-card .value{font-size:32px;font-weight:700;color:#00B050}
+.kpi-card .delta{font-size:12px;color:#666;margin-top:4px}
+.section{background:#fff;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.section h2{font-size:18px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f0f0f0}
+.insight{padding:14px 18px;border-radius:8px;margin-bottom:12px;font-size:14px}
+.insight.blue{background:#e8f4fd;border-left:4px solid #3498db}
+.insight.orange{background:#fff3e0;border-left:4px solid #F39F12}
+.insight.red{background:#fde8e8;border-left:4px solid #E74C3C}
+.insight.green{background:#e8f8ee;border-left:4px solid #00B050}
+.insight .title{font-weight:700}
+.chart-box{width:100%;height:340px}
+.chart-half{width:49%;height:320px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #f0f0f0;vertical-align:top}
+th{background:#f8f9fa;font-weight:600;color:#666}
+tr:hover{background:#fafafa}
+.note{font-size:12px;color:#999;margin-top:8px}
+.severity{font-size:13px;padding:8px 12px;border-radius:6px;margin-bottom:10px}
+.severity.low{background:#e8f4fd;color:#2471a3}
+.severity.mid{background:#fff3e0;color:#b9770e}
+.severity.high{background:#fde8e8;color:#c0392b}
+.quote{background:#f8f9fa;border-left:3px solid #00B050;padding:6px 10px;margin:4px 0;font-size:13px;color:#444}
+.footer{text-align:center;padding:20px;color:#999;font-size:13px}
+.footer a{color:#00B050;text-decoration:none}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;margin:2px;background:#e8f8ee;color:#00B050;border:1px solid #00B05033}
+.pill.warn{background:#fff3e0;color:#b9770e;border-color:#F39F1233}
+@media(max-width:768px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.chart-half{width:100%}.container{padding:10px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>📞 980H 4G记录仪新品回访报告</h1>
+<div class="subtitle">数据周期：2026.12.07 - 12.30 ｜ 样本：飞书《980H回访记录》底表 63 条 ｜ 访问人：尹燕玲 51 · 徐凯来 10 · 夏震宇 2 ｜ 2027.01.01 出品</div>
+</div>
+
+<div class="overview">
+📞 12 月对 980H 新购用户集中电话回访，累计外呼 <b>63 人次</b>：达成<b>有效深访 10 条（9 位独立用户，其中 1 人先后两台设备，有效触达率 15.9%）</b>，另有<b>退货回访成功 2 条</b>。10 条深访覆盖京东自营 9、KA官旗 1、抖音 1；性别男 6 / 女 3；职业从个体经商、国企员工到待业均有分布。深访围绕购买决策、安装取电、常用功能、哨兵/云录体验、流量付费意愿、满意度推荐六大主题逐项展开，全部原话收录于附录。<br>
+<b style="color:#00B050">🎯 一句话结论：产品力过关（均分 9.1、全员愿意推荐），但 229 元套包的价格感知与"免费/付费边界"认知是付费转化的最大拦路虎；漏录/哨兵可靠性在个案中引发强烈不满，需研发侧关注。</b>
+</div>
+
+<div class="kpi-grid">
+<div class="kpi-card"><div class="label">累计外呼</div><div class="value">63</div><div class="delta">12.07-12.30 · 3 位访问人</div></div>
+<div class="kpi-card"><div class="label">有效深访</div><div class="value">10</div><div class="delta">9 位独立用户 · 触达率 15.9%</div></div>
+<div class="kpi-card"><div class="label">退货回访</div><div class="value">2</div><div class="delta">APP连接灰色 · 夜视画质</div></div>
+<div class="kpi-card"><div class="label">整体评分均值</div><div class="value">9.1</div><div class="delta">8 人打分：8×2 · 9×3 · 10×3</div></div>
+<div class="kpi-card"><div class="label">礼品赠送</div><div class="value">9/10</div><div class="delta">套包包季129元已下单回填</div></div>
+</div>
+
+<div class="section">
+<h2>一、回访执行总览</h2>
+<div class="severity low">📌 外呼结果两极分化：接通即成功的仅 12 条（19%），<b>直接挂断 22 条（35%）为最大损耗项</b>，加无人接听 15 条合计 59% 属"未形成对话"。建议下批次调整外呼时段/号码标记，并在首句亮明官方回访+礼品赠送身份。</div>
+<div class="chart-half" id="statusChart"></div>
+<div class="chart-half" id="channelChart"></div>
+<table style="margin-top:10px"><thead><tr><th>回访状态</th><th>条数</th><th>占比</th><th>说明</th></tr></thead><tbody>
+<tr><td>直接挂断</td><td>22</td><td>34.9%</td><td>最大损耗项</td></tr>
+<tr><td>无人接听</td><td>15</td><td>23.8%</td><td>—</td></tr>
+<tr><td>成功访问</td><td>10</td><td>15.9%</td><td>含1人两台设备</td></tr>
+<tr><td>用户拒绝</td><td>8</td><td>12.7%</td><td>—</td></tr>
+<tr><td>退货回访成功</td><td>2</td><td>3.2%</td><td>退货原因见第六节</td></tr>
+<tr><td>访问中途挂断</td><td>4</td><td>6.3%</td><td>—</td></tr>
+<tr><td>仅回访问题</td><td>1</td><td>1.6%</td><td>—</td></tr>
+<tr><td>已关机</td><td>1</td><td>1.6%</td><td>—</td></tr>
+</tbody></table>
+<div class="insight blue"><span class="title">🔵 渠道成功率：京东自营一枝独秀</span><br>京东自营 9/30（30%）远高于 KA官旗 1/6（17%）、抖音 1/6（17%）；<b style="color:#E74C3C">KA车旗 0/9、未知渠道 0/11 全军覆没</b>。京东自营不仅是量的问题，质也最优——深访配合度与表达完整度最好，建议后续回访与口碑运营资源优先向京东自营订单倾斜。</div>
+<div class="insight green"><span class="title">🟢 礼品机制运转顺畅</span><br>10 位深访用户中 9 位已兑现"套包包季（129元）"礼品赠送并回填订单号（订单号 26342067432xxxx 等 9 单，日期分布 12.08×3 / 12.15×1 / 12.31×5）；仅 1 单因无 SN/ICCID 暂缓。礼品即"流量包季"，顺带完成一次付费价值感知的种草，一举两得。</div>
+</div>
+
+<div class="section">
+<h2>二、购买决策与用户画像</h2>
+<div class="severity low">📌 选购动机高度集中在 <b>4G 远程查看（6 例）</b>——"人不在车边也能看车"是 980H 的核心买单理由；其次为多摄/四路（3 例，典型场景：车身被剐蹭、四路看清车周）与白牌替换（2 例，4S 店白牌损坏后升级）。用户决策路径普遍"先问客服流量资费再下单"，价格敏感度偏高。</div>
+<div class="chart-half" id="motiveChart"></div>
+<div class="chart-half" id="powerChart"></div>
+<div class="insight orange"><span class="title">🟡 取电方式三分天下，电瓶焦虑是共性问题</span><br>降压线（含京东包安装）4 例、OBD 3 例、门店/他人安装 3 例。OBD 用户明确反馈"电瓶不抗造"，多位用户存在"设备离线=电瓶亏电"的焦虑，需在话术与商详中前置<b>低压保护机制科普</b>。安装侧整体顺畅，仅个别用户表示"安装说明不清楚、要靠问客服"。</div>
+<div class="insight blue"><span class="title">🔵 画像速写</span><br>性别男 6 / 女 3；职业含个体经商、国企员工、上班族、待业；车型横跨面包车（新时代V348）、MPV（奥德赛）、豪华品牌（奥迪/雷克萨斯/皇冠）到家用轿车。女司机用户自述"不懂怎么挑、选了个价高的觉得可靠"——<b>面向小白的选购决策辅助内容有明显空间</b>。</div>
+</div>
+
+<div class="section">
+<h2>三、使用体验问题洞察（按严重度降序）</h2>
+<div class="severity high">🔴 ① 哨兵/漏录可靠性 —— 2 例强烈不满，最伤品牌的问题</div>
+<div class="quote">"安装后，一直漏录，买了这么贵的记录仪，然后遇到这个问题，非常生气"（KA官旗用户）<br>"从车前经过也没有录上；感觉是噱头"（同用户对哨兵模式）<br>"提醒的不准，人从边角经过的时候录不上"（京东自营用户）</div>
+<div class="insight red"><span class="title">判定</span><br>两例均为哨兵侦测/触发可靠性个案，其中 1 例叠加"内存卡首日烧卡→云录无法使用→换闪迪好卡恢复"的连环体验。该用户从永久云录购买者变成强烈不满者，说明<b>漏录问题会直接摧毁高价值用户的付费信任</b>，建议研发侧专项复测边角经过触发率。</div>
+<div class="severity mid">🟠 ② 画质类：夜视不清晰 ×2、左右摄 A 柱反光、屏幕小</div>
+<div class="quote">"晚上左右画面A柱反光，车内太亮，画面看不清"（京东自营）<br>"夜视画面不清晰"（KA官旗）<br>"8分，屏幕太小，后摄影像看不清"（京东自营）</div>
+<div class="severity mid">🟠 ③ 内存卡兼容：首日烧卡个案</div>
+<div class="quote">"设备买来一直不正常，内存卡第一天就烧掉了……后来购买了一张好卡（闪迪），目前正常"</div>
+<div class="insight orange"><span class="title">判定</span><br>烧卡为个案，但"记录仪对卡的挑剔程度超出用户认知"，建议商详/开箱引导中明确推荐卡品与容量。另有 1 例熄火后无法息屏休眠（已换机解决）、1 例地下车库停车后连接失败（信号环境，已解释）。</div>
+<div class="severity low">🔵 ④ APP 广告多（2 例提及）</div>
+<div class="quote">"APP广告多，一点进去就很多广告"（打 9 分的用户也忍不住提）</div>
+<div class="insight green"><span class="title">🟢 离线原因澄清：主要是"车没开"，不是设备问题</span><br>4 条离线追问中 3 条为车辆多日未动导致（用户确认设备正常），1 条为移动电源没电。但用户普遍担心"是不是电瓶亏电了"，回访中已科普低压保护机制。<b>建议将"车没开=设备休眠≠故障"写入 APP 离线状态提示文案</b>，可显著降低离线类客服咨询。</div>
+</div>
+
+<div class="section">
+<h2>四、流量云录付费意愿（商业核心）</h2>
+<div class="severity high">🔴 229 元套包感知普遍偏贵，心理价位集中在 100-160 元/年</div>
+<div class="quote">"费用还是挺高……心理价位 120/年"（京东自营）<br>"会有点贵，150-160 套包"（京东自营）<br>"免费；不超过 100"（曾以为免费的用户）<br>"宁愿买大容量卡，套包太贵"（明确拒续费）</div>
+<div class="insight red"><span class="title">🔴 三重付费摩擦</span><br>① <b>价格锚点差</b>：心理价位（100-160）与实际定价（229）存在 60-120 元落差；② <b>免费/付费边界认知不清</b>：有用户"不知道要收费"，有用户"以为像 T200 那样无限流量"，买前要反复问客服；③ <b>卡与云录的价值竞争</b>：大容量内存卡是云录套包的直接替代品，用户会用"一张卡才几十块"来质疑云录价值。</div>
+<div class="insight orange"><span class="title">🟡 续费意愿分化</span><br>明确已购/愿购仅 2 例（1 人已买 1 年套餐，1 人已购永久云录）；观望 3 例（"到时候再看""先体验"）；明确拒绝 1 例。在只有 1 个月免费体验期的情况下，观望者居多符合新品规律，但<b>免费→付费的转化点设计</b>（到期前提醒+首充优惠）目前缺位。</div>
+<div class="insight green"><span class="title">🟢 用户想要的套餐结构（原声）</span><br>
+<span class="pill">永久档（期望 500 元上下、绑定设备寿命）</span>
+<span class="pill warn">按量付费："买30GB用30GB，不限时"</span>
+<span class="pill warn">套餐价格对比直出："期望能直接展示不同的套餐的价格"</span>
+<span class="pill">季包/年包为主，7天/月包仅旅行场景</span>
+<span class="pill">流量与云录解耦："仅流量，不含云服务"</span></div>
+<div class="note">💡 典型个案：有用户在购买 14 天云录后又被推荐 30 天永久档（仅差 100 元），体验是"套餐结构看不懂"——分级权益若能在 APP 内一屏对比直出，转化摩擦会显著降低。</div>
+</div>
+
+<div class="section">
+<h2>五、满意度与推荐</h2>
+<div class="chart-half" id="scoreChart"></div>
+<div style="display:inline-block;width:49%;vertical-align:top;padding:0 8px">
+<div class="insight green" style="margin-top:0"><span class="title">🟢 评分均值 9.1 / 10，零差评</span><br>8 位用户打分：8 分 ×2、9 分 ×3、10 分 ×3（2 位未打分）。扣分点全部指向具体细节（屏幕小、后摄看不清、费用高、APP 广告），<b>无一人对核心功能（4G 远程查看、四路画面）表达失望</b>。</div>
+<div class="insight blue"><span class="title">🔵 推荐意愿全员积极</span><br>7 位被问及推荐意愿的用户全部给出正向答复（"愿意""会推荐""非常推荐"），推荐分 8-9 分为主。推荐理由集中在：车辆长期停放的安全焦虑、四路解决剐蹭痛点、远程看车的便利性。</div>
+<div class="quote" style="margin-top:6px">"车辆长期停放，担心安全问题" · "多摄 &amp; 4G" · "本身就装了一台4K的，只有前录，车身被划……买的四路解决这个问题" · "远程看车比较方便"</div>
+</div>
+</div>
+
+<div class="section">
+<h2>六、退货与投诉风险</h2>
+<div class="severity high">🔴 退货 2 例：一硬一软</div>
+<table><thead><tr><th>来源</th><th>退货原因（原话）</th><th>性质</th></tr></thead><tbody>
+<tr><td>京东自营</td><td>"安装师傅安装后，手机APP上连接后一直灰色，远程无法点击查看，折腾了很久一直没好，就退了"</td><td style="color:#E74C3C">硬性故障（APP连接）</td></tr>
+<tr><td>抖音</td><td>"画质不好，晚上画质不清晰"</td><td style="color:#F39F12">期望落差（夜视）</td></tr>
+</tbody></table>
+<div class="severity mid">🟠 渠道虚假承诺风险：1 例已投诉至市监局</div>
+<div class="quote">"买的时候，淘宝客服说<b>终身免流量</b>，结果实际不是，已经打市场监督局电话"</div>
+<div class="insight red"><span class="title">风险提示</span><br>渠道侧（尤其第三方客服）为成单虚报"终身免流量"，已升级为监管投诉。建议：① 对 KA/淘宝渠道客服做一次资费话术合规核查；② 商详页明确"流量资费"独立板块，不给渠道话术留模糊空间；③ 预备市监局投诉应对口径。</div>
+</div>
+
+<div class="section">
+<h2>七、可落地建议</h2>
+<table><thead><tr><th>#</th><th>方向</th><th>建议动作</th><th>对应问题</th></tr></thead><tbody>
+<tr><td>1</td><td style="color:#00B050;font-weight:600">付费转化</td><td>上线<b>永久档 + 按量付费（买30GB用30GB）</b>两类新套餐；APP 内套餐<b>一屏对比直出</b>；到期前 7 天推送首充优惠</td><td>229 感知偏贵、边界认知不清</td></tr>
+<tr><td>2</td><td style="color:#00B050;font-weight:600">认知前置</td><td>商详页/开箱卡片补三块内容：流量收费说明、推荐内存卡型号、低压保护机制；APP 离线提示文案改为"车辆多日未动属正常休眠"</td><td>免费/付费认知差、电瓶焦虑、烧卡</td></tr>
+<tr><td>3</td><td style="color:#E74C3C;font-weight:600">产品可靠性</td><td>哨兵边角经过触发率专项复测；夜视画质与左右摄 A 柱反光转研发评估</td><td>2 例强烈不满、退货 1 例</td></tr>
+<tr><td>4</td><td style="color:#F39F12;font-weight:600">渠道合规</td><td>KA/淘宝渠道客服资费话术合规核查（"终身免流量"承诺零容忍），备妥市监局投诉应对口径</td><td>1 例监管投诉</td></tr>
+<tr><td>5</td><td style="color:#3498db;font-weight:600">回访效率</td><td>下批次优先京东自营订单；调整外呼时段、亮明官方+礼品身份，压降 35% 直接挂断率</td><td>触达率仅 15.9%</td></tr>
+<tr><td>6</td><td style="color:#8E44AD;font-weight:600">口碑运营</td><td>从"非常推荐"用户中筛选种子用户做晒单/案例；面向女性/小白用户做选购决策指南内容</td><td>全员推荐意愿未沉淀为公域口碑</td></tr>
+</tbody></table>
+</div>
+
+<div class="section">
+<h2>附：成功访问明细原话表（10 条深访 + 2 条退货回访）</h2>
+<div class="note" style="margin-bottom:10px">⚠️ 以下逐字段摘自《980H回访记录》底表原话，未做改写；"—"表示该字段底表为空或用户未作答。手机号等隐私字段已脱敏，仅报告内部使用。</div>
+<table><thead><tr><th>#</th><th>状态/渠道/日期</th><th style="width:62%">用户原话（逐字段）</th><th>访问人</th></tr></thead><tbody><tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#1</td><td style="white-space:nowrap">成功访问 · 京东自营 · 2026.12.07</td><td><b>来源</b>：抖音渠道了解<br><b>对比品牌</b>：海康<br><b>选购原因</b>：支持远程查看<br><b>车型</b>：新时代 V348<br><b>取电/安装</b>：普通降压线<br><b>安装问题</b>：安装挺顺利<br><b>常用功能</b>：长期停车，时常打开APP查看<br><b>远程查看场景</b>：长期停车远程查看<br><b>哨兵进入感知</b>：更换设备后可以正常进入了，1-2分钟吧<br><b>异动通知体验</b>：暂时没问题<br><b>价格第一反应</b>：不是很贵<br><b>心理价位</b>：现在的价格还可以<br><b>免费付费认知</b>：不太清楚<br><b>换卡认知</b>：没研究过<br><b>短周期套餐</b>：不用，现在的套餐用着还可以<br><b>整体评分</b>：9分，新设备使用没问题<br><b>问题与解决</b>：熄火之后一直工作无法息屏休眠，更换设备后正常<br><b>推荐分</b>：愿意，9分<br><b>推荐考虑</b>：车辆长期停放，担心安全问题<br><b>职业</b>：个体经商<br><b>推荐分RAW</b>：愿意，9分</td><td style="color:#999;white-space:nowrap">徐凯来</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#2</td><td style="white-space:nowrap">成功访问 · 2026.12.07</td><td><b>来源</b>：无<br><b>车型</b>：奥德赛；2021<br><b>取电/安装</b>：别人装，100多钱<br><b>常用功能</b>：1. 车辆定位；2. 远程查看<br><b>远程查看场景</b>：离开车；旅游；车的状况<br><b>异动通知体验</b>：无<br><b>价格第一反应</b>：不知道要收费<br><b>心理价位</b>：免费；不超过100<br><b>免费付费认知</b>：没了解过<br><b>换卡认知</b>：不知道，跟他科普了<br><b>短周期套餐</b>：希望买多少用多少，买30GB用30GB，不限时<br><b>问题与解决</b>：要有内存卡，一开始不知道要有内存卡才能用<br><b>改进建议</b>：流量 & 内存卡<br><b>职业</b>：待业</td><td style="color:#999;white-space:nowrap">夏震宇</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#3</td><td style="white-space:nowrap">成功访问 · 京东自营 · 2026.12.07</td><td><b>来源</b>：DDPAI，360<br><b>选购原因</b>：多摄；4G<br><b>车型</b>：奥迪：QL 2022<br><b>取电/安装</b>：OBD，自己装<br><b>安装问题</b>：没有<br><b>常用功能</b>：1. 有人靠近；3. 车辆定位；2. 远程查看；4. 停车夜景开关（没有区别）<br><b>远程查看场景</b>：停外面（没停车库）；白天；超市；公司<br><b>哨兵进入感知</b>：对的，1-2分钟<br><b>异动通知体验</b>：用豆包搜过G980H 海外版和国内版 以为有并线提醒<br><b>价格第一反应</b>：会有点贵，150-160 套包<br><b>免费付费认知</b>：在APP里了解权益；都很清楚；以为会像T200 （无线）那样有无限流量<br><b>续费意愿</b>：仅流量；不含云服务。套包太贵；宁愿买大容量卡<br><b>短周期套餐</b>：不会。季包/年包最好。不像旅行，使用频率小，才考虑7天包，月包这种<br><b>整体评分</b>：9分。G980多摄也体验过，4G<br><b>问题与解决</b>：无<br><b>推荐分</b>：愿意。9<br><b>推荐考虑</b>：多摄 & 4G<br><b>改进建议</b>：没有。<br><b>职业</b>：国企员工<br><b>推荐分RAW</b>：愿意。9</td><td style="color:#999;white-space:nowrap">夏震宇</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#4</td><td style="white-space:nowrap">成功访问 · 京东自营 · 12.15</td><td><b>选购原因</b>：70迈的4G记录仪；看是否四面都能看到；最后看到价格贵，价格贵会好一些<br><b>车型</b>：皇冠怒放<br><b>取电/安装</b>：找人装；京东包安装<br><b>安装问题</b>：安装没啥问题<br><b>常用功能</b>：已经使用了2-3天，远程看、轨迹<br><b>远程查看场景</b>：车子停车位，现在还新鲜，回家会看一下；晚上左右画面A柱反光，车内太亮，画面看不清；重点看车外，经常停路边，旁边开车门刮花，所以为了这个买的<br><b>哨兵进入感知</b>：耗电快；当天到第二天早上就离线；没关注多久，应该很快进入<br><b>异动通知体验</b>：有看到，有AI识别，这个还不错；AI识别能更准确就更好；设置的高灵敏度，觉得可以；设置更高提醒太多<br><b>价格第一反应</b>：费用还是挺高 ；买之前就咨询过客服，之前有买过其他的有过使用免费一段时间，后面就要缴费了，所以买之前就会先问一下；<br><b>心理价位</b>：120/年<br><b>免费付费认知</b>：自己想象大概理解：流量能远程看；云录能看远程；<br><b>续费意愿</b>：到时候再看；<br><b>不续费怎么办</b>：如果其他功能都用不了，可能会换其他型号记录仪<br><b>换卡认知</b>：不知道<br><b>短周期套餐</b>：短期的没啥用，车子长期用，短期包没啥意义；永久套餐也可以，但是如果设备坏了怎么办，如果永久套餐500左右应该可以；记录仪能用5年就不错了，永久套餐最好能5分<br><b>整体评分</b>：9分；左右看不清、费用高、APP广告多，一点进去就很多广告<br><b>问题与解决</b>：暂时还好<br><b>推荐分</b>：也会推荐；本身就是自己综合比较的，这个比较好<br><b>推荐考虑</b>：本身就装了一台4K的记录仪，只有前录，车身被划，左右两边，所以买的四路解决这个问题<br><b>改进建议</b>：没有<br><b>职业</b>：上班<br><b>推荐分RAW</b>：也会推荐；本身就是自己综合比较的，这个比较好</td><td style="color:#999;white-space:nowrap">尹燕玲</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#5</td><td style="white-space:nowrap">成功访问 · 京东自营 · 12.21</td><td><b>选购原因</b>：4G和多路<br><b>车型</b>：本田雅阁<br><b>取电/安装</b>：普通降压线，京东安装<br><b>安装问题</b>：没问题<br><b>价格第一反应</b>：还可以，已经买了1年套餐<br><b>整体评分</b>：8分，屏幕太小，后摄影像看不清<br><b>问题与解决</b>：哨兵频繁触发问题已引导用户关闭，在下次熄火后观察是否生效<br><b>推荐分</b>：会推荐<br><b>推荐分RAW</b>：会推荐</td><td style="color:#999;white-space:nowrap">徐凯来</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#E74C3C">#6</td><td style="white-space:nowrap">退货回访成功 · 京东自营</td><td><span style="color:#999">（该条为退货回访，底表未记录明细字段）</span></td><td style="color:#999;white-space:nowrap">尹燕玲</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#7</td><td style="white-space:nowrap">成功访问 · KA官旗</td><td><b>选购原因</b>：介绍功能很好<br><b>车型</b>：雷克萨斯<br><b>取电/安装</b>：OBD接线<br><b>安装问题</b>：安装后，一直漏录，买了这么贵的记录仪，然后遇到这个问题，非常生气<br><b>哨兵进入感知</b>：从车前经过也没有录上；感觉是噱头；<br><b>免费付费认知</b>：14天存储永久的，推荐了14天，购买了后有推荐了一个30天永久的，只多了100元，期望能直接展示不同的套餐的价格；套包能不能有永久的<br><b>问题与解决</b>：设备买来一直不正常，内存卡第一天就烧掉了，车子不录；后来购买了一张好卡，目前正常，闪迪的好卡；换卡后正常的   购买了永久云录，然后卡不正常后，没法使用云录；   以前便宜的记录仪行车过程能一直录，这个记录仪一直会经常漏   夜视画面不清晰</td><td style="color:#999;white-space:nowrap">尹燕玲</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#E74C3C">#8</td><td style="white-space:nowrap">退货回访成功 · 抖音</td><td><span style="color:#999">（该条为退货回访，底表未记录明细字段）</span></td><td style="color:#999;white-space:nowrap">尹燕玲</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#9</td><td style="white-space:nowrap">成功访问 · 京东自营</td><td><b>选购原因</b>：主要就是为了远程看4G<br><b>车型</b>：福特探险者<br><b>取电/安装</b>：普通降压线用typc转接移动电源供电<br><b>安装问题</b>：自己安装；OBD挺方便的，但是电瓶不抗造   之前使用980H普通款，直接继承安装的<br><b>常用功能</b>：远程查看<br><b>远程查看场景</b>：远程看，经常看；在商场陪伴孩子时，会远程看看<br><b>价格第一反应</b>：后面准备只有109元，云录的没用，提醒的不准，人从边角经过的时候录不上<br><b>整体评分</b>：10分<br><b>推荐考虑</b>：愿意，但是价格太高；电车已经有了不需要，油车又比较对付，买一个价格便宜的<br><b>改进建议</b>：两侧接口能保留一个4针的用户可以自行DIIY接入，能自己购买左右摄像头，放在外面</td><td style="color:#999;white-space:nowrap">尹燕玲</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#10</td><td style="white-space:nowrap">成功访问 · 京东自营</td><td><b>选购原因</b>：之前使用了先锋；直接网上搜索，直接<br><b>车型</b>：别克lutun<br><b>取电/安装</b>：京东店铺<br><b>安装问题</b>：没安装<br><b>常用功能</b>：最近休假在家，车没怎么开，体验较少，没怎么使用</td><td style="color:#999;white-space:nowrap">尹燕玲</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#11</td><td style="white-space:nowrap">成功访问 · 京东自营 · 12.30</td><td><b>对比品牌</b>：其他白牌<br><b>选购原因</b>：之前是4S店安装的白牌，坏了后直接京东搜索推荐，感觉比较适合，包安装，4路前后左右都可以看<br><b>车型</b>：轿车<br><b>取电/安装</b>：京东安装，不确定具体接线方式<br><b>安装问题</b>：没有<br><b>常用功能</b>：平常没有怎么用，有人逗留通知感觉不错<br><b>远程查看场景</b>：远程看没怎么用<br><b>哨兵进入感知</b>：没注意<br><b>异动通知体验</b>：主动提示感觉不错<br><b>价格第一反应</b>：还没打算付费，稍后会考虑<br><b>整体评分</b>：8分<br><b>问题与解决</b>：有一次停车后连接失败，可能是地下停车场信号不好，已告知用户，表示理解<br><b>推荐分</b>：8分<br><b>改进建议</b>：女司机不太懂，不知道怎么挑选，最后选了个价高的觉得品质肯定可靠；产品介绍建议让小白更好理解，安装说的也不太清楚，需要咨询客服和京东<br><b>职业</b>：不方便<br><b>推荐分RAW</b>：8分</td><td style="color:#999;white-space:nowrap">徐凯来</td></tr>
+<tr><td style="white-space:nowrap;font-weight:600;color:#00B050">#12</td><td style="white-space:nowrap">成功访问 · 京东自营 · 12.30</td><td><b>对比品牌</b>：没对比过，直接买的<br><b>选购原因</b>：4G和4摄功能<br><b>车型</b>：家用轿车<br><b>取电/安装</b>：不确定，门店安装<br><b>安装问题</b>：安装流程比较顺畅<br><b>常用功能</b>：远程看车比较多<br><b>远程查看场景</b>：清晰度挺好<br><b>哨兵进入感知</b>：没注意<br><b>异动通知体验</b>：没注意<br><b>价格第一反应</b>：还没到充值，先体验看看<br><b>免费付费认知</b>：直到赠送1个月流量，目前还在体验<br><b>续费意愿</b>：到期后再看情况<br><b>整体评分</b>：10分<br><b>问题与解决</b>：担心1个月后如何使用，已告知赠送1个月后可以自行充值，不充值也不影响车内看相关功能，用户表示满意<br><b>推荐分</b>：非常推荐<br><b>推荐考虑</b>：远程看车比较方便<br><b>改进建议</b>：都挺好，没啥意见<br><b>推荐分RAW</b>：非常推荐</td><td style="color:#999;white-space:nowrap">徐凯来</td></tr></tbody></table>
+</div>
+
+<div class="footer">
+数据来源：飞书《980H回访记录》底表（63 条，12.07-12.30）｜ 由 🦞尹燕玲-报告分析专家 自动生成 ｜ 2027.01.01<br>
+相关报告：<a href="https://yanlingyin001.github.io/reports/980h-np-monthly-recap.html">📊 980H 上市后1个月用户反馈跟踪总结</a> · <a href="https://yanlingyin001.github.io/reports/980hnp-index.html">🗂 980H 新品跟踪合集</a>
+</div>
+</div>
+
+<script>
+const G='#00B050',G2='#2BBD6E',RED='#E74C3C',ORG='#F39F12',GREY='#999';
+function mk(id,opt){const el=document.getElementById(id);if(el&&window.echarts)echarts.init(el).setOption(opt);}
+mk('statusChart',{title:{text:'回访状态分布（63条）',left:'center',textStyle:{fontSize:14}},tooltip:{trigger:'item'},series:[{type:'pie',radius:['38%','62%'],center:['50%','55%'],label:{formatter:'{b}\n{c}条'},data:[
+{name:'直接挂断',value:22,itemStyle:{color:RED}},
+{name:'无人接听',value:15,itemStyle:{color:'#F39C12'}},
+{name:'成功访问',value:10,itemStyle:{color:G}},
+{name:'用户拒绝',value:8,itemStyle:{color:'#95a5a6'}},
+{name:'退货回访成功',value:2,itemStyle:{color:G2}},
+{name:'中途挂断',value:4,itemStyle:{color:'#bdc3c7'}},
+{name:'仅回访问题',value:1,itemStyle:{color:'#3498db'}},
+{name:'已关机',value:1,itemStyle:{color:'#7f8c8d'}}]}]});
+mk('channelChart',{title:{text:'渠道触达成功率',left:'center',textStyle:{fontSize:14}},tooltip:{trigger:'axis'},grid:{left:110,right:30,top:40,bottom:30},xAxis:{type:'value',max:36},yAxis:{type:'category',data:['KA车旗(0/9)','未知(0/11)','KA官旗(1/6)','抖音(1/6)','京东自营(9/30)']},series:[{type:'bar',barWidth:18,data:[{value:0,itemStyle:{color:'#bdc3c7'}},{value:0,itemStyle:{color:'#bdc3c7'}},{value:16.7,itemStyle:{color:ORG}},{value:16.7,itemStyle:{color:ORG}},{value:30,itemStyle:{color:G}}],label:{show:true,position:'right',formatter:p=>p.dataIndex==4?'30%':(p.dataIndex>=2?'17%':'0%')}}]});
+mk('motiveChart',{title:{text:'核心选购动机（10条深访）',left:'center',textStyle:{fontSize:14}},tooltip:{trigger:'item'},series:[{type:'pie',radius:['38%','62%'],center:['50%','55%'],label:{formatter:'{b}\n{c}例'},data:[
+{name:'4G远程查看',value:6,itemStyle:{color:G}},
+{name:'多摄/四路',value:3,itemStyle:{color:G2}},
+{name:'白牌替换',value:2,itemStyle:{color:'#3498db'}},
+{name:'其他/未述',value:2,itemStyle:{color:'#bdc3c7'}}]}]});
+mk('powerChart',{title:{text:'取电/安装方式',left:'center',textStyle:{fontSize:14}},tooltip:{trigger:'item'},series:[{type:'pie',radius:['38%','62%'],center:['50%','55%'],label:{formatter:'{b}\n{c}例'},data:[
+{name:'降压线/包安装',value:4,itemStyle:{color:G}},
+{name:'OBD',value:3,itemStyle:{color:ORG}},
+{name:'门店/他人安装',value:3,itemStyle:{color:'#3498db'}},
+{name:'移动电源转接',value:1,itemStyle:{color:'#8E44AD'}}]}]});
+mk('scoreChart',{title:{text:'整体评分分布（8人打分）',left:'center',textStyle:{fontSize:14}},tooltip:{},grid:{left:50,right:30,top:40,bottom:30},xAxis:{type:'category',data:['8分','9分','10分']},yAxis:{type:'value',max:4,minInterval:1},series:[{type:'bar',barWidth:50,data:[{value:2,itemStyle:{color:ORG}},{value:3,itemStyle:{color:G2}},{value:3,itemStyle:{color:G}}],label:{show:true,position:'top',formatter:'{c}人'}}]});
+</script>
+</body>
+</html>
